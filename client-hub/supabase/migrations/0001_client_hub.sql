@@ -115,7 +115,7 @@ create table public.requests (
   project_id  uuid,
   title       text not null check (length(title) between 1 and 200),
   details     text not null default '' check (length(details) <= 5000),
-  kind        text not null default 'change' check (kind in ('change', 'fix', 'content', 'new', 'question')),
+  kind        text not null default 'change' check (kind in ('change', 'fix', 'content', 'new', 'question', 'production')),
   priority    text not null default 'normal' check (priority in ('normal', 'urgent')),
   status      text not null default 'new'
                 check (status in ('new', 'in_progress', 'waiting', 'quoted', 'done', 'declined')),

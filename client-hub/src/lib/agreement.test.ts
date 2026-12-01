@@ -121,7 +121,7 @@ describe('agreement', () => {
     const { text } = renderAgreement(input);
     expect(text).toContain('SOCIAL MEDIA');
     expect(text).toContain('will not ask for passwords');
-    expect(text).not.toContain('On-site shoots');
+    expect(text).not.toContain('PHOTO & VIDEO PRODUCTION');
     expect(text).toContain('minimum term of 3 paid months');
   });
 
@@ -158,5 +158,28 @@ describe('agreement', () => {
       lines: [...base.lines, { key: 'web_domain_buy', packageKey: 'website', contractText: "registration of a new domain in Client's name", unit: 'one_time', priceCents: 1800 }],
     };
     expect(totals(withDomain)).toMatchObject({ total: 81800, deposit: 40900 });
+  });
+
+  it('a shoot is listed in scope but quoted later: no price, and a production section explains it', () => {
+    const input: AgreementInput = {
+      ...base,
+      lines: [...base.lines, { key: 'web_photos_shoot', packageKey: 'website', contractText: 'a professional photo and/or video shoot', unit: 'one_time', priceCents: 0 }],
+    };
+    expect(totals(input).total).toBe(80000);
+    const { text } = renderAgreement(input);
+    expect(text).toContain('PHOTO & VIDEO PRODUCTION');
+    expect(text).toContain('nothing is booked until Client approves it');
+    expect(text).toContain('approving a quote in the client portal');
+  });
+
+  it('a shoot with a known price goes into the total instead of a later quote', () => {
+    const input: AgreementInput = {
+      ...base,
+      lines: [...base.lines, { key: 'web_photos_shoot', packageKey: 'website', contractText: 'a professional photo and/or video shoot', unit: 'one_time', priceCents: 50000 }],
+    };
+    expect(totals(input).total).toBe(130000);
+    const { text } = renderAgreement(input);
+    expect(text).toContain('included at the agreed price above');
+    expect(text).not.toContain('nothing is booked until Client approves it');
   });
 });

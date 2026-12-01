@@ -32,6 +32,14 @@ $60/hour extra work, 7/14/30/60-day inactivity rules, Massachusetts law. Encoded
 | Late invoices | Work pauses after 7 days past due; no late fee, ever |
 | Card processing fees | Absorbed by JP for now; nothing about them in the contract |
 
+## Photo & video shoots (JP + Claude, 2026-12-01)
+JP hires the photographer/videographer, so the price is unknown when the contract is signed.
+**Decision: no contract amendment, and JP chooses per client.** If the price is known when the contract is built, he enters it and it is part of the signed total. If not (the default), the agreement lists the shoot and its PHOTO & VIDEO
+PRODUCTION section says it is quoted separately. When the crew's price is known, JP sends a
+shoot quote in the portal (a `production` request with a quote); the client's Approve is the
+written approval, bills it, and the quote is paid before booking. JP prices each quote
+(crew cost + his own coordination — Claude suggests about $100, JP's call per job).
+
 ## Recommended by Claude — awaiting JP's confirmation
 | Item | Default | Why |
 |---|---|---|
@@ -41,11 +49,10 @@ $60/hour extra work, 7/14/30/60-day inactivity rules, Massachusetts law. Encoded
 | Each extra platform | +$100/month | TikTok, LinkedIn, YouTube Shorts, Google Business, Pinterest, X |
 | Content: client sends finished posts | +$0 | |
 | Content: JP edits client's raw footage (≤ 8/month) | +$300/month | |
-| Content: JP films on-site monthly (≤ 2 h) + edits (≤ 8/month) | +$600/month | |
+| Content: hired crew films (each shoot quoted) + JP edits (≤ 8/month) | +$300/month + shoot quotes | JP hires the videographer |
 | 5 posts/week instead of 3 | +$150/month | |
 | Reply to comments + DMs | +$150/month | |
 | Website: pages included | 5 | extra page $100 |
-| Photo shoot | photographer's fee at cost + $100 coordination; client pays the photographer's fee before the shoot | JP hires the photographer, so he is never out of pocket |
 | Second language | $300 each | |
 | Embedded booking widget | $100 | |
 | Online store | from $1,200 | |

@@ -204,6 +204,15 @@ describe.skipIf(!DB_URL)('database security', () => {
     });
   });
 
+  it('JP can quote a shoot on a client’s behalf; the client approves it and it is billed', async () => {
+    const id = await as(pool, ADMIN, async (q) =>
+      (await q(`insert into requests (client_id, project_id, title, kind, status, quote_cents) values ($1,$2,'Photo shoot — 2 hours','production','quoted',45000) returning id`, [alpha, alphaProject])).rows[0].id,
+    true);
+    await as(pool, ANA, (q) => q(`select answer_quote($1, true)`, [id]), true);
+    const bill = await pool.query(`select amount_cents, status from billing_items where label like 'Change order: Photo shoot%'`);
+    expect(bill.rows[0]).toEqual({ amount_cents: '45000', status: 'due' });
+  });
+
   it('the activity log is append-only', async () => {
     await expect(pool.query(`delete from activity`)).rejects.toThrow(/append-only/);
   });

@@ -32,6 +32,9 @@ create table public.catalog_items (
   -- Items sharing a choice_group are alternatives: exactly one is picked (e.g. who makes
   -- the social content). null = an ordinary independent checkbox.
   choice_group  text check (choice_group is null or choice_group ~ '^[a-z0-9_]{2,40}$'),
+  -- Third-party shoots: the price is OPTIONAL in the builder. Entered → part of the contract
+  -- total. Left blank → quoted later through a portal change order. JP decides per client.
+  quote_later   boolean not null default false,
   sort          int not null default 100,
   active        boolean not null default true
 );
@@ -112,7 +115,7 @@ insert into public.catalog_items (key, package_key, label, contract_text, includ
   -- Photos: pick one (JP, 2026-12-01). A shoot uses a hired photographer, quoted per job.
   ('web_photos_client','website','Client''s own photos',       'website imagery from photos supplied by Client',                                               true,  null,  'one_time', true,  160, 'web_photos'),
   ('web_photos_stock', 'website','Stock photos chosen by JP',  'licensed or free-to-use stock imagery selected by Designer and approved by Client',              true,  null,  'one_time', false, 161, 'web_photos'),
-  ('web_photos_shoot', 'website','Professional photo shoot (quoted)', 'one professional photo shoot arranged and directed by Designer with a third-party photographer; the photographer''s fee is quoted in advance, approved by Client in writing and paid before the shoot', false, null, 'one_time', false, 162, 'web_photos'),
+  ('web_photos_shoot', 'website','Professional photo/video shoot (quoted later)', 'a professional photo and/or video shoot arranged by Designer with a third-party photographer or videographer, on the terms in Photo & Video Production', false, null, 'one_time', false, 162, 'web_photos'),
   ('web_logo',        'website', 'Logo design',                 'logo design with two rounds of revisions',                                                     false, 20000, 'one_time', false, 170, null),
   -- Domain: pick one (JP, 2026-12-01). Registered for Client = actual registrar cost, added on top.
   ('web_domain_has',  'website', 'Client already has a domain', 'connection of the domain Client already owns',                                                 true,  null,  'one_time', true,  65, 'web_domain_src'),
@@ -133,9 +136,11 @@ insert into public.catalog_items (key, package_key, label, contract_text, includ
   ('soc_setup',       'social', 'Profile setup + new accounts', 'one-time profile optimization (bio, links, highlights, branding) on each included platform, and creation of any accounts Client does not yet have', true, null, 'one_time', true, 80, null),
   ('soc_src_client',  'social', 'Client sends finished content','captions, scheduling and posting of finished photos and videos supplied by Client',            true,  null,  'monthly', true,  100, 'social_content'),
   ('soc_src_edit',    'social', 'I edit their raw footage',     'editing Client-supplied raw photos and footage into up to 8 reels/posts per month, plus captions, scheduling and posting', false, 30000, 'monthly', false, 110, 'social_content'),
-  ('soc_src_film',    'social', 'I film on-site + edit',        'one on-site content shoot per month (up to 2 hours, within the agreed service area) and editing into up to 8 reels/posts, plus captions, scheduling and posting', false, 60000, 'monthly', false, 120, 'social_content'),
+  ('soc_src_film',    'social', 'Hired crew films + I edit',    'on-site filming by a third-party videographer arranged by Designer, on the terms in Photo & Video Production, and editing of that footage into up to 8 reels/posts per month, plus captions, scheduling and posting', false, 30000, 'monthly', false, 120, 'social_content'),
   ('soc_freq_3',      'social', '3 posts a week',               'up to 3 posts per week',                                                                       true,  null,  'monthly', true,  200, 'social_frequency'),
   ('soc_freq_5',      'social', '5 posts a week',               'up to 5 posts per week',                                                                       false, 15000, 'monthly', false, 210, 'social_frequency'),
   ('soc_replies',     'social', 'Reply to comments + DMs',      'replying to comments and direct messages on business days, escalating anything that needs Client''s answer', false, 15000, 'monthly', false, 300, null),
   -- Care Plan — handoff when hosting ends
   ('care_handoff',    'extras', 'Site handoff (leaving Care Plan)', 'delivery of the website files and handoff instructions when Client leaves the Care Plan', false, 10000, 'one_time', false, 70, null);
+
+update public.catalog_items set quote_later = true where key in ('web_photos_shoot', 'soc_src_film');

@@ -45,7 +45,11 @@ export interface PackageChoice {
 
 export const ADS_PACKAGES = ['meta_ads', 'google_ads', 'ads_duo'];
 
-export const DRAFT_SECTIONS = ['MONTHLY SERVICES', 'ADVERTISING', 'SOCIAL MEDIA'] as const;
+export const DRAFT_SECTIONS = ['MONTHLY SERVICES', 'ADVERTISING', 'SOCIAL MEDIA', 'PHOTO & VIDEO PRODUCTION'] as const;
+
+/** Third-party shoot items. With a price entered, the shoot is part of the contract total;
+ *  left at 0 it is quoted later through a portal change order. JP decides per client. */
+export const QUOTE_LATER = ['web_photos_shoot', 'soc_src_film'];
 
 /** Items that share a choice_group are alternatives: exactly one must be ticked when any
  *  item of the group's package is in play. Returns a message per broken group. */
@@ -245,17 +249,27 @@ export function renderAgreement(input: AgreementInput): { title: string; text: s
     );
   }
 
+  const shoot = input.lines.filter((l) => QUOTE_LATER.includes(l.key));
+  if (shoot.length) {
+    const priced = shoot.every((l) => l.priceCents > 0);
+    section(
+      'PHOTO & VIDEO PRODUCTION',
+      'Photo and video shoots are produced by a third-party photographer or videographer that Designer arranges and directs. ' +
+        (priced
+          ? 'The shoot described in the scope is included at the agreed price above, which is paid in full before the shoot is booked. Additional shoots are quoted separately in writing. '
+          : 'Their cost is not included in any fee above: once the crew and date are known, Designer sends a written shoot quote (through the client portal or by email), and nothing is booked until Client approves it. An approved shoot quote is paid in full before the shoot. ') +
+        'A shoot cancelled or rescheduled by Client with less than 48 hours\' notice may forfeit the crew\'s fees under their terms. ' +
+        'Client arranges access to the location and any permissions or releases from people who appear on camera. Designer delivers the edited selections agreed in the quote; raw files are delivered only if the quote says so.',
+    );
+  }
+
   if (input.packages.some((p) => p.key === 'social')) {
-    const films = input.lines.some((l) => l.key === 'soc_src_film');
     section(
       'SOCIAL MEDIA',
       'Client keeps ownership of its social media accounts and grants Designer access through each platform\'s partner or manager tools; Designer will not ask for passwords. ' +
         'Accounts that Designer creates for Client are registered to Client and handed over on request. ' +
         'Client supplies content, approvals and business information in time for the agreed schedule; a post that cannot go out because content or an approval was not received does not carry over. ' +
         'Posts follow a content plan Client may review; Client is responsible for the accuracy of offers, prices and claims, and for permission to show people, products and locations in supplied media. ' +
-        (films
-          ? 'On-site shoots are scheduled at least 5 business days in advance; Client arranges any permissions and releases from people who appear on camera. A shoot cancelled with less than 48 hours\' notice counts as that month\'s shoot. '
-          : '') +
         'Designer does not guarantee followers, reach, engagement, leads or sales, and paid promotion is separate unless expressly included. Platforms control delivery and policies.',
     );
   }
@@ -273,7 +287,7 @@ export function renderAgreement(input: AgreementInput): { title: string; text: s
 
   section(
     'AGREEMENT & ELECTRONIC ACCEPTANCE',
-    "This agreement and the agreed written scope are the parties' project terms. Changes must be approved in writing (including email or the client portal). " +
+    "This agreement and the agreed written scope are the parties' project terms. Changes must be approved in writing, including by email or by approving a quote in the client portal. " +
       'Massachusetts law governs, subject to applicable mandatory protections. Client accepts the stated terms by signing below or electronically; ' +
       'Designer offers these terms by issuing this agreement and accepts by beginning paid work after receipt of the signed agreement' +
       (t.total > 0 && t.depositPercent > 0 ? ' and deposit' : '') +
