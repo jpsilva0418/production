@@ -1,9 +1,6 @@
 node_modules/
-.wrangler/
-.build/
-.dev.vars
-wrangler.generated.*.jsonc
-test-results/
-playwright-report/
-e2e/.auth/
-*.log
+.next/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts

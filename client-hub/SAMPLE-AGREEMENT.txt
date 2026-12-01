@@ -1,0 +1,41 @@
+WEBSITE DESIGN AGREEMENT
+ISSUED • December 1, 2026
+
+CLIENT / BUSINESS: Sample Client | Sample Business
+DESIGNER: JP Silva Digital
+TOTAL FIXED FEE: $800
+MONTHLY FEE: $25 per month
+PAYMENT TERMS: 50% upfront • 50% before launch
+
+01  PROJECT SCOPE
+Designer will design and build the agreed responsive website from the approved preview and confirmed written change list. Included: logo-led Home and About sections, a Services page describing Client's offerings, a contact/inquiry form that delivers submissions to Client's email, responsive design for phones, tablets and desktop, basic on-page SEO (page titles, descriptions, headings, image text and a sitemap), initial client-domain connection when authorized access is available, and links to Client's social media profiles. Work not listed or approved in writing is outside the fixed fee.
+
+02  PRICE & PAYMENT
+Total project fee is $800 USD. $400 (50%) is due after signing and before remaining paid development begins; it is credited toward the total. The final $400 (50%) is due after delivery of a materially complete site, the agreed review and correction of in-scope issues, and before public launch, source transfer, or handoff. The final invoice is due within 7 calendar days unless a different due date is agreed in writing. Designer may pause unpaid work and withhold launch/handoff until all due amounts are paid.
+
+03  REVISIONS & CHANGE REQUESTS
+Two consolidated rounds of reasonable in-scope design/content revisions are included after this agreement; earlier free-demo feedback does not count. Within 7 business days of each review request, Client will send one clear, combined list of changes. Corrections needed to deliver the written scope or fix reproducible defects are not charged or counted as a revision round. Additional rounds, major redesigns, new pages, integrations or changed objectives require a written change order. Optional extra work is quoted in advance (standard rate $60/hour unless otherwise agreed), and proceeds only after Client approves the cost.
+
+04  CLIENT INPUT & SCHEDULE
+Client will supply accurate service details, brand files, authorized images/videos, approved reviews, links, relevant business copy, and necessary domain/service-provider access. Client confirms it has rights to content supplied. Use provider invitations or delegated access rather than emailing passwords. Project timing begins after signing, deposit, and needed materials; delays in these items extend the schedule. If a later photo shoot or other delivery date is agreed in writing, inactivity deadlines begin only after that date or a new specific materials request.
+
+05  INACTIVITY, PAUSE & RESTART
+If Client fails to respond to a specific request for required materials or feedback, Designer may send a reminder after 7 calendar days and a written pause notice after 14 calendar days; the project may then pause and its schedule is suspended. If the same inactivity reaches 30 calendar days, a $100 administrative reactivation/rescheduling fee is payable only if Client elects to resume, reflecting the anticipated restart effort, subject to applicable law. After 60 calendar days of inactivity, Designer may issue a final 7-day notice and close the project if no response follows. A closed project requires a new quote to restart. No uncompleted final balance becomes automatically due merely because of inactivity. Agreed future asset dates do not count as inactivity.
+
+06  FINAL REVIEW & COMPLETION
+Designer will send a ready-for-approval preview and describe what was completed. Client has 7 business days to report specific missing in-scope deliverables or defects in writing. Designer will correct substantiated in-scope deficiencies at no additional cost. If Client does not respond, Designer will send a further written reminder and allow 5 additional business days. If the agreed scope is materially complete and no specific unresolved in-scope deficiencies are identified, the work may be treated as accepted for invoicing; launch or transfer still requires full payment and agreed authorization. Aesthetic preference alone does not create unlimited revisions. Correctable defects reported within 14 days after launch remain covered.
+
+07  DEPOSIT, CANCELLATION & NONPAYMENT
+The 50% initial payment reserves production capacity and covers project planning and design work. After Designer begins the agreed paid work, that deposit is earned and nonrefundable if Client cancels, changes direction, stops responding or simply prefers a different style, except to the extent a refund is required by law or because Designer materially fails to perform. Client may cancel by written notice; the unpaid final balance is not automatically due for unfinished work. If agreed work has been materially completed and the final payment obligation has matured under the Final Review section, that amount remains due. No part of this section waives rights or remedies that cannot lawfully be waived.
+
+08  OWNERSHIP, THIRD PARTIES & LIMITS
+After payment in full, Client receives the agreed final site and the right to use it. Client keeps its own branding, materials and domain; Designer retains pre-existing templates, reusable tools/code and know-how, licensing the embedded components needed to operate the delivered site. Hosting, domain renewals, email services, booking subscriptions, advertising spend, ongoing edits, and ongoing SEO are separate unless expressly included. SEO setup does not guarantee rankings or leads. Material site delivery and ownership/hosting arrangement will be confirmed before launch. Public portfolio use of Client media requires permission.
+
+09  MONTHLY SERVICES
+Monthly services cost $25 per month, billed monthly in advance, beginning at launch or on the start date agreed in writing. Included each month: website hosting and SSL certificate, up to 3 content edits per month (text, photos, hours, prices); unused edits do not roll over, and security updates, uptime monitoring and backups. Requests beyond the monthly allowance are quoted in advance at the standard rate before work begins. Advertising spend and third-party fees (domain, email, phone/text, booking or other subscriptions) are paid directly by Client. Either party may end monthly services by written notice before the next billing date; a month already billed is not refunded. If a monthly payment is more than 14 days late, Designer may pause monthly services until it is paid.
+
+10  AGREEMENT & ELECTRONIC ACCEPTANCE
+This agreement and the agreed written scope are the parties' project terms. Changes must be approved in writing (including email or the client portal). Massachusetts law governs, subject to applicable mandatory protections. Client accepts the stated terms by signing below or electronically; Designer offers these terms by issuing this agreement and accepts by beginning paid work after receipt of the signed agreement and deposit. These terms do not retroactively alter payments or work governed by a different earlier agreement without Client consent.
+
+CLIENT ACCEPTANCE
+I have read and agree to the described scope, payment terms, nonrefundable deposit policy, revisions, and project pause/restart rules.
