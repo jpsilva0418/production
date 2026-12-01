@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { type AgreementInput, renderAgreement, totals } from './agreement';
+import { type AgreementInput, applyBundles, choiceProblems, renderAgreement, totals } from './agreement';
 
+const web = { key: 'website', name: 'Website', setupCents: 80000, monthlyCents: 0, minMonths: 0 };
+const care = { key: 'care', name: 'Care Plan', setupCents: 0, monthlyCents: 2500, minMonths: 0 };
 const base: AgreementInput = {
   clientName: 'Ana Example',
   businessName: 'Example Studio',
   issuedOn: '2026-12-01',
-  packages: [{ key: 'website', name: 'Website', unit: 'one_time', priceCents: 80000 }],
+  packages: [web],
   lines: [
     { key: 'web_home_about', packageKey: 'website', contractText: 'logo-led Home and About sections', unit: 'one_time', priceCents: 0 },
     { key: 'web_contact', packageKey: 'website', contractText: 'a contact/inquiry form', unit: 'one_time', priceCents: 0 },
@@ -33,8 +35,8 @@ describe('agreement', () => {
       ...base,
       packages: [
         ...base.packages,
-        { key: 'automation', name: 'Basic Automation', unit: 'one_time', priceCents: 50000 },
-        { key: 'care', name: 'Care Plan', unit: 'monthly', priceCents: 2500 },
+        { key: 'automation', name: 'Basic Automation', setupCents: 50000, monthlyCents: 0, minMonths: 0 },
+        care,
       ],
       lines: [
         ...base.lines,
@@ -60,12 +62,79 @@ describe('agreement', () => {
   it('a monthly-only agreement has no deposit language', () => {
     const { title, text } = renderAgreement({
       ...base,
-      packages: [{ key: 'care', name: 'Care Plan', unit: 'monthly', priceCents: 2500 }],
+      packages: [care],
       lines: [],
     });
     expect(title).toBe('Client Services Agreement');
     expect(text).not.toContain('DEPOSIT, CANCELLATION');
     expect(text).not.toContain('nonrefundable deposit');
     expect(text).toContain('PAYMENT TERMS: Monthly');
+  });
+
+  it('Meta + Google become Ads Duo: $800 setup, $1,500 a month, 3-month minimum', () => {
+    const catalog = [
+      { key: 'meta_ads', replaces: [] },
+      { key: 'google_ads', replaces: [] },
+      { key: 'ads_duo', replaces: ['meta_ads', 'google_ads'] },
+    ];
+    expect(applyBundles(['website', 'meta_ads', 'google_ads'], catalog)).toEqual({
+      selected: ['website', 'ads_duo'],
+      applied: ['ads_duo'],
+    });
+    expect(applyBundles(['meta_ads'], catalog).applied).toEqual([]);
+
+    const input: AgreementInput = {
+      ...base,
+      packages: [{ key: 'ads_duo', name: 'Ads Duo', setupCents: 80000, monthlyCents: 150000, minMonths: 3 }],
+      lines: [],
+      depositPercent: 100,
+    };
+    expect(totals(input)).toMatchObject({ total: 80000, monthly: 150000, deposit: 80000 });
+    const { title, text } = renderAgreement(input);
+    expect(title).toBe('Client Services Agreement');
+    expect(text).toContain('PAYMENT TERMS: Paid in full upfront');
+    expect(text).toContain('minimum term of 3 paid months');
+    expect(text).toContain('ADVERTISING');
+    expect(text).toContain('paid by Client directly to the platform');
+  });
+
+  it('a single ads package with a website keeps the 50/50 split on the combined setup', () => {
+    const input: AgreementInput = {
+      ...base,
+      packages: [web, { key: 'meta_ads', name: 'Meta Ads', setupCents: 50000, monthlyCents: 90000, minMonths: 3 }],
+    };
+    expect(totals(input)).toMatchObject({ total: 130000, deposit: 65000, monthly: 90000 });
+  });
+
+  it('social: IG+FB, TikTok, I edit their footage = $700/month + $150 setup', () => {
+    const input: AgreementInput = {
+      ...base,
+      packages: [{ key: 'social', name: 'Social Media Management', setupCents: 15000, monthlyCents: 30000, minMonths: 3 }],
+      lines: [
+        { key: 'soc_ig_fb', packageKey: 'social', contractText: 'posting to Instagram and Facebook', unit: 'monthly', priceCents: 0 },
+        { key: 'soc_tiktok', packageKey: 'social', contractText: 'posting to TikTok', unit: 'monthly', priceCents: 10000 },
+        { key: 'soc_src_edit', packageKey: 'social', contractText: 'editing Client-supplied raw footage', unit: 'monthly', priceCents: 30000 },
+      ],
+      depositPercent: 100,
+    };
+    expect(totals(input)).toMatchObject({ total: 15000, monthly: 70000 });
+    const { text } = renderAgreement(input);
+    expect(text).toContain('SOCIAL MEDIA');
+    expect(text).toContain('will not ask for passwords');
+    expect(text).not.toContain('On-site shoots');
+    expect(text).toContain('minimum term of 3 paid months');
+  });
+
+  it('content source and posting frequency must each be picked exactly once', () => {
+    const items = [
+      { key: 'soc_src_client', packageKey: 'social', choiceGroup: 'social_content', label: 'Client sends' },
+      { key: 'soc_src_film', packageKey: 'social', choiceGroup: 'social_content', label: 'I film' },
+      { key: 'soc_freq_3', packageKey: 'social', choiceGroup: 'social_frequency', label: '3/wk' },
+      { key: 'soc_freq_5', packageKey: 'social', choiceGroup: 'social_frequency', label: '5/wk' },
+    ];
+    expect(choiceProblems(['soc_src_client', 'soc_freq_3'], items, ['social'])).toEqual([]);
+    expect(choiceProblems(['soc_src_client', 'soc_src_film', 'soc_freq_3'], items, ['social'])).toHaveLength(1);
+    expect(choiceProblems(['soc_src_client'], items, ['social'])).toEqual(['Pick exactly one of: 3/wk / 5/wk']);
+    expect(choiceProblems([], items, ['website'])).toEqual([]);
   });
 });

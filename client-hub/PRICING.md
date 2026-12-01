@@ -1,0 +1,44 @@
+# JP Silva Digital — pricing & contract decisions
+
+Source of truth for the service catalog seeded in `supabase/migrations/0002_service_catalog.sql`.
+Every price is a **default**: the CRM lets JP override it per client before the contract is sent.
+
+## Set by JP (2026-12-01)
+| Package | Setup | Monthly | Min. term |
+|---|---|---|---|
+| Website | $800 | — | — |
+| Basic Automation | $500 | — | — |
+| Care Plan (hosting + 3 edits/month) | — | $25 | — |
+| Meta Ads management | $500 | $900 | 3 months* |
+| Google Ads management | $500 | $900 | 3 months* |
+
+Contract terms: JP's Website Design Agreement (Nov 2026) — 50/50 payment, 2 revision rounds,
+$60/hour extra work, 7/14/30/60-day inactivity rules, Massachusetts law. Encoded in
+`src/lib/agreement.ts`.
+
+## Recommended by Claude — awaiting JP's confirmation
+| Item | Default | Why |
+|---|---|---|
+| **Ads Duo** (Meta + Google) | $800 setup, $1,500/month | 17% off monthly; one shared strategy and report keeps margin |
+| *3-month minimum on ads and social | — | campaigns need 4–8 weeks to learn |
+| Social Media Management | $150 setup, $300/month incl. Instagram + Facebook | cross-posting makes IG+FB one job |
+| Each extra platform | +$100/month | TikTok, LinkedIn, YouTube Shorts, Google Business, Pinterest, X |
+| Content: client sends finished posts | +$0 | |
+| Content: JP edits client's raw footage (≤ 8/month) | +$300/month | |
+| Content: JP films on-site monthly (≤ 2 h) + edits (≤ 8/month) | +$600/month | |
+| 5 posts/week instead of 3 | +$150/month | |
+| Reply to comments + DMs | +$150/month | |
+| Website: pages included | 5 | extra page $100 |
+| Copywriting / photo shoot / logo | $200 / $300 / $250 | |
+| Second language | $300 each | |
+| Embedded booking widget / rush 7-day | $100 / $200 | |
+| Online store | from $1,200 | |
+| Site handoff when leaving Care Plan | $100 | |
+
+Open questions (not yet decided): domain always owned by client (recommended yes); late
+invoices pause work after 7 days with no late fee (recommended); card fees absorbed by JP for
+now (recommended); redesign priced as new build (recommended).
+
+## Contract sections drafted by Claude, not yet reviewed by JP
+MONTHLY SERVICES, ADVERTISING, SOCIAL MEDIA (`DRAFT_SECTIONS` in `src/lib/agreement.ts`).
+Have them read before the first real contract goes out.

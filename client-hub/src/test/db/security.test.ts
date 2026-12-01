@@ -196,6 +196,14 @@ describe.skipIf(!DB_URL)('database security', () => {
     expect(bill.rows[0]).toMatchObject({ amount_cents: '12000', kind: 'change_order' });
   });
 
+  it('a client sees only their own social accounts, read-only', async () => {
+    await pool.query(`insert into social_accounts (client_id, platform, handle) values ($1,'instagram','@alpha'),($2,'tiktok','@beta')`, [alpha, beta]);
+    await as(pool, ANA, async (q) => {
+      expect((await q('select handle from social_accounts')).rows).toEqual([{ handle: '@alpha' }]);
+      expect((await q(`update social_accounts set handle = '@x'`)).rowCount).toBe(0);
+    });
+  });
+
   it('the activity log is append-only', async () => {
     await expect(pool.query(`delete from activity`)).rejects.toThrow(/append-only/);
   });
@@ -209,11 +217,14 @@ describe.skipIf(!DB_URL)('service catalog', () => {
       expect((await q('select * from catalog_items')).rowCount).toBe(0);
       expect((await q('select * from catalog_packages')).rowCount).toBe(0);
     });
-    const prices = (await p.query(`select key, price_cents from catalog_packages order by sort`)).rows;
-    expect(prices.slice(0, 3)).toEqual([
-      { key: 'website', price_cents: '80000' },
-      { key: 'automation', price_cents: '50000' },
-      { key: 'care', price_cents: '2500' },
+    const prices = (await p.query(`select key, setup_cents, monthly_cents from catalog_packages order by sort`)).rows;
+    expect(prices.slice(0, 6)).toEqual([
+      { key: 'website', setup_cents: '80000', monthly_cents: null },
+      { key: 'automation', setup_cents: '50000', monthly_cents: null },
+      { key: 'care', setup_cents: null, monthly_cents: '2500' },
+      { key: 'meta_ads', setup_cents: '50000', monthly_cents: '90000' },
+      { key: 'google_ads', setup_cents: '50000', monthly_cents: '90000' },
+      { key: 'ads_duo', setup_cents: '80000', monthly_cents: '150000' },
     ]);
     await p.end();
   });

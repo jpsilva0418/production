@@ -21,8 +21,8 @@ export interface AgreementInput {
   clientName: string;
   businessName: string;
   issuedOn: string; // YYYY-MM-DD
-  /** Package keys selected, e.g. ['website', 'care']. */
-  packages: { key: string; name: string; unit: 'one_time' | 'monthly'; priceCents: number }[];
+  /** Packages selected, with the prices agreed for this client. */
+  packages: PackageChoice[];
   lines: ScopeLine[];
   /** Free-text scope lines JP typed for this client. */
   customLines: string[];
@@ -34,11 +34,64 @@ export interface AgreementInput {
   revisionRounds: number; // default 2
 }
 
-export const DRAFT_SECTIONS = ['MONTHLY SERVICES'] as const;
+export interface PackageChoice {
+  key: string;
+  name: string;
+  setupCents: number;
+  monthlyCents: number;
+  /** Minimum paid months for the monthly part (ads: 3). */
+  minMonths: number;
+}
+
+export const ADS_PACKAGES = ['meta_ads', 'google_ads', 'ads_duo'];
+
+export const DRAFT_SECTIONS = ['MONTHLY SERVICES', 'ADVERTISING', 'SOCIAL MEDIA'] as const;
+
+/** Items that share a choice_group are alternatives: exactly one must be ticked when any
+ *  item of the group's package is in play. Returns a message per broken group. */
+export function choiceProblems(
+  ticked: string[],
+  items: { key: string; packageKey: string; choiceGroup: string | null; label: string }[],
+  packages: string[],
+): string[] {
+  const groups = new Map<string, { pkg: string; labels: string[]; picked: number }>();
+  for (const it of items) {
+    if (!it.choiceGroup || !packages.includes(it.packageKey)) continue;
+    const g = groups.get(it.choiceGroup) ?? { pkg: it.packageKey, labels: [], picked: 0 };
+    g.labels.push(it.label);
+    if (ticked.includes(it.key)) g.picked += 1;
+    groups.set(it.choiceGroup, g);
+  }
+  const out: string[] = [];
+  for (const g of groups.values()) {
+    if (g.picked !== 1) out.push(`Pick exactly one of: ${g.labels.join(' / ')}`);
+  }
+  return out;
+}
+
+/**
+ * Swaps individual packages for a bundle that combines them all (Meta Ads + Google Ads →
+ * Ads Duo). Returns the new selection and the bundles applied, so the CRM can tell JP.
+ */
+export function applyBundles(
+  selected: string[],
+  catalog: { key: string; replaces: string[] }[],
+): { selected: string[]; applied: string[] } {
+  let out = [...new Set(selected)];
+  const applied: string[] = [];
+  for (const b of catalog) {
+    if (b.replaces.length && b.replaces.every((k) => out.includes(k))) {
+      out = out.filter((k) => !b.replaces.includes(k));
+      if (!out.includes(b.key)) out.push(b.key);
+      applied.push(b.key);
+    }
+  }
+  return { selected: out, applied };
+}
 
 export function totals(input: AgreementInput) {
   const sum = (unit: 'one_time' | 'monthly') =>
-    input.packages.filter((p) => p.unit === unit).reduce((n, p) => n + p.priceCents, 0) +
+    input.packages.reduce((n, p) => n + (unit === 'one_time' ? p.setupCents : p.monthlyCents), 0) +
     input.lines.filter((l) => l.unit === unit).reduce((n, l) => n + l.priceCents, 0);
   const total = input.totalOverrideCents ?? sum('one_time');
   const monthly = input.monthlyOverrideCents ?? sum('monthly');
@@ -67,7 +120,9 @@ function list(items: string[]) {
 export function renderAgreement(input: AgreementInput): { title: string; text: string } {
   const t = totals(input);
   const hasWebsite = input.packages.some((p) => p.key === 'website');
-  const work = hasWebsite ? 'site' : 'work';
+  const ads = input.packages.filter((p) => ADS_PACKAGES.includes(p.key));
+  const work = hasWebsite ? 'site' : ads.length ? 'campaigns' : 'work';
+  const minMonths = Math.max(0, ...input.packages.filter((p) => p.monthlyCents > 0).map((p) => p.minMonths));
   const oneTime = [
     ...input.lines.filter((l) => l.unit === 'one_time').map((l) => l.contractText),
     ...input.customLines.map((s) => s.trim()).filter(Boolean),
@@ -105,7 +160,7 @@ export function renderAgreement(input: AgreementInput): { title: string; text: s
 
   section(
     'PROJECT SCOPE',
-    `Designer will ${hasWebsite ? 'design and build the agreed responsive website from the approved preview and confirmed written change list' : 'deliver the agreed services'}. ` +
+    `Designer will ${hasWebsite ? 'design and build the agreed responsive website from the approved preview and confirmed written change list' : ads.length ? 'set up and manage the agreed advertising campaigns' : 'deliver the agreed services'}. ` +
       (oneTime.length ? `Included: ${list(oneTime)}. ` : '') +
       'Work not listed or approved in writing is outside the fixed fee.',
   );
@@ -174,10 +229,39 @@ export function renderAgreement(input: AgreementInput): { title: string; text: s
     section(
       'MONTHLY SERVICES',
       `Monthly services cost ${usd(t.monthly)} per month, billed monthly in advance, beginning at launch or on the start date agreed in writing. ` +
+        (minMonths > 0
+          ? `Monthly services have a minimum term of ${minMonths} paid months, after which they continue month to month. `
+          : '') +
         (monthlyLines.length ? `Included each month: ${list(monthlyLines)}. ` : '') +
         'Requests beyond the monthly allowance are quoted in advance at the standard rate before work begins. ' +
         'Advertising spend and third-party fees (domain, email, phone/text, booking or other subscriptions) are paid directly by Client. ' +
-        'Either party may end monthly services by written notice before the next billing date; a month already billed is not refunded. If a monthly payment is more than 14 days late, Designer may pause monthly services until it is paid.',
+        `Either party may end monthly services by written notice before the next billing date${minMonths > 0 ? ' once the minimum term is complete' : ''}; a month already billed is not refunded. If a monthly payment is more than 14 days late, Designer may pause monthly services until it is paid.`,
+    );
+  }
+
+  if (input.packages.some((p) => p.key === 'social')) {
+    const films = input.lines.some((l) => l.key === 'soc_src_film');
+    section(
+      'SOCIAL MEDIA',
+      'Client keeps ownership of its social media accounts and grants Designer access through each platform\'s partner or manager tools; Designer will not ask for passwords. ' +
+        'Accounts that Designer creates for Client are registered to Client and handed over on request. ' +
+        'Client supplies content, approvals and business information in time for the agreed schedule; a post that cannot go out because content or an approval was not received does not carry over. ' +
+        'Posts follow a content plan Client may review; Client is responsible for the accuracy of offers, prices and claims, and for permission to show people, products and locations in supplied media. ' +
+        (films
+          ? 'On-site shoots are scheduled at least 5 business days in advance; Client arranges any permissions and releases from people who appear on camera. A shoot cancelled with less than 48 hours\' notice counts as that month\'s shoot. '
+          : '') +
+        'Designer does not guarantee followers, reach, engagement, leads or sales, and paid promotion is separate unless expressly included. Platforms control delivery and policies.',
+    );
+  }
+
+  if (ads.length) {
+    section(
+      'ADVERTISING',
+      'Advertising spend is paid by Client directly to the platform (Meta and/or Google) using Client\'s own payment method and is separate from Designer\'s fees. ' +
+        'Client owns its ad accounts and grants Designer partner/manager access; Designer will not ask for passwords. ' +
+        'Client approves the monthly ad budget and may change it with written notice. Ads must follow each platform\'s policies, and approval, delivery and costs are controlled by the platform. ' +
+        'Campaigns need time to learn and optimize; Designer does not guarantee clicks, leads, sales, rankings or a return on ad spend. ' +
+        'Client is responsible for the accuracy of offers, prices and claims shown in its ads, and for answering the leads they generate.',
     );
   }
 
