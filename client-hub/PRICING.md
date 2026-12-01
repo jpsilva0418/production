@@ -23,6 +23,15 @@ $60/hour extra work, 7/14/30/60-day inactivity rules, Massachusetts law. Encoded
 | Logo design | $200 |
 | Photos | Required choice: client's photos, stock photos, or a professional shoot |
 
+## Set by JP (2026-12-01, third pass)
+| Item | Decision |
+|---|---|
+| Domain | Client already owns one: no charge. JP registers it: actual registrar cost added on top (registered in the client's name; renewals paid by client) |
+| Delivery | Ready-for-approval preview within 2–3 weeks after signing (+ deposit, which is due on signing); client delays extend it |
+| Rush | 7 days, +$200; the 7 days start once complete materials are in |
+| Late invoices | Work pauses after 7 days past due; no late fee, ever |
+| Card processing fees | Absorbed by JP for now; nothing about them in the contract |
+
 ## Recommended by Claude — awaiting JP's confirmation
 | Item | Default | Why |
 |---|---|---|
@@ -38,13 +47,11 @@ $60/hour extra work, 7/14/30/60-day inactivity rules, Massachusetts law. Encoded
 | Website: pages included | 5 | extra page $100 |
 | Photo shoot | photographer's fee at cost + $100 coordination; client pays the photographer's fee before the shoot | JP hires the photographer, so he is never out of pocket |
 | Second language | $300 each | |
-| Embedded booking widget / rush 7-day | $100 / $200 | |
+| Embedded booking widget | $100 | |
 | Online store | from $1,200 | |
 | Site handoff when leaving Care Plan | $100 | |
 
-Open questions (not yet decided): domain always owned by client (recommended yes); late
-invoices pause work after 7 days with no late fee (recommended); card fees absorbed by JP for
-now (recommended); redesign priced as new build (recommended).
+Open question (not yet decided): redesign of an existing site priced as a new build (recommended).
 
 ## Contract sections drafted by Claude, not yet reviewed by JP
 MONTHLY SERVICES, ADVERTISING, SOCIAL MEDIA (`DRAFT_SECTIONS` in `src/lib/agreement.ts`).

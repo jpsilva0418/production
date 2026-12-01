@@ -137,4 +137,26 @@ describe('agreement', () => {
     expect(choiceProblems(['soc_src_client'], items, ['social'])).toEqual(['Pick exactly one of: 3/wk / 5/wk']);
     expect(choiceProblems([], items, ['website'])).toEqual([]);
   });
+
+  it('promises a preview in 2–3 weeks, or 7 days with rush; late invoices pause work after 7 days with no fee', () => {
+    const normal = renderAgreement(base).text;
+    expect(normal).toContain('within 2 to 3 weeks after this agreement is signed and the deposit is paid');
+    expect(normal).toContain('more than 7 days past due, Designer may pause work');
+    expect(normal).toContain('no late fee is charged');
+    expect(normal).not.toMatch(/late fee of|\$\d+ late/);
+    const rushed = renderAgreement({
+      ...base,
+      lines: [...base.lines, { key: 'web_rush', packageKey: 'website', contractText: 'rush delivery', unit: 'one_time', priceCents: 20000 }],
+    });
+    expect(rushed.text).toContain('within 7 calendar days after this agreement is signed, the deposit is paid, and complete materials are received');
+    expect(totals({ ...base, lines: [...base.lines, { key: 'web_rush', packageKey: 'website', contractText: 'x', unit: 'one_time', priceCents: 20000 }] }).total).toBe(100000);
+  });
+
+  it('a domain JP registers is added at cost on top', () => {
+    const withDomain: AgreementInput = {
+      ...base,
+      lines: [...base.lines, { key: 'web_domain_buy', packageKey: 'website', contractText: "registration of a new domain in Client's name", unit: 'one_time', priceCents: 1800 }],
+    };
+    expect(totals(withDomain)).toMatchObject({ total: 81800, deposit: 40900 });
+  });
 });

@@ -114,9 +114,13 @@ insert into public.catalog_items (key, package_key, label, contract_text, includ
   ('web_photos_stock', 'website','Stock photos chosen by JP',  'licensed or free-to-use stock imagery selected by Designer and approved by Client',              true,  null,  'one_time', false, 161, 'web_photos'),
   ('web_photos_shoot', 'website','Professional photo shoot (quoted)', 'one professional photo shoot arranged and directed by Designer with a third-party photographer; the photographer''s fee is quoted in advance, approved by Client in writing and paid before the shoot', false, null, 'one_time', false, 162, 'web_photos'),
   ('web_logo',        'website', 'Logo design',                 'logo design with two rounds of revisions',                                                     false, 20000, 'one_time', false, 170, null),
+  -- Domain: pick one (JP, 2026-12-01). Registered for Client = actual registrar cost, added on top.
+  ('web_domain_has',  'website', 'Client already has a domain', 'connection of the domain Client already owns',                                                 true,  null,  'one_time', true,  65, 'web_domain_src'),
+  ('web_domain_buy',  'website', 'JP registers the domain (cost added)', 'registration of a new domain in Client''s name for its first year, charged at the registrar''s cost; renewals are paid by Client', false, null, 'one_time', false, 66, 'web_domain_src'),
+  -- Delivery (JP, 2026-12-01): preview in 2–3 weeks after signing + deposit; rush 7 days +$200.
+  ('web_rush',        'website', 'Rush: 7-day delivery',        'rush delivery: a ready-for-approval preview within 7 calendar days after signing, deposit and receipt of complete materials', false, 20000, 'one_time', false, 200, null),
   ('web_language',    'website', 'Second language (each)',      'a second-language version of the site from Client-approved translations',                      false, 30000, 'one_time', false, 180, null),
   ('web_booking_embed','website','Embedded booking widget',     'Client''s booking widget embedded on the site',                                                false, 10000, 'one_time', false, 190, null),
-  ('web_rush',        'website', 'Rush (7-day) delivery',       'rush delivery within 7 calendar days of deposit and complete materials',                       false, 20000, 'one_time', false, 200, null),
   ('web_store',       'website', 'Online store',                'an online store (products, cart and checkout) as specified in writing',                         false, 120000,'one_time', false, 210, null),
   -- Social Media Management — $150 setup + $300/month base
   ('soc_ig_fb',       'social', 'Instagram + Facebook',         'posting to Instagram and Facebook (the same post shared to both)',                             true,  null,  'monthly', true,  10, null),

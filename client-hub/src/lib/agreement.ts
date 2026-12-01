@@ -169,10 +169,10 @@ export function renderAgreement(input: AgreementInput): { title: string; text: s
     section(
       'PRICE & PAYMENT',
       t.depositPercent >= 100
-        ? `Total project fee is ${usd(t.total)} USD, due after signing and before paid work begins. Designer may pause unpaid work and withhold launch/handoff until all due amounts are paid.`
+        ? `Total project fee is ${usd(t.total)} USD, due after signing and before paid work begins. If any invoice is more than 7 days past due, Designer may pause work and withhold launch/handoff until it is paid; no late fee is charged.`
         : `Total project fee is ${usd(t.total)} USD. ${usd(t.deposit)} (${t.depositPercent}%) is due after signing and before remaining paid development begins; it is credited toward the total. ` +
             `The final ${usd(t.final)} (${100 - t.depositPercent}%) is due after delivery of a materially complete ${work}, the agreed review and correction of in-scope issues, and before public launch, source transfer, or handoff. ` +
-            'The final invoice is due within 7 calendar days unless a different due date is agreed in writing. Designer may pause unpaid work and withhold launch/handoff until all due amounts are paid.',
+            'The final invoice is due within 7 calendar days unless a different due date is agreed in writing. If any invoice is more than 7 days past due, Designer may pause work and withhold launch/handoff until it is paid; no late fee is charged.',
     );
   }
 
@@ -184,11 +184,17 @@ export function renderAgreement(input: AgreementInput): { title: string; text: s
       `Optional extra work is quoted in advance (standard rate ${rate}/hour unless otherwise agreed), and proceeds only after Client approves the cost.`,
   );
 
+  const rush = input.lines.some((l) => l.key === 'web_rush');
   section(
     'CLIENT INPUT & SCHEDULE',
     'Client will supply accurate service details, brand files, authorized images/videos, approved reviews, links, relevant business copy, and necessary domain/service-provider access. ' +
       'Client confirms it has rights to content supplied. Use provider invitations or delegated access rather than emailing passwords. ' +
-      'Project timing begins after signing, deposit, and needed materials; delays in these items extend the schedule. ' +
+      (hasWebsite
+        ? rush
+          ? 'Rush delivery: Designer will deliver a ready-for-approval preview within 7 calendar days after this agreement is signed, the deposit is paid, and complete materials are received. '
+          : 'Designer will deliver a ready-for-approval preview within 2 to 3 weeks after this agreement is signed and the deposit is paid. '
+        : 'Project timing begins after signing and the initial payment. ') +
+      'Delays in Client materials, access or feedback extend the schedule by the same amount of time. ' +
       'If a later photo shoot or other delivery date is agreed in writing, inactivity deadlines begin only after that date or a new specific materials request.',
   );
 
@@ -235,7 +241,7 @@ export function renderAgreement(input: AgreementInput): { title: string; text: s
         (monthlyLines.length ? `Included each month: ${list(monthlyLines)}. ` : '') +
         'Requests beyond the monthly allowance are quoted in advance at the standard rate before work begins. ' +
         'Advertising spend and third-party fees (domain, email, phone/text, booking or other subscriptions) are paid directly by Client. ' +
-        `Either party may end monthly services by written notice before the next billing date${minMonths > 0 ? ' once the minimum term is complete' : ''}; a month already billed is not refunded. If a monthly payment is more than 14 days late, Designer may pause monthly services until it is paid.`,
+        `Either party may end monthly services by written notice before the next billing date${minMonths > 0 ? ' once the minimum term is complete' : ''}; a month already billed is not refunded. If a monthly payment is more than 7 days late, Designer may pause monthly services until it is paid; no late fee is charged.`,
     );
   }
 
