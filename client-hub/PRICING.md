@@ -16,6 +16,13 @@ Contract terms: JP's Website Design Agreement (Nov 2026) — 50/50 payment, 2 re
 $60/hour extra work, 7/14/30/60-day inactivity rules, Massachusetts law. Encoded in
 `src/lib/agreement.ts`.
 
+## Set by JP (2026-12-01, second pass)
+| Item | Decision |
+|---|---|
+| Website text | No extra charge. Required choice: client provides it, or JP writes it from their bio/info |
+| Logo design | $200 |
+| Photos | Required choice: client's photos, stock photos, or a professional shoot |
+
 ## Recommended by Claude — awaiting JP's confirmation
 | Item | Default | Why |
 |---|---|---|
@@ -29,7 +36,7 @@ $60/hour extra work, 7/14/30/60-day inactivity rules, Massachusetts law. Encoded
 | 5 posts/week instead of 3 | +$150/month | |
 | Reply to comments + DMs | +$150/month | |
 | Website: pages included | 5 | extra page $100 |
-| Copywriting / photo shoot / logo | $200 / $300 / $250 | |
+| Photo shoot | photographer's fee at cost + $100 coordination; client pays the photographer's fee before the shoot | JP hires the photographer, so he is never out of pocket |
 | Second language | $300 each | |
 | Embedded booking widget / rush 7-day | $100 / $200 | |
 | Online store | from $1,200 | |

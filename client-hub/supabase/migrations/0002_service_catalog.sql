@@ -106,9 +106,14 @@ insert into public.catalog_items (key, package_key, label, contract_text, includ
   -- Website — options beyond the base (recommended defaults, 2026-12-01; JP to confirm)
   ('web_pages_note',  'website', 'Up to 5 pages',               'up to 5 website pages',                                                                        true,  null,  'one_time', true,  5,  null),
   ('web_extra_page',  'website', 'Extra page (each)',           'an additional website page beyond the included 5',                                             false, 10000, 'one_time', false, 140, null),
-  ('web_copywriting', 'website', 'I write the website text',    'website copywriting based on a Client interview',                                              false, 20000, 'one_time', false, 150, null),
-  ('web_photoshoot',  'website', 'Photo shoot for the site',    'one on-site photo shoot (up to 2 hours) for website imagery',                                  false, 30000, 'one_time', false, 160, null),
-  ('web_logo',        'website', 'Logo design',                 'logo design with two rounds of revisions',                                                     false, 25000, 'one_time', false, 170, null),
+  -- Website text: no extra charge either way, but the contract must say who provides it (JP, 2026-12-01)
+  ('web_copy_client', 'website', 'Client provides the text',    'Client supplies the website text (bio, services, details), which Designer formats and lightly edits', true, null, 'one_time', true,  150, 'web_copy'),
+  ('web_copy_jp',     'website', 'JP writes the text',          'Designer writes the website text from information and a bio supplied by Client, for Client''s approval', true, null, 'one_time', false, 151, 'web_copy'),
+  -- Photos: pick one (JP, 2026-12-01). A shoot uses a hired photographer, quoted per job.
+  ('web_photos_client','website','Client''s own photos',       'website imagery from photos supplied by Client',                                               true,  null,  'one_time', true,  160, 'web_photos'),
+  ('web_photos_stock', 'website','Stock photos chosen by JP',  'licensed or free-to-use stock imagery selected by Designer and approved by Client',              true,  null,  'one_time', false, 161, 'web_photos'),
+  ('web_photos_shoot', 'website','Professional photo shoot (quoted)', 'one professional photo shoot arranged and directed by Designer with a third-party photographer; the photographer''s fee is quoted in advance, approved by Client in writing and paid before the shoot', false, null, 'one_time', false, 162, 'web_photos'),
+  ('web_logo',        'website', 'Logo design',                 'logo design with two rounds of revisions',                                                     false, 20000, 'one_time', false, 170, null),
   ('web_language',    'website', 'Second language (each)',      'a second-language version of the site from Client-approved translations',                      false, 30000, 'one_time', false, 180, null),
   ('web_booking_embed','website','Embedded booking widget',     'Client''s booking widget embedded on the site',                                                false, 10000, 'one_time', false, 190, null),
   ('web_rush',        'website', 'Rush (7-day) delivery',       'rush delivery within 7 calendar days of deposit and complete materials',                       false, 20000, 'one_time', false, 200, null),
