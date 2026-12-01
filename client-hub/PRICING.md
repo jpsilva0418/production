@@ -49,6 +49,13 @@ The $300/month covers JP's editing and posting: 3 posts/week ≈ 12/month (≤ 8
 posts); 5 posts/week ≈ 21/month (≤ 12 videos), +$150. Budget alternative: the client films on
 their phone from JP's shot list ("client sends raw footage", $300/month, no crew cost).
 
+## Minimum ad budgets (paid by the client directly to the platform)
+| Platform | Minimum per month | Status |
+|---|---|---|
+| Google Ads | $900 | JP, 2026-12-01 |
+| Meta (Facebook + Instagram) | $500 | Claude's recommendation, awaiting JP |
+The ADVERTISING section states them; below the minimum JP may pause management.
+
 ## Recommended by Claude — awaiting JP's confirmation
 | Item | Default | Why |
 |---|---|---|

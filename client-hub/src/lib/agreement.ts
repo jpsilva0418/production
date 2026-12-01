@@ -30,6 +30,8 @@ export interface AgreementInput {
   totalOverrideCents?: number | null;
   monthlyOverrideCents?: number | null;
   depositPercent: number; // 0–100, default 50
+  /** Per-client overrides of MIN_AD_BUDGET_CENTS. */
+  minAdBudgetCents?: { meta?: number; google?: number };
   hourlyRateCents: number; // default 6000
   revisionRounds: number; // default 2
 }
@@ -41,9 +43,17 @@ export interface PackageChoice {
   monthlyCents: number;
   /** Minimum paid months for the monthly part (ads: 3). */
   minMonths: number;
+  /** Checklist families the package opens (defaults to [key]). Drives which contract
+   *  sections apply: 'website', 'social', 'meta_ads', 'google_ads'. */
+  unlocks?: string[];
+  /** Scope sentence for the package itself (social/ads plans describe what is included). */
+  contractText?: string;
 }
 
-export const ADS_PACKAGES = ['meta_ads', 'google_ads', 'ads_duo'];
+/** Minimum monthly ad budgets, paid by Client directly to the platform (JP 2026-12-01:
+ *  Google $900; Meta $500 is Claude's recommendation pending JP's confirmation). */
+export const MIN_AD_BUDGET_CENTS = { meta: 50000, google: 90000 };
+
 
 export const DRAFT_SECTIONS = ['MONTHLY SERVICES', 'ADVERTISING', 'SOCIAL MEDIA', 'PHOTO & VIDEO PRODUCTION'] as const;
 
@@ -124,15 +134,22 @@ function list(items: string[]) {
 
 export function renderAgreement(input: AgreementInput): { title: string; text: string } {
   const t = totals(input);
-  const hasWebsite = input.packages.some((p) => p.key === 'website');
-  const ads = input.packages.filter((p) => ADS_PACKAGES.includes(p.key));
-  const work = hasWebsite ? 'site' : ads.length ? 'campaigns' : 'work';
+  const families = new Set(input.packages.flatMap((p) => p.unlocks ?? [p.key]));
+  const hasWebsite = families.has('website');
+  const meta = families.has('meta_ads');
+  const google = families.has('google_ads') || input.lines.some((l) => l.key === 'ads_google_manage');
+  const ads = meta || google;
+  const social = families.has('social');
+  const work = hasWebsite ? 'site' : ads ? 'campaigns' : 'work';
   const minMonths = Math.max(0, ...input.packages.filter((p) => p.monthlyCents > 0).map((p) => p.minMonths));
+  const pkgText = (monthly: boolean) =>
+    input.packages.filter((p) => p.contractText && p.monthlyCents > 0 === monthly).map((p) => p.contractText as string);
   const oneTime = [
+    ...pkgText(false),
     ...input.lines.filter((l) => l.unit === 'one_time').map((l) => l.contractText),
     ...input.customLines.map((s) => s.trim()).filter(Boolean),
   ];
-  const monthlyLines = input.lines.filter((l) => l.unit === 'monthly').map((l) => l.contractText);
+  const monthlyLines = [...pkgText(true), ...input.lines.filter((l) => l.unit === 'monthly').map((l) => l.contractText)];
   const hasMonthly = t.monthly > 0 || monthlyLines.length > 0;
   const title = hasWebsite ? 'Website Design Agreement' : 'Client Services Agreement';
   const rate = usd(input.hourlyRateCents);
@@ -165,7 +182,7 @@ export function renderAgreement(input: AgreementInput): { title: string; text: s
 
   section(
     'PROJECT SCOPE',
-    `Designer will ${hasWebsite ? 'design and build the agreed responsive website from the approved preview and confirmed written change list' : ads.length ? 'set up and manage the agreed advertising campaigns' : 'deliver the agreed services'}. ` +
+    `Designer will ${hasWebsite ? 'design and build the agreed responsive website from the approved preview and confirmed written change list' : ads ? 'set up and manage the agreed advertising campaigns' : social ? 'manage the agreed social media services' : 'deliver the agreed services'}. ` +
       (oneTime.length ? `Included: ${list(oneTime)}. ` : '') +
       'Work not listed or approved in writing is outside the fixed fee.',
   );
@@ -265,7 +282,7 @@ export function renderAgreement(input: AgreementInput): { title: string; text: s
     );
   }
 
-  if (input.packages.some((p) => p.key === 'social')) {
+  if (social) {
     section(
       'SOCIAL MEDIA',
       'Client keeps ownership of its social media accounts and grants Designer access through each platform\'s partner or manager tools; Designer will not ask for passwords. ' +
@@ -276,10 +293,16 @@ export function renderAgreement(input: AgreementInput): { title: string; text: s
     );
   }
 
-  if (ads.length) {
+  if (ads) {
+    const budget = { ...MIN_AD_BUDGET_CENTS, ...input.minAdBudgetCents };
+    const mins = [
+      ...(meta ? [`${usd(budget.meta)} on Meta`] : []),
+      ...(google ? [`${usd(budget.google)} on Google`] : []),
+    ];
     section(
       'ADVERTISING',
       'Advertising spend is paid by Client directly to the platform (Meta and/or Google) using Client\'s own payment method and is separate from Designer\'s fees. ' +
+        `Client agrees to a minimum monthly ad budget of ${list(mins)}; below that, campaigns cannot gather enough data to be managed meaningfully, and Designer may pause management until the budget is restored. ` +
         'Client owns its ad accounts and grants Designer partner/manager access; Designer will not ask for passwords. ' +
         'Client approves the monthly ad budget and may change it with written notice. Ads must follow each platform\'s policies, and approval, delivery and costs are controlled by the platform. ' +
         'Campaigns need time to learn and optimize; Designer does not guarantee clicks, leads, sales, rankings or a return on ad spend. ' +

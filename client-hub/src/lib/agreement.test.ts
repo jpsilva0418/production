@@ -85,7 +85,7 @@ describe('agreement', () => {
 
     const input: AgreementInput = {
       ...base,
-      packages: [{ key: 'ads_duo', name: 'Ads Duo', setupCents: 80000, monthlyCents: 150000, minMonths: 3 }],
+      packages: [{ key: 'ads_duo', name: 'Ads Duo', setupCents: 80000, monthlyCents: 150000, minMonths: 3, unlocks: ['meta_ads', 'google_ads'] }],
       lines: [],
       depositPercent: 100,
     };
@@ -206,5 +206,31 @@ describe('agreement', () => {
     });
     expect(text).toContain('PHOTO & VIDEO PRODUCTION');
     expect(text).toContain('nothing is booked until Client approves it');
+  });
+
+  it('ads state the minimum ad budget: Google $900, Meta $500', () => {
+    const both = renderAgreement({
+      ...base,
+      packages: [
+        { key: 'both_edit', name: 'Posting + Ads', setupCents: 50000, monthlyCents: 150000, minMonths: 3, unlocks: ['social', 'meta_ads'], contractText: 'posting and Meta advertising' },
+      ],
+      lines: [{ key: 'ads_google_manage', packageKey: 'meta_ads', contractText: 'monthly Google Ads management alongside Meta', unit: 'monthly', priceCents: 60000 }],
+    }).text;
+    expect(both).toContain('minimum monthly ad budget of $500 on Meta, and $900 on Google');
+    expect(both).toContain('SOCIAL MEDIA');
+    expect(both).toContain('Included each month: posting and Meta advertising, and monthly Google Ads management alongside Meta.');
+    const googleOnly = renderAgreement({
+      ...base,
+      packages: [{ key: 'google_ads', name: 'Google Ads', setupCents: 50000, monthlyCents: 90000, minMonths: 3 }],
+      lines: [],
+    }).text;
+    expect(googleOnly).toContain('minimum monthly ad budget of $900 on Google;');
+    expect(googleOnly).not.toContain('on Meta');
+    const postingOnly = renderAgreement({
+      ...base,
+      packages: [{ key: 'post_finished', name: 'Posting', setupCents: 25000, monthlyCents: 30000, minMonths: 3, unlocks: ['social'] }],
+      lines: [],
+    }).text;
+    expect(postingOnly).not.toContain('ADVERTISING');
   });
 });
