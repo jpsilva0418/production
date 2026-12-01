@@ -15,6 +15,14 @@ create table public.catalog_packages (
   replaces      text[] not null default '{}',
   -- Minimum number of paid months for the monthly part (0 = month to month).
   min_months    int not null default 0 check (min_months between 0 and 24),
+  -- Which checklist families this package opens in the builder (items.package_key values).
+  unlocks       text[] not null default '{}',
+  -- The scope sentence the contract prints for the package itself (may be '').
+  contract_text text not null default '',
+  -- Social/ads packages form a 2-question grid: what (posting/ads/both) × who makes the
+  -- content (finished = Client sends it ready / edit = JP edits Client's content).
+  grid_service  text check (grid_service in ('posting', 'ads', 'both')),
+  grid_content  text check (grid_content in ('finished', 'edit')),
   description   text not null default '',
   sort          int not null default 100,
   active        boolean not null default true
@@ -22,7 +30,9 @@ create table public.catalog_packages (
 
 create table public.catalog_items (
   key           text primary key check (key ~ '^[a-z0-9_]{2,60}$'),
-  package_key   text not null references public.catalog_packages (key) on update cascade,
+  -- The checklist family this item belongs to; packages open families via `unlocks`
+  -- (e.g. both Posting + Ads packages open 'social' and 'meta_ads').
+  package_key   text not null check (package_key ~ '^[a-z0-9_]{2,40}$'),
   label         text not null,                 -- what JP sees next to the checkbox
   contract_text text not null,                 -- the sentence the contract prints
   included      boolean not null default true, -- true = covered by the package price
@@ -48,16 +58,33 @@ create policy admin_all on public.catalog_packages for all to authenticated usin
 create policy admin_all on public.catalog_items    for all to authenticated using (app.is_admin()) with check (app.is_admin());
 grant select, insert, update, delete on public.catalog_packages, public.catalog_items to authenticated;
 
-insert into public.catalog_packages (key, name, setup_cents, monthly_cents, replaces, min_months, description, sort) values
-  ('website',    'Website',            80000, null,   '{}', 0, 'Custom responsive website, designed and built from the approved preview.', 10),
-  ('automation', 'Basic Automation',   50000, null,   '{}', 0, 'Lead capture and follow-up automations so no inquiry is missed.', 20),
-  ('care',       'Care Plan',          null,  2500,   '{}', 0, 'Hosting plus up to 3 edits a month.', 30),
-  ('meta_ads',   'Meta Ads',           50000, 90000,  '{}', 3, 'Facebook + Instagram ads: setup, then monthly management. Ad spend paid by Client.', 40),
-  ('google_ads', 'Google Ads',         50000, 90000,  '{}', 3, 'Google Search ads: setup, then monthly management. Ad spend paid by Client.', 50),
-  ('ads_duo',    'Ads Duo (Meta + Google)', 80000, 150000, '{meta_ads,google_ads}', 3, 'Both platforms under one strategy and one monthly report — saves $200 on setup and $300 a month.', 60),
-  ('social',     'Social Media Management', 15000, 30000, '{}', 3, 'Instagram + Facebook included; extra platforms, content creation and replies are add-ons. Setup covers profile optimization and creating missing accounts.', 65),
-  ('marketing',  'Marketing',          null,  null,   '{}', 0, 'Ongoing SEO — priced per client.', 70),
-  ('extras',     'Add-ons',            null,  null,   '{}', 0, 'Optional extras, each priced separately.', 80);
+-- Prices: JP 2026-12-01. Growth grid: posting $300/$600, ads $900/$1,200, both $1,100/$1,500.
+insert into public.catalog_packages
+  (key, name, setup_cents, monthly_cents, replaces, min_months, unlocks, grid_service, grid_content, contract_text, description, sort) values
+  ('website',    'Website',                 80000,  null,   '{}', 0, '{website}',            null, null, '', 'Custom responsive website, designed and built from the approved preview.', 10),
+  ('automation', 'Basic Automation',        50000,  null,   '{}', 0, '{automation}',         null, null, '', 'Lead capture and follow-up automations so no inquiry is missed.', 20),
+  ('care',       'Care Plan',               null,   2500,   '{}', 0, '{care}',               null, null, '', 'Hosting plus up to 3 edits a month.', 30),
+  ('post_finished', 'Posting — Client sends finished content', 25000, 30000, '{}', 3, '{social}', 'posting', 'finished',
+     'posting Client-supplied finished photos and videos to Instagram and Facebook, up to 3 posts per week (about 12 a month), with captions, hashtags, scheduling and a monthly report',
+     'Client sends ready-to-post content; JP posts it.', 40),
+  ('post_edit',  'Posting — JP edits the content', 25000, 60000, '{}', 3, '{social}', 'posting', 'edit',
+     'editing Client-supplied photos and footage into up to 8 short videos a month and posting to Instagram and Facebook, up to 3 posts per week (about 12 a month), with captions, hashtags, scheduling and a monthly report',
+     'Client sends raw photos/footage; JP edits and posts.', 41),
+  ('ads_finished', 'Ads — Client sends finished content', 50000, 90000, '{}', 3, '{meta_ads}', 'ads', 'finished',
+     'Meta (Facebook and Instagram) advertising using Client-supplied finished ad images and videos',
+     'Meta ads run from ready-made content. Ad spend paid by Client.', 50),
+  ('ads_edit',   'Ads — JP edits the content', 50000, 120000, '{}', 3, '{meta_ads}', 'ads', 'edit',
+     'Meta (Facebook and Instagram) advertising, including editing Client-supplied photos and footage into up to 4 new ad creatives a month',
+     'Meta ads with JP making the ad creatives. Ad spend paid by Client.', 51),
+  ('both_finished', 'Posting + Ads — Client sends finished content', 50000, 110000, '{post_finished,ads_finished}', 3, '{social,meta_ads}', 'both', 'finished',
+     'posting Client-supplied finished photos and videos to Instagram and Facebook, up to 3 posts per week (about 12 a month), and Meta advertising using the same content, with captions, hashtags, scheduling and one combined monthly report',
+     'Saves $100/month versus buying both.', 60),
+  ('both_edit',  'Posting + Ads — JP edits the content', 50000, 150000, '{post_edit,ads_edit}', 3, '{social,meta_ads}', 'both', 'edit',
+     'editing Client-supplied photos and footage into up to 8 short videos a month, posting to Instagram and Facebook up to 3 times per week (about 12 posts a month), and Meta advertising with up to 4 new ad creatives a month from the same material, with one combined monthly report',
+     'Saves $300/month versus buying both.', 61),
+  ('google_ads', 'Google Ads (on its own)', 50000, 90000, '{}', 3, '{google_ads}', null, null, '', 'Google Search ads without Meta. Ad spend paid by Client.', 70),
+  ('marketing',  'SEO',                     null,   null,   '{}', 0, '{marketing}',          null, null, '', 'Ongoing SEO — priced per client.', 80),
+  ('extras',     'Add-ons',                 null,   null,   '{}', 0, '{extras}',             null, null, '', 'Optional extras, each priced separately.', 90);
 
 insert into public.catalog_items (key, package_key, label, contract_text, included, price_cents, unit, default_on, sort, choice_group) values
   -- Website — included in the $800
@@ -88,21 +115,18 @@ insert into public.catalog_items (key, package_key, label, contract_text, includ
   ('care_monitor',    'care', 'Updates, monitoring, backups',    'security updates, uptime monitoring and backups',                                             true, null, 'monthly', true, 30, null),
   -- Meta Ads — setup ($500) + management ($900/month)
   ('meta_tracking',   'meta_ads', 'Pixel + conversion tracking', 'Meta Pixel and conversion tracking setup on Client''s website',                             true, null, 'one_time', true, 10, null),
-  ('meta_setup',      'meta_ads', 'Campaign setup',              'Meta (Facebook and Instagram) campaign setup: objective, audiences, budget plan and ad creative from Client-supplied or agreed assets', true, null, 'one_time', true, 20, null),
+  ('meta_setup',      'meta_ads', 'Campaign setup',              'Meta (Facebook and Instagram) campaign setup: objective, audiences and budget plan', true, null, 'one_time', true, 20, null),
   ('meta_manage',     'meta_ads', 'Monthly management',          'monthly Meta campaign management: monitoring, optimization, audience and creative testing', true, null, 'monthly', true, 30, null),
   ('meta_report',     'meta_ads', 'Monthly report',              'a monthly Meta ads performance summary',                                                       true, null, 'monthly', true, 40, null),
-  ('meta_creative',   'meta_ads', 'New ad creative each month',  'up to 4 new ad creatives (images or short videos from Client-supplied footage) per month',     false, null, 'monthly', false, 50, null),
-  -- Google Ads — setup ($500) + management ($900/month)
+  -- Google added to a Meta ads package (+$300 setup, +$600/month — JP 2026-12-01)
+  ('ads_google_setup','meta_ads', 'Add Google Ads: setup',      'Google Ads keyword research, conversion tracking and Search campaign setup',                 false, 30000, 'one_time', false, 60, null),
+  ('ads_google_manage','meta_ads','Add Google Ads: monthly',    'monthly Google Ads management alongside Meta, reported together',                              false, 60000, 'monthly', false, 61, null),
+  -- Google Ads on its own — setup ($500) + management ($900/month)
   ('google_tracking', 'google_ads', 'Conversion tracking',       'Google Ads conversion tracking setup on Client''s website',                                   true, null, 'one_time', true, 10, null),
   ('google_setup',    'google_ads', 'Keyword research + campaign setup', 'Google Ads keyword research and Search campaign setup: ad groups, ads, extensions and budget plan', true, null, 'one_time', true, 20, null),
   ('google_manage',   'google_ads', 'Monthly management',        'monthly Google Ads management: bids, keywords, negative keywords, ad testing and optimization', true, null, 'monthly', true, 30, null),
   ('google_report',   'google_ads', 'Monthly report',            'a monthly Google Ads performance summary',                                                     true, null, 'monthly', true, 40, null),
   ('google_lsa',      'google_ads', 'Local Services Ads',        'Google Local Services Ads profile setup and management, subject to Google verification',       false, null, 'monthly', false, 50, null),
-  -- Ads Duo — both platforms, one strategy ($800 setup, $1,500/month)
-  ('duo_tracking',    'ads_duo', 'Tracking on both platforms', 'Meta Pixel and Google Ads conversion tracking setup on Client''s website',                       true, null, 'one_time', true, 10, null),
-  ('duo_setup',       'ads_duo', 'Campaign setup on both',     'campaign setup on Meta (Facebook and Instagram) and Google Search under one shared strategy',      true, null, 'one_time', true, 20, null),
-  ('duo_manage',      'ads_duo', 'Monthly management of both', 'monthly management and optimization of both Meta and Google campaigns',                           true, null, 'monthly', true, 30, null),
-  ('duo_report',      'ads_duo', 'One combined monthly report','one combined monthly performance summary across both platforms',                                  true, null, 'monthly', true, 40, null),
   -- Marketing — monthly, priced per client
   ('mkt_seo',         'marketing', 'Monthly SEO',                'ongoing monthly SEO work and a monthly summary (no ranking or lead guarantees)',              false, null, 'monthly', false, 30, null),
   -- Add-ons
@@ -128,8 +152,7 @@ insert into public.catalog_items (key, package_key, label, contract_text, includ
   ('web_language',    'website', 'Second language (each)',      'a second-language version of the site from Client-approved translations',                      false, 30000, 'one_time', false, 180, null),
   ('web_booking_embed','website','Embedded booking widget',     'Client''s booking widget embedded on the site',                                                false, 10000, 'one_time', false, 190, null),
   ('web_store',       'website', 'Online store',                'an online store (products, cart and checkout) as specified in writing',                         false, 120000,'one_time', false, 210, null),
-  -- Social Media Management — $150 setup + $300/month base
-  ('soc_ig_fb',       'social', 'Instagram + Facebook',         'posting to Instagram and Facebook (the same post shared to both)',                             true,  null,  'monthly', true,  10, null),
+  -- Social posting add-ons (any package that unlocks 'social')
   ('soc_tiktok',      'social', 'TikTok',                       'posting to TikTok',                                                                            false, 10000, 'monthly', false, 20, null),
   ('soc_linkedin',    'social', 'LinkedIn',                     'posting to LinkedIn',                                                                          false, 10000, 'monthly', false, 30, null),
   ('soc_youtube',     'social', 'YouTube Shorts',               'posting to YouTube Shorts',                                                                    false, 10000, 'monthly', false, 40, null),
@@ -137,18 +160,16 @@ insert into public.catalog_items (key, package_key, label, contract_text, includ
   ('soc_pinterest',   'social', 'Pinterest',                    'posting to Pinterest',                                                                         false, 10000, 'monthly', false, 60, null),
   ('soc_x',           'social', 'X (Twitter)',                  'posting to X',                                                                                 false, 10000, 'monthly', false, 70, null),
   ('soc_setup',       'social', 'Profile setup + new accounts', 'one-time profile optimization (bio, links, highlights, branding) on each included platform, and creation of any accounts Client does not yet have', true, null, 'one_time', true, 80, null),
-  ('soc_src_client',  'social', 'Client sends finished content','captions, scheduling and posting of finished photos and videos supplied by Client',            true,  null,  'monthly', true,  100, 'social_content'),
-  ('soc_src_edit',    'social', 'I edit their raw footage',     'editing Client-supplied raw photos and footage into up to 8 reels/posts per month, plus captions, scheduling and posting', false, 30000, 'monthly', false, 110, 'social_content'),
-  ('soc_src_film',    'social', 'Hired crew films + I edit',    'on-site filming by a third-party videographer arranged by Designer, on the terms in Photo & Video Production, and editing of that footage into up to 8 reels/posts per month, plus captions, scheduling and posting', false, 30000, 'monthly', false, 120, 'social_content'),
-  ('soc_freq_3',      'social', '3 posts a week',               'up to 3 posts per week (about 12 a month: up to 8 short videos, the rest photo or carousel posts)', true, null, 'monthly', true, 200, 'social_frequency'),
-  ('soc_freq_5',      'social', '5 posts a week',               'up to 5 posts per week (about 21 a month: up to 12 short videos, the rest photo or carousel posts)', false, 15000, 'monthly', false, 210, 'social_frequency'),
+  ('soc_more_posts',  'social', '5 posts a week instead of 3',  'up to 5 posts per week (about 21 a month) instead of 3',                                       false, 20000, 'monthly', false, 90, null),
+  ('soc_replies',     'social', 'Reply to comments + DMs',      'replying to comments and direct messages on business days (Monday to Friday), escalating anything that needs Client''s answer', false, 20000, 'monthly', false, 95, null),
+  ('soc_src_film',    'social', 'Hired crew films the content', 'on-site filming by a third-party photographer or videographer arranged by Designer, on the terms in Photo & Video Production', false, null, 'monthly', false, 120, null),
   -- Hired-crew shoot cadence (only when soc_src_film is ticked). Each shoot quoted later.
   ('soc_shoot_q3',    'social', 'Shoot every 3 months',         'one third-party content shoot every 3 months (about 2 hours, aiming for 10 to 15 short video clips and 25 to 40 photos), each quoted separately', true, null, 'monthly', true, 130, 'social_shoot_cadence'),
   ('soc_shoot_q2',    'social', 'Shoot every 2 months',         'one third-party content shoot every 2 months (about 2 hours, aiming for 10 to 15 short video clips and 25 to 40 photos), each quoted separately', true, null, 'monthly', false, 131, 'social_shoot_cadence'),
   ('soc_shoot_q1',    'social', 'Shoot every month',            'one third-party content shoot every month (about 2 hours, aiming for 10 to 15 short video clips and 25 to 40 photos), each quoted separately', true, null, 'monthly', false, 132, 'social_shoot_cadence'),
-  ('soc_replies',     'social', 'Reply to comments + DMs',      'replying to comments and direct messages on business days, escalating anything that needs Client''s answer', false, 15000, 'monthly', false, 300, null),
   -- Care Plan — handoff when hosting ends
   ('care_handoff',    'extras', 'Site handoff (leaving Care Plan)', 'delivery of the website files and handoff instructions when Client leaves the Care Plan', false, 10000, 'one_time', false, 70, null);
 
 update public.catalog_items set quote_later = true where key in ('web_photos_shoot', 'soc_src_film', 'soc_shoot_q3', 'soc_shoot_q2', 'soc_shoot_q1');
+update public.catalog_items set default_on = true where key = 'soc_setup';
 update public.catalog_items set requires_item = 'soc_src_film' where choice_group = 'social_shoot_cadence';

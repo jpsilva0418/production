@@ -227,14 +227,22 @@ describe.skipIf(!DB_URL)('service catalog', () => {
       expect((await q('select * from catalog_packages')).rowCount).toBe(0);
     });
     const prices = (await p.query(`select key, setup_cents, monthly_cents from catalog_packages order by sort`)).rows;
-    expect(prices.slice(0, 6)).toEqual([
+    expect(prices.slice(0, 9)).toEqual([
       { key: 'website', setup_cents: '80000', monthly_cents: null },
       { key: 'automation', setup_cents: '50000', monthly_cents: null },
       { key: 'care', setup_cents: null, monthly_cents: '2500' },
-      { key: 'meta_ads', setup_cents: '50000', monthly_cents: '90000' },
-      { key: 'google_ads', setup_cents: '50000', monthly_cents: '90000' },
-      { key: 'ads_duo', setup_cents: '80000', monthly_cents: '150000' },
+      { key: 'post_finished', setup_cents: '25000', monthly_cents: '30000' },
+      { key: 'post_edit', setup_cents: '25000', monthly_cents: '60000' },
+      { key: 'ads_finished', setup_cents: '50000', monthly_cents: '90000' },
+      { key: 'ads_edit', setup_cents: '50000', monthly_cents: '120000' },
+      { key: 'both_finished', setup_cents: '50000', monthly_cents: '110000' },
+      { key: 'both_edit', setup_cents: '50000', monthly_cents: '150000' },
     ]);
+    // Every checklist family is opened by at least one package.
+    const orphans = await p.query(
+      `select distinct package_key from catalog_items i where not exists (select 1 from catalog_packages c where i.package_key = any(c.unlocks))`,
+    );
+    expect(orphans.rows).toEqual([]);
     await p.end();
   });
 });
