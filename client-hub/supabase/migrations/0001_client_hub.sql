@@ -310,6 +310,7 @@ do $$ declare t text; begin
   end loop;
 end $$;
 create policy admin_read on public.activity for select to authenticated using (app.is_admin());
+create policy admin_insert on public.activity for insert to authenticated with check (app.is_admin() and actor_id = auth.uid());
 
 -- Clients: read their own profile and their own businesses' rows. No access at all to
 -- inquiries or private_notes.

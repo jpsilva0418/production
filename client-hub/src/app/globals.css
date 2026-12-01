@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* JP Silva Digital identity: cool-white ground, one blue accent, bold system type,
+   big rounded cards with soft shadows (tokens from jp-web-design/src/styles/global.css). */
+@theme {
+  --color-paper: #f6f8fc;
+  --color-panel: #eef2f9;
+  --color-card: #ffffff;
+  --color-ink: #10182b;
+  --color-graphite: #5a6478;
+  --color-accent: #2f5cf0;
+  --color-accent-dk: #2148c9;
+  --color-rule: #e4e9f2;
+  --color-rule-hi: #cdd6e6;
+  --color-blue-soft: #e8eeff;
+  --color-red-t: #bb2f23;
+  --color-red-soft: #fdeeec;
+  --color-green-t: #0d6b40;
+  --color-green-soft: #e9f7f0;
+  --color-amber-t: #96660b;
+  --color-amber-soft: #fdf6e5;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius-card: 20px;
+}
+
+:root { color-scheme: light; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--color-paper);
+  background-image: radial-gradient(var(--color-rule) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+@layer components {
+  .card {
+    background: var(--color-card);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    box-shadow: 0 10px 30px -12px rgba(16, 24, 43, 0.14);
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+    min-height: 2.75rem; padding: 0 1.1rem; border-radius: 999px;
+    font-weight: 700; font-size: .95rem; border: 1px solid transparent;
+    transition: background .15s, border-color .15s, transform .1s; cursor: pointer;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--color-accent); color: #fff; }
+  .btn-primary:hover { background: var(--color-accent-dk); }
+  .btn-ghost { background: #fff; border-color: var(--color-rule-hi); color: var(--color-ink); }
+  .btn-ghost:hover { border-color: var(--color-accent); }
+  .btn-danger { background: #fff; border-color: #f7d8d4; color: var(--color-red-t); }
+  .btn-sm { min-height: 2.25rem; padding: 0 .85rem; font-size: .85rem; }
+  .field { display: grid; gap: .3rem; font-size: .875rem; font-weight: 600; }
+  .field > span { color: var(--color-graphite); }
+  .field input, .field select, .field textarea, input.input, select.input, textarea.input {
+    width: 100%; min-height: 2.75rem; padding: .55rem .8rem; border-radius: 12px;
+    border: 1px solid var(--color-rule-hi); background: #fff; font: inherit; font-weight: 400;
+    color: var(--color-ink);
+  }
+  .field textarea, textarea.input { min-height: 6rem; }
+  .label { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-graphite); }
+  .pill { display: inline-flex; align-items: center; padding: .15rem .6rem; border-radius: 999px; font-size: .75rem; font-weight: 700; }
+  a.link { color: var(--color-accent); font-weight: 600; }
+  a.link:hover { text-decoration: underline; }
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--color-accent) 45%, transparent); outline-offset: 2px; }
+  table.list { width: 100%; border-collapse: collapse; font-size: .925rem; }
+  table.list th { text-align: left; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-graphite); padding: .5rem .75rem; }
+  table.list td { padding: .7rem .75rem; border-top: 1px solid var(--color-rule); vertical-align: top; }
+}
