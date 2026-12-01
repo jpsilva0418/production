@@ -35,6 +35,9 @@ create table public.catalog_items (
   -- Third-party shoots: the price is OPTIONAL in the builder. Entered → part of the contract
   -- total. Left blank → quoted later through a portal change order. JP decides per client.
   quote_later   boolean not null default false,
+  -- A choice group that only applies when another item is ticked (shoot cadence applies
+  -- only when a hired crew films the social content).
+  requires_item text,
   sort          int not null default 100,
   active        boolean not null default true
 );
@@ -137,10 +140,15 @@ insert into public.catalog_items (key, package_key, label, contract_text, includ
   ('soc_src_client',  'social', 'Client sends finished content','captions, scheduling and posting of finished photos and videos supplied by Client',            true,  null,  'monthly', true,  100, 'social_content'),
   ('soc_src_edit',    'social', 'I edit their raw footage',     'editing Client-supplied raw photos and footage into up to 8 reels/posts per month, plus captions, scheduling and posting', false, 30000, 'monthly', false, 110, 'social_content'),
   ('soc_src_film',    'social', 'Hired crew films + I edit',    'on-site filming by a third-party videographer arranged by Designer, on the terms in Photo & Video Production, and editing of that footage into up to 8 reels/posts per month, plus captions, scheduling and posting', false, 30000, 'monthly', false, 120, 'social_content'),
-  ('soc_freq_3',      'social', '3 posts a week',               'up to 3 posts per week',                                                                       true,  null,  'monthly', true,  200, 'social_frequency'),
-  ('soc_freq_5',      'social', '5 posts a week',               'up to 5 posts per week',                                                                       false, 15000, 'monthly', false, 210, 'social_frequency'),
+  ('soc_freq_3',      'social', '3 posts a week',               'up to 3 posts per week (about 12 a month: up to 8 short videos, the rest photo or carousel posts)', true, null, 'monthly', true, 200, 'social_frequency'),
+  ('soc_freq_5',      'social', '5 posts a week',               'up to 5 posts per week (about 21 a month: up to 12 short videos, the rest photo or carousel posts)', false, 15000, 'monthly', false, 210, 'social_frequency'),
+  -- Hired-crew shoot cadence (only when soc_src_film is ticked). Each shoot quoted later.
+  ('soc_shoot_q3',    'social', 'Shoot every 3 months',         'one third-party content shoot every 3 months (about 2 hours, aiming for 10 to 15 short video clips and 25 to 40 photos), each quoted separately', true, null, 'monthly', true, 130, 'social_shoot_cadence'),
+  ('soc_shoot_q2',    'social', 'Shoot every 2 months',         'one third-party content shoot every 2 months (about 2 hours, aiming for 10 to 15 short video clips and 25 to 40 photos), each quoted separately', true, null, 'monthly', false, 131, 'social_shoot_cadence'),
+  ('soc_shoot_q1',    'social', 'Shoot every month',            'one third-party content shoot every month (about 2 hours, aiming for 10 to 15 short video clips and 25 to 40 photos), each quoted separately', true, null, 'monthly', false, 132, 'social_shoot_cadence'),
   ('soc_replies',     'social', 'Reply to comments + DMs',      'replying to comments and direct messages on business days, escalating anything that needs Client''s answer', false, 15000, 'monthly', false, 300, null),
   -- Care Plan — handoff when hosting ends
   ('care_handoff',    'extras', 'Site handoff (leaving Care Plan)', 'delivery of the website files and handoff instructions when Client leaves the Care Plan', false, 10000, 'one_time', false, 70, null);
 
-update public.catalog_items set quote_later = true where key in ('web_photos_shoot', 'soc_src_film');
+update public.catalog_items set quote_later = true where key in ('web_photos_shoot', 'soc_src_film', 'soc_shoot_q3', 'soc_shoot_q2', 'soc_shoot_q1');
+update public.catalog_items set requires_item = 'soc_src_film' where choice_group = 'social_shoot_cadence';

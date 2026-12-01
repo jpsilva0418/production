@@ -40,6 +40,15 @@ shoot quote in the portal (a `production` request with a quote); the client's Ap
 written approval, bills it, and the quote is paid before booking. JP prices each quote
 (crew cost + his own coordination — Claude suggests about $100, JP's call per job).
 
+## Social media content from a hired crew (Claude's recommendation, JP 2026-12-01 asked)
+Crews cost roughly $500–$1,500+ per shoot, so shoots are **batched into a content bank**:
+one ~2-hour shoot aims for 10–15 short videos + 25–40 photos, which covers 2–3 months at
+3 posts/week. Cadence is a required choice when "Hired crew films" is ticked: every 3 months
+(default), every 2 months, or monthly. Every shoot is quoted separately (price blank).
+The $300/month covers JP's editing and posting: 3 posts/week ≈ 12/month (≤ 8 videos + photo
+posts); 5 posts/week ≈ 21/month (≤ 12 videos), +$150. Budget alternative: the client films on
+their phone from JP's shot list ("client sends raw footage", $300/month, no crew cost).
+
 ## Recommended by Claude — awaiting JP's confirmation
 | Item | Default | Why |
 |---|---|---|

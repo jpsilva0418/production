@@ -182,4 +182,29 @@ describe('agreement', () => {
     expect(text).toContain('included at the agreed price above');
     expect(text).not.toContain('nothing is booked until Client approves it');
   });
+
+  it('shoot cadence is required only when a hired crew films', () => {
+    const items = [
+      { key: 'soc_src_client', packageKey: 'social', choiceGroup: 'social_content', label: 'Client sends' },
+      { key: 'soc_src_film', packageKey: 'social', choiceGroup: 'social_content', label: 'Hired crew' },
+      { key: 'soc_shoot_q3', packageKey: 'social', choiceGroup: 'social_shoot_cadence', label: 'Every 3 months', requiresItem: 'soc_src_film' },
+      { key: 'soc_shoot_q1', packageKey: 'social', choiceGroup: 'social_shoot_cadence', label: 'Monthly', requiresItem: 'soc_src_film' },
+    ];
+    expect(choiceProblems(['soc_src_client'], items, ['social'])).toEqual([]);
+    expect(choiceProblems(['soc_src_film'], items, ['social'])).toEqual(['Pick exactly one of: Every 3 months / Monthly']);
+    expect(choiceProblems(['soc_src_film', 'soc_shoot_q3'], items, ['social'])).toEqual([]);
+  });
+
+  it('a social plan with a hired crew says each shoot is quoted separately', () => {
+    const { text } = renderAgreement({
+      ...base,
+      packages: [{ key: 'social', name: 'Social', setupCents: 15000, monthlyCents: 30000, minMonths: 3 }],
+      lines: [
+        { key: 'soc_src_film', packageKey: 'social', contractText: 'on-site filming by a third-party videographer', unit: 'monthly', priceCents: 30000 },
+        { key: 'soc_shoot_q3', packageKey: 'social', contractText: 'one third-party content shoot every 3 months', unit: 'monthly', priceCents: 0 },
+      ],
+    });
+    expect(text).toContain('PHOTO & VIDEO PRODUCTION');
+    expect(text).toContain('nothing is booked until Client approves it');
+  });
 });

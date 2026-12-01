@@ -49,18 +49,19 @@ export const DRAFT_SECTIONS = ['MONTHLY SERVICES', 'ADVERTISING', 'SOCIAL MEDIA'
 
 /** Third-party shoot items. With a price entered, the shoot is part of the contract total;
  *  left at 0 it is quoted later through a portal change order. JP decides per client. */
-export const QUOTE_LATER = ['web_photos_shoot', 'soc_src_film'];
+export const QUOTE_LATER = ['web_photos_shoot', 'soc_src_film', 'soc_shoot_q3', 'soc_shoot_q2', 'soc_shoot_q1'];
 
 /** Items that share a choice_group are alternatives: exactly one must be ticked when any
  *  item of the group's package is in play. Returns a message per broken group. */
 export function choiceProblems(
   ticked: string[],
-  items: { key: string; packageKey: string; choiceGroup: string | null; label: string }[],
+  items: { key: string; packageKey: string; choiceGroup: string | null; label: string; requiresItem?: string | null }[],
   packages: string[],
 ): string[] {
   const groups = new Map<string, { pkg: string; labels: string[]; picked: number }>();
   for (const it of items) {
     if (!it.choiceGroup || !packages.includes(it.packageKey)) continue;
+    if (it.requiresItem && !ticked.includes(it.requiresItem)) continue;
     const g = groups.get(it.choiceGroup) ?? { pkg: it.packageKey, labels: [], picked: 0 };
     g.labels.push(it.label);
     if (ticked.includes(it.key)) g.picked += 1;
@@ -251,7 +252,8 @@ export function renderAgreement(input: AgreementInput): { title: string; text: s
 
   const shoot = input.lines.filter((l) => QUOTE_LATER.includes(l.key));
   if (shoot.length) {
-    const priced = shoot.every((l) => l.priceCents > 0);
+    // Monthly cadence lines are always quoted per shoot; a one-time website shoot may be priced now.
+    const priced = shoot.every((l) => l.priceCents > 0 || l.unit === 'monthly') && shoot.some((l) => l.priceCents > 0 && l.unit === 'one_time');
     section(
       'PHOTO & VIDEO PRODUCTION',
       'Photo and video shoots are produced by a third-party photographer or videographer that Designer arranges and directs. ' +
