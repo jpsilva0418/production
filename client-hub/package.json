@@ -1,0 +1,35 @@
+{
+  "name": "leti-bridal-portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Leti Silva Beauty — The Bridal Atelier (private bridal CRM + client portal). Separate Worker; never deployed with the public website.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev --env dev --var PREVIEW_ACCESS_KEY:local-preview-key",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p test/tsconfig.json",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:deploy-guard": "node --test scripts/assert-target.test.mjs",
+    "test:e2e": "playwright test --trace off",
+    "build": "wrangler deploy --env dev --dry-run --outdir .build",
+    "audit:runtime": "npm audit --omit=dev --audit-level=high",
+    "check": "npm run typecheck && npm run lint && npm run test:deploy-guard && npm test && npm run build",
+    "deploy:preview": "node scripts/deploy.mjs preview"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.8",
+    "@cloudflare/vitest-plugin": "^1.8.4",
+    "@cloudflare/workers-types": "^5.20261117.1",
+    "@playwright/test": "^1.63.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.164.0"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  }
+}

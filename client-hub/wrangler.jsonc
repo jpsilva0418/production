@@ -1,0 +1,48 @@
+{
+  // Leti Silva Beauty — The Bridal Atelier (private bridal CRM + client portal).
+  //
+  // A SEPARATE Worker from the public website (../wrangler.jsonc → "leti-silva-beauty").
+  // Nothing here is read by, deployed with, or shared with the public site, and nothing
+  // here references any other project. Worker, database and bucket names all start with
+  // "leti-bridal-portal" — scripts/assert-target.mjs refuses to deploy anything else.
+  //
+  // Remote deploys never use this file directly: scripts/deploy.mjs verifies the target,
+  // resolves the real D1 / R2 resources and writes a generated config. See README.md.
+  "name": "leti-bridal-portal",
+  "main": "src/index.ts",
+  // Leti's Cloudflare account (an identifier, not a credential — same as the public site).
+  "account_id": "da0473336f9bf87219e0789b40cf25d0",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // Leti's agreement template is bundled into the Worker (private, never a public URL).
+  "rules": [{ "type": "Data", "globs": ["**/*.pdf"], "fallthrough": true }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PortalStore"] }],
+  "env": {
+    // Local development, unit tests and browser tests. Everything is simulated on this
+    // machine by Miniflare — no Cloudflare account, no network, no real data.
+    "dev": {
+      "name": "leti-bridal-portal-dev",
+      "vars": {
+        "PORTAL_ENV": "dev",
+        "DATA_BACKEND": "d1",
+        "FILE_BACKEND": "r2",
+        "EMAIL_MODE": "capture",
+        "SIGNING_MODE": "demo",
+        "STRIPE_MODE": "disabled"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "leti-bridal-portal-dev-db",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "r2_buckets": [{ "binding": "FILES", "bucket_name": "leti-bridal-portal-dev-files" }],
+      "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "PortalStore" }] },
+      "triggers": { "crons": [] }
+    }
+  }
+}

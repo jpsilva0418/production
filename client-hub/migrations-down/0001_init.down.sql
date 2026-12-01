@@ -1,0 +1,21 @@
+-- Reverses migrations/0001_init.sql. Destroys all portal data: export first (see README).
+DROP TABLE IF EXISTS settings;
+DROP TABLE IF EXISTS audit_log;
+DROP TABLE IF EXISTS email_outbox;
+DROP TABLE IF EXISTS stripe_events;
+DROP TABLE IF EXISTS receipts;
+DROP TABLE IF EXISTS charges;
+DROP TRIGGER IF EXISTS signatures_no_delete;
+DROP TRIGGER IF EXISTS signatures_no_update;
+DROP TABLE IF EXISTS signatures;
+DROP TRIGGER IF EXISTS agreements_keep_history;
+DROP TRIGGER IF EXISTS agreements_signed_is_final;
+DROP TRIGGER IF EXISTS agreements_content_immutable;
+DROP TABLE IF EXISTS agreements;
+DROP TABLE IF EXISTS files;
+DROP TABLE IF EXISTS rate_limits;
+DROP TABLE IF EXISTS sessions;
+DROP TABLE IF EXISTS login_tokens;
+DROP TABLE IF EXISTS invitations;
+DROP TABLE IF EXISTS weddings;
+DROP TABLE IF EXISTS users;
