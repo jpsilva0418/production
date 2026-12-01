@@ -3,6 +3,9 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { requireAdmin, siteUrl } from '@/lib/auth';
 import { parseMoney, text } from '@/lib/format';
+import { after } from 'next/server';
+import { sendEmail, memberEmails } from '@/lib/email';
+import { usd } from '@/lib/format';
 import { log } from '@/lib/log';
 import { serviceClient } from '@/lib/supabase/service';
 
@@ -243,6 +246,15 @@ export async function adminCreateRequest(fd: FormData) {
     .select('id')
     .single();
   await log(me, clientId, quote ? 'quote.sent' : 'request.created', { request: data?.id }, true);
+  if (data) {
+    const to = await memberEmails(me.supabase, clientId);
+    const title = text(fd, 'title', 200) || 'Request';
+    after(() =>
+      sendEmail(to, quote ? `Quote to approve: ${title}` : `New item from JP: ${title}`,
+        quote ? [`JP Silva Digital sent you a quote of ${usd(quote)} for “${title}”.`, 'Approve or decline it in your portal — nothing is billed without your OK.'] : [`JP added “${title}” to your requests.`],
+        `/portal/requests/${data.id}`),
+    );
+  }
   redirect(data ? `/admin/requests/${data.id}` : `/admin/clients/${clientId}`);
 }
 
@@ -256,9 +268,22 @@ export async function updateRequest(fd: FormData) {
     .from('requests')
     .update({ status, quote_cents: status === 'quoted' ? quote : undefined, updated_at: new Date().toISOString() })
     .eq('id', id)
-    .select('client_id')
+    .select('client_id, title')
     .single();
-  if (r) await log(me, r.client_id, 'request.status', { request: id, status }, true);
+  if (r) {
+    await log(me, r.client_id, 'request.status', { request: id, status }, true);
+    const msg: Record<string, [string, string]> = {
+      quoted: [`Quote to approve: ${r.title}`, `JP Silva Digital quoted ${usd(quote)} for “${r.title}”. Approve or decline it in your portal.`],
+      done: [`Done: ${r.title}`, `Your request “${r.title}” is complete.`],
+      waiting: [`JP needs something from you: ${r.title}`, `To keep “${r.title}” moving, please check the conversation in your portal.`],
+      in_progress: [`Started: ${r.title}`, `JP is working on “${r.title}”.`],
+    };
+    const m = msg[status];
+    if (m) {
+      const to = await memberEmails(me.supabase, r.client_id);
+      after(() => sendEmail(to, m[0], [m[1]], `/portal/requests/${id}`));
+    }
+  }
   revalidatePath(`/admin/requests/${id}`);
 }
 
@@ -266,8 +291,12 @@ export async function adminComment(fd: FormData) {
   const me = await requireAdmin();
   const id = uuid(fd.get('request_id'));
   const body = text(fd, 'body', 5000);
-  const { data: r } = await me.supabase.from('requests').select('client_id').eq('id', id).single();
-  if (r && body) await me.supabase.from('request_comments').insert({ request_id: id, client_id: r.client_id, author_id: me.userId, body });
+  const { data: r } = await me.supabase.from('requests').select('client_id, title').eq('id', id).single();
+  if (r && body) {
+    await me.supabase.from('request_comments').insert({ request_id: id, client_id: r.client_id, author_id: me.userId, body });
+    const to = await memberEmails(me.supabase, r.client_id);
+    after(() => sendEmail(to, `New reply: ${r.title}`, ['JP Silva Digital replied:', body.slice(0, 600)], `/portal/requests/${id}`));
+  }
   revalidatePath(`/admin/requests/${id}`);
 }
 
@@ -287,6 +316,9 @@ export async function addBill(fd: FormData) {
     status: 'due',
   });
   await log(me, clientId, 'bill.created', { amount }, true);
+  const to = await memberEmails(me.supabase, clientId);
+  const label = text(fd, 'label', 200) || 'Invoice';
+  after(() => sendEmail(to, `Invoice: ${label} — ${usd(amount)}`, [`A new invoice is ready: ${label}, ${usd(amount)}.`], '/portal/billing'));
   revalidatePath(`/admin/clients/${clientId}`);
   revalidatePath('/admin/billing');
 }
@@ -303,9 +335,14 @@ export async function setBillStatus(fd: FormData) {
       paid_method: status === 'paid' ? text(fd, 'method', 40) || 'manual' : '',
     })
     .eq('id', id)
-    .select('client_id')
+    .select('client_id, label, amount_cents')
     .single();
-  if (data) await log(me, data.client_id, `bill.${status}`, { bill: id }, true);
+  if (data) {
+    await log(me, data.client_id, `bill.${status}`, { bill: id }, true);
+    const to = await memberEmails(me.supabase, data.client_id);
+    if (status === 'due') after(() => sendEmail(to, `Invoice: ${data.label} — ${usd(data.amount_cents)}`, [`A new invoice is ready: ${data.label}, ${usd(data.amount_cents)}.`], '/portal/billing'));
+    if (status === 'paid') after(() => sendEmail(to, `Payment received — ${usd(data.amount_cents)}`, [`Thank you! We recorded your payment for ${data.label}.`], '/portal/billing'));
+  }
   revalidatePath('/admin/billing');
   if (data) revalidatePath(`/admin/clients/${data.client_id}`);
 }

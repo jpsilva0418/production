@@ -213,6 +213,35 @@ describe.skipIf(!DB_URL)('database security', () => {
     expect(bill.rows[0]).toEqual({ amount_cents: '45000', status: 'due' });
   });
 
+  describe('card payments', () => {
+    let bill: string;
+    beforeAll(async () => {
+      bill = (await pool.query(`insert into billing_items (client_id, label, amount_cents, status) values ($1,'Deposit',40000,'due') returning id`, [alpha])).rows[0].id;
+    });
+
+    it('clients and JP cannot mark a bill paid by card — only the service role can', async () => {
+      await expect(as(pool, ANA, (q) => q(`select record_stripe_payment('evt_1','checkout.session.completed',$1,'cs_1',40000)`, [bill]))).rejects.toThrow(/permission denied/);
+      await expect(as(pool, ADMIN, (q) => q(`select record_stripe_payment('evt_1','checkout.session.completed',$1,'cs_1',40000)`, [bill]))).rejects.toThrow(/permission denied/);
+    });
+
+    it('rejects a wrong amount, then records the payment exactly once', async () => {
+      const svc = async (evt: string, amount: number) => {
+        const c = await pool.connect();
+        try {
+          await c.query('begin'); await c.query('set local role service_role');
+          const r = await c.query(`select record_stripe_payment($1,'checkout.session.completed',$2,'cs_1',$3) as r`, [evt, bill, amount]);
+          await c.query('commit'); return r.rows[0].r;
+        } catch (e) { await c.query('rollback'); throw e; } finally { c.release(); }
+      };
+      await expect(svc('evt_bad', 100)).rejects.toThrow(/amount mismatch/);
+      expect(await svc('evt_ok', 40000)).toBe('paid');
+      expect(await svc('evt_ok', 40000)).toBe('duplicate');
+      expect(await svc('evt_other', 40000)).toBe('duplicate');
+      const row = (await pool.query(`select status, paid_method, paid_amount_cents from billing_items where id = $1`, [bill])).rows[0];
+      expect(row).toEqual({ status: 'paid', paid_method: 'card', paid_amount_cents: '40000' });
+    });
+  });
+
   it('the activity log is append-only', async () => {
     await expect(pool.query(`delete from activity`)).rejects.toThrow(/append-only/);
   });

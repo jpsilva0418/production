@@ -50,9 +50,33 @@ npm run typecheck && npm run build
 6. Production email: Supabase's built-in mailer is rate-limited; connect an SMTP provider
    (e.g. Resend) under Authentication → SMTP before inviting real clients.
 
+7. **Storage → Settings:** the per-file upload limit is the only cap on uploads (Supabase Free
+   allows up to 50 MB per file; Pro raises it). Uploads go browser → storage directly.
+
 ## Vercel
 Root Directory `client-hub`, framework Next.js. Environment variables: see `.env.example`.
 
+## Email alerts
+Sent through Resend from jpsilvadigital.com (already verified in JP's Resend account for the
+website). Create a sending key for the hub there and set `RESEND_API_KEY`, `EMAIL_FROM`,
+`ADMIN_EMAIL`. Without a key, alerts are skipped and logged — nothing else breaks.
+- To JP: new request (flagged URGENT when marked), client reply, quote approved/declined,
+  contract signed, client upload, card payment.
+- To clients: reply from JP, quote to approve, request started/done/waiting, contract ready to
+  sign, signed confirmation, new invoice, payment received, new delivered file.
+
+## Card payments (Stripe)
+1. Stripe Dashboard → Developers → API keys: copy the secret key into `STRIPE_SECRET_KEY`
+   (use the test key first).
+2. Developers → Webhooks → Add endpoint `https://<hub-domain>/api/stripe/webhook`, events
+   `checkout.session.completed` and `checkout.session.async_payment_succeeded`; copy its
+   signing secret into `STRIPE_WEBHOOK_SECRET`.
+3. Pay buttons appear on clients' due invoices once both are set. A bill is marked paid only
+   by the verified webhook, only for the exact amount, and only once.
+
+## Website inquiries
+See `docs/website-inquiry-forward.md` (not applied to the live site yet).
+
 ## Not built yet
-Card payments (Stripe), email notifications for new requests/messages, a PDF copy of signed
-contracts, the website inquiry form posting straight into Inquiries.
+Monthly retainers as automatic Stripe subscriptions (today each month is an invoice JP sends),
+a PDF copy of signed contracts.

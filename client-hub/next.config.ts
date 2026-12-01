@@ -12,9 +12,6 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { unoptimized: true },
-  // Vercel caps a function request at 4.5 MB, so uploads stop at 4 MB; bigger files go as a
-  // shared link in a request.
-  experimental: { serverActions: { bodySizeLimit: '4.5mb' } },
   async headers() {
     return [{ source: '/(.*)', headers: SECURITY_HEADERS }];
   },

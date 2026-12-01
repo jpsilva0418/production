@@ -5,6 +5,8 @@ import { renderAgreement, totals } from '@/lib/agreement';
 import { requireAdmin, type Me } from '@/lib/auth';
 import { type AgreementConfig, buildInput, type CatalogItem, type CatalogPackage, normalizeConfig, settle, sha256Hex } from '@/lib/builder';
 import { parseMoney } from '@/lib/format';
+import { after } from 'next/server';
+import { memberEmails, sendEmail } from '@/lib/email';
 import { log } from '@/lib/log';
 
 const uuid = (v: FormDataEntryValue | null) => {
@@ -108,6 +110,8 @@ export async function sendAgreement(fd: FormData) {
     await me.supabase.from('billing_items').insert(bills.map((b) => ({ ...b, client_id: a.client_id, project_id: a.project_id, agreement_id: id, status: 'scheduled' })));
   await me.supabase.from('projects').update({ stage: 'contract', updated_at: new Date().toISOString() }).eq('id', a.project_id).eq('stage', 'proposal');
   await log(me, a.client_id, 'agreement.sent', { agreement: id, total: t.total, monthly: t.monthly }, true);
+  const to = await memberEmails(me.supabase, a.client_id);
+  after(() => sendEmail(to, `Your ${title} is ready to sign`, ['JP Silva Digital sent your agreement. Read it and sign in your portal — it takes about a minute.'], `/portal/agreements/${id}`));
   revalidatePath(`/admin/clients/${a.client_id}`);
   redirect(`/admin/agreements/${id}?sent=1`);
 }

@@ -19,6 +19,7 @@ create function auth.uid() returns uuid language sql stable as
   $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 grant usage on schema auth to authenticated, anon;
 grant usage on schema public to authenticated, anon;
+do $$ begin if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role nologin; end if; end $$;
 `;
 
 export async function freshDatabase(): Promise<pg.Pool> {
@@ -35,6 +36,8 @@ export async function freshDatabase(): Promise<pg.Pool> {
   for (const f of readdirSync(dir).filter((n) => n.endsWith('.sql')).sort()) {
     await pool.query(readFileSync(join(dir, f), 'utf8'));
   }
+  // Supabase grants its service role table access; mirror that for the webhook tests.
+  await pool.query('grant usage on schema public, app to service_role; grant select, insert, update on all tables in schema public to service_role');
   return pool;
 }
 
