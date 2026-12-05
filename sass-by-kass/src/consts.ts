@@ -43,21 +43,18 @@ export const SITE = {
   area: { label: 'Massachusetts', region: 'Massachusetts', regionCode: 'MA' },
   specialties: ['Bridal hair', 'Hand-tied extensions', 'Dimensional color'] as const,
   links: {
-    about: '/about',
-    services: '/services',
+    bridalPage: '/bridal',
     portfolio: '/portfolio',
     reviews: '/reviews',
-    book: '/book',
-    blog: '/blog',
     bridalInquiry: '/bridal-inquiry',
   },
+  /** Navigation, simplified with Kass's feedback (Dec 2026): her About lives on the home page,
+   *  bridal portfolio and makeup recommendations live on the bridal page, salon booking goes
+   *  straight to GlossGenius, and there is no blog (she does not want one). */
   nav: [
-    { href: '/about', label: 'About Kass', note: 'The artist behind the chair' },
-    { href: '/services', label: 'Bridal Services', note: 'Weddings, then the salon' },
-    { href: '/portfolio', label: 'Portfolio', note: 'Photos and films' },
+    { href: '/bridal', label: 'Bridal Services', note: 'Weddings and bridal parties' },
+    { href: 'https://sassbykass.glossgenius.com/', label: 'In-Salon Services', note: 'Book on GlossGenius' },
     { href: '/reviews', label: 'Reviews', note: 'Kind words from clients' },
-    { href: '/blog', label: 'Blog', note: 'Bridal hair notes' },
-    { href: '/book', label: 'Book / Inquire', note: 'Wedding or salon' },
   ],
 } as const;
 

@@ -1,50 +1,47 @@
 ---
-/** Restrained footer: logo + one line, the destinations, both booking paths and every way to
- *  reach Kass. Only supplied facts — no address or hours (none supplied). */
+/** Compact footer (Dec 2026, with Kass's feedback: keep the site short). Logo + one line, the same
+ *  destinations as the header, and every way to reach Kass. Only supplied facts — no address or
+ *  hours (none supplied). */
 import Logo from './Logo.astro';
 import { SITE, TEL, SMS, ext } from '../consts';
 import { FOOTER } from '../lib/content';
 const year = new Date().getUTCFullYear();
 ---
-<footer class="foot">
-  <i class="lx-dusk" aria-hidden="true"></i>
+<footer class="foot foot--compact">
   <div class="foot-in">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <Logo tone="dark" class="foot-logo" label={`${SITE.name} — ${SITE.tagline}`} />
+    <div class="fc-grid">
+      <div class="fc-brand">
+        <a href="/" aria-label={`${SITE.name} — home`}><Logo tone="dark" class="foot-logo" label={`${SITE.name} — ${SITE.tagline}`} /></a>
         <p>{FOOTER.line}</p>
       </div>
-      <div>
-        <p class="foot-h">Explore</p>
-        <ul class="foot-nav">
-          <li><a href="/">Home</a></li>
-          {SITE.nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-        </ul>
-      </div>
-      <div>
-        <p class="foot-h">Book</p>
-        <ul class="foot-contact">
-          <li><span class="k">Weddings</span><a href={SITE.bridal}>Bridal inquiry</a></li>
-          <li><span class="k">In-salon</span><a href={SITE.booking} {...ext(SITE.booking)}>Book on GlossGenius</a></li>
-          <li><span class="k">Where</span>{SITE.area.label}</li>
-        </ul>
-      </div>
-      <div>
-        <p class="foot-h">Reach Kass</p>
-        <ul class="foot-contact">
-          <li><span class="k">Instagram</span><a href={SITE.instagram.url} {...ext(SITE.instagram.url)}>{SITE.instagram.handle}</a></li>
-          <li><span class="k">Text or call</span><a href={SMS}>{SITE.phone}</a></li>
-          <li><span class="k">Email</span><a href={`mailto:${SITE.email}`} style="overflow-wrap:anywhere">{SITE.email}</a></li>
-        </ul>
+      <nav class="fc-col" aria-label="Footer">
+        <a href="/">Home</a>
+        {SITE.nav.map((n) => <a href={n.href} {...ext(n.href)}>{n.label}</a>)}
+        <a href={SITE.bridal}>Bridal inquiry</a>
+      </nav>
+      <div class="fc-col">
+        <a href={SITE.instagram.url} {...ext(SITE.instagram.url)}>Instagram {SITE.instagram.handle}</a>
+        <a href={SMS}>Text {SITE.phone}</a>
+        <a href={`mailto:${SITE.email}`} style="overflow-wrap:anywhere">{SITE.email}</a>
       </div>
     </div>
     <div class="foot-bar">
       <span>&copy; {year} {SITE.name}</span>
       <span>{SITE.tagline} &middot; {SITE.area.label}</span>
-      <span><a href={TEL}>{SITE.phone}</a></span>
+      <span><a href={TEL}>Call {SITE.phone}</a></span>
     </div>
   </div>
 </footer>
 <style>
-  .foot-brand :global(.foot-logo){display:block;width:min(240px,70%);height:auto;margin-bottom:1.4rem}
+  .foot--compact .foot-in{padding-top:clamp(44px,5vw,64px)}
+  .fc-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr);gap:clamp(1.6rem,4vw,4rem);align-items:start;margin-bottom:clamp(1.8rem,3vw,2.6rem)}
+  .fc-brand :global(.foot-logo){display:block;width:min(200px,60%);height:auto;margin-bottom:1rem}
+  .fc-brand p{margin:0;font-family:var(--display);font-style:italic;font-size:1rem;line-height:1.55;max-width:26em;color:color-mix(in srgb,var(--ivory) 78%,transparent)}
+  .fc-col{display:grid;gap:.15rem}
+  .fc-col a{display:inline-flex;align-items:center;min-height:36px;font-family:var(--utility);font-size:.88rem;color:color-mix(in srgb,var(--ivory) 86%,transparent);transition:color .3s}
+  .fc-col a:hover,.fc-col a:focus-visible{color:var(--gold-lt)}
+  @media(max-width:819px){
+    .fc-grid{grid-template-columns:1fr 1fr}
+    .fc-brand{grid-column:1/-1}
+  }
 </style>

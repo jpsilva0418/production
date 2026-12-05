@@ -10,6 +10,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ScrollToTop from '../components/ScrollToTop.astro';
 import PaletteBar from '../components/PaletteBar.astro';
+import Intro from '../components/Intro.astro';
 import { businessJsonLd } from '../lib/seo';
 import type { SeoInput } from '../lib/seo';
 import { DEFAULT_PALETTE, LOCKED_PALETTE, type PaletteId } from '../lib/palette';
@@ -22,8 +23,10 @@ interface Props extends SeoInput {
   /** Images the first frame needs (hero logo, poster): fetched before anything else. */
   preload?: string[];
   bodyClass?: string;
+  /** Home only: the SBK signature entrance (Intro.astro), once per session. */
+  intro?: boolean;
 }
-const { jsonLd, headerLight = false, headerPrologue = false, palette, bodyClass, preload = [], ...seo } = Astro.props;
+const { jsonLd, headerLight = false, headerPrologue = false, palette, bodyClass, preload = [], intro = false, ...seo } = Astro.props;
 const ld = jsonLd ?? businessJsonLd();
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 /* Client-demo build: locked palette, no review script. Review build: the page's own
@@ -40,10 +43,19 @@ const paletteScript = locked ? '' : palette
     <BaseHead {...seo} />
     {preload.length ? preload.map((href) => <link rel="preload" as="image" href={href} fetchpriority="high" />) : <link rel="preload" as="image" href="/brand/sbk-logo-light-sm.webp" type="image/webp" fetchpriority="high" />}
     <script is:inline>document.documentElement.classList.add('js')</script>
+    {intro && <script is:inline>
+      /* Entrance gate: runs before the body is parsed, so the first paint is already the entrance's
+         opening frame. Once per session, never under reduced motion. Failsafe: if the entrance has not
+         started within 2.5 s, the class is removed and the page shows normally. */
+      (function(){try{var d=document.documentElement;if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
+        if(sessionStorage.getItem('sbk-intro-v4'))return;sessionStorage.setItem('sbk-intro-v4','1');d.classList.add('sbk-intro');
+        setTimeout(function(){if(!d.classList.contains('sbk-intro-run'))d.classList.remove('sbk-intro');},2500);}catch(e){}})();
+    </script>}
     <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
   <body class:list={[`pal-${initial}`, bodyClass]}>
     {paletteScript && <script is:inline set:html={paletteScript} />}
+    {intro && <Intro />}
     <a href="#main" class="skip-link">Skip to content</a>
     <Header light={headerLight} prologue={headerPrologue} current={current} />
     <main id="main"><slot /></main>

@@ -4,7 +4,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Home from '../components/Home.astro';
 import { SITE } from '../consts';
+import { businessJsonLd, websiteJsonLd } from '../lib/seo';
 ---
-<BaseLayout headerLight headerPrologue preload={['/brand/sbk-logo.webp']} title={`${SITE.tagline} — Massachusetts wedding hair`} description={SITE.description} path="/">
+<BaseLayout intro preload={['/brand/sbk-logo-light-sm.webp']} jsonLd={[businessJsonLd(), websiteJsonLd()]}
+  title={`Bridal Hair Stylist in ${SITE.area.label} · Wedding Hair, Extensions & Color`}
+  description={`${SITE.name} is Kassandra, a ${SITE.area.label} bridal hair stylist: wedding-morning hair for brides and bridal parties, plus hand-tied extensions and dimensional color in the salon.`}
+  path="/">
   <Home />
 </BaseLayout>

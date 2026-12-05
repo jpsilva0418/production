@@ -9,7 +9,9 @@ const SITE = process.env.PUBLIC_SITE_URL || 'https://sass-by-kass-demo.vercel.ap
 export default defineConfig({
   site: SITE,
   output: 'static',
-  redirects: { '/contact': '/book', '/consultation': '/book', '/work': '/portfolio', '/gallery': '/portfolio', '/bridal': '/services', '/testimonials': '/reviews' },
+  // Dec 2026 restructure: About moved onto the home page, Book's two paths are the home page's
+  // two choices, and Bridal Services is the dedicated /bridal page. Old links keep working.
+  redirects: { '/about': '/', '/book': '/', '/contact': '/', '/consultation': '/bridal-inquiry', '/services': '/bridal', '/work': '/portfolio', '/gallery': '/portfolio', '/testimonials': '/reviews' },
   // Vercel (cleanUrls) serves page.html at /page, matching trailingSlash:'never' canonicals.
   // A plain static host needs page/index.html instead: set BUILD_FORMAT=directory there.
   trailingSlash: process.env.BUILD_FORMAT === 'directory' ? 'ignore' : 'never',
@@ -21,7 +23,7 @@ export default defineConfig({
   },
   // The sitemap is generated for a future launch only; the demo's robots.txt disallows everything
   // and every page is noindex. /preview is never listed.
-  integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/preview') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/preview') && !page.includes('/blog') })],
   image: { responsiveStyles: true },
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
 });

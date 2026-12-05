@@ -38,7 +38,8 @@ export function businessJsonLd() {
     sameAs: [SITE.instagram.url, SITE.booking],
     address: { '@type': 'PostalAddress', addressRegion: SITE.area.regionCode, addressCountry: 'US' },
     areaServed: { '@type': 'State', name: SITE.area.region },
-    founder: { '@type': 'Person', name: SITE.owner },
+    founder: { '@type': 'Person', name: 'Kassandra Ortiz', alternateName: SITE.nick, jobTitle: 'Bridal hair stylist' },
+    knowsAbout: [...SITE.specialties],
   };
 }
 
@@ -59,5 +60,17 @@ export function breadcrumbJsonLd(crumbs: { name: string; path: string }[]) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, SITE.url).href })),
+  };
+}
+
+/** WebSite entity for the home page (name + publisher only; no search action — the site has none). */
+export function websiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: SITE.url,
+    inLanguage: 'en-US',
+    publisher: { '@id': BUSINESS_ID },
   };
 }

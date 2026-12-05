@@ -1,0 +1,86 @@
+---
+/** SBK SIGNATURE ENTRANCE — home page only, once per browsing session (Dec 2026 version).
+ *  Kass asked for the logo to live in the top-left header instead of taking a whole homepage
+ *  section, so the approved arc reveal now ends in the header:
+ *    0.00–1.15 s  the powder-blue arc draws and widens at screen centre, revealing her logo
+ *    1.15–1.40 s  hold: the full logo inside its ring
+ *    1.40–2.30 s  the logo glides and shrinks into the header's logo position (measured, never
+ *                 hard-coded); the ring dissolves; the navy curtain lifts off the page
+ *    1.50–2.40 s  the header links, her introduction and the two booking choices fade in
+ *    2.10–2.40 s  the curtain's logo hands over to the header's own logo in place
+ *  Rules carried from the Nov 2026 iPhone white-box fix: no <img> is ever animated or filtered —
+ *  only wrappers move, with transform, opacity and clip-path; every animation is cancelled in the
+ *  same frame the pre-state class is removed, so the page always ends on its plain static styles.
+ *  Never under reduced motion, never without JS; any error, scroll, tap or key finishes it. */
+import Logo from './Logo.astro';
+---
+<div class="sbk-cur" id="sbkCur" aria-hidden="true">
+  <div class="sbk-cur-bg"><i class="sbk-cur-light"></i><i class="sbk-cur-weave"></i></div>
+  <div class="sbk-cur-mark">
+    <svg class="sbk-cur-arc" viewBox="0 0 200 200" focusable="false"><circle class="a1" cx="100" cy="100" r="99" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/><circle class="a2" cx="100" cy="100" r="94" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/></svg>
+    <div class="sbk-cur-logo"><Logo tone="dark" size="lg" eager /></div>
+  </div>
+</div>
+<script is:inline>
+  (function(){var d=document.documentElement;if(!d.classList.contains('sbk-intro'))return;
+    var go=function(){
+      d.classList.add('sbk-intro-run');
+      var q=function(x){return document.querySelector(x)},qa=function(x){return Array.prototype.slice.call(document.querySelectorAll(x))};
+      var cur=q('#sbkCur'),bg=q('.sbk-cur-bg'),mark=q('.sbk-cur-mark'),logo=q('.sbk-cur-logo'),ring=q('.sbk-cur-arc'),a1=q('.sbk-cur-arc .a1'),a2=q('.sbk-cur-arc .a2');
+      var anims=[],ended=false;
+      var done=function(){if(ended)return;ended=true;d.classList.remove('sbk-intro','sbk-intro-run');anims.forEach(function(a){a.cancel()});};
+      try{
+        var target=qa('#siteHeader .hd-logo img').filter(function(i){return i.offsetWidth>0})[0];
+        if(!target||scrollY>40||!cur){done();return;}
+        var r=logo.getBoundingClientRect(),t=target.getBoundingClientRect(),W=r.width,H=r.height;
+        var s=t.width/W,dx=(t.left+t.width/2)-(r.left+W/2),dy=(t.top+t.height/2)-(r.top+H/2);
+        var R=Math.hypot(W,H)/2+2,RING=0.55*W,big=Math.max(W,H)*1.2,T=2400,o=function(x){return x/T*1000};
+        var ease='cubic-bezier(.45,.05,.25,1)',glide='cubic-bezier(.65,0,.2,1)',soft='cubic-bezier(.22,.8,.24,1)';
+        var A=function(el,kf,opt){if(!el)return;anims.push(el.animate(kf,Object.assign({fill:'both'},opt)));};
+        var end='translate('+dx+'px,'+dy+'px) scale('+s+')';
+        // the logo, revealed inside the widening ring at centre, then carried into the header
+        A(mark,[{transform:'none'},{transform:'none',offset:o(1.4)},{transform:end,offset:o(2.3)},{transform:end}],{duration:T,easing:glide});
+        A(logo,[{clipPath:'circle('+(0.07*W)+'px at 50% 50%)'},{clipPath:'circle('+R+'px at 50% 50%)',offset:o(1.15)},{clipPath:'circle('+R+'px at 50% 50%)',offset:o(1.4)},{clipPath:'circle('+big+'px at 50% 50%)',offset:o(1.6)},{clipPath:'circle('+big+'px at 50% 50%)'}],{duration:T,easing:ease});
+        var k=(0.07*W)/RING,grow=Math.min(1.28,(innerWidth*0.98)/(2*R));
+        A(ring,[{opacity:1,transform:'rotate(-120deg) scale('+k+')'},{opacity:1,transform:'rotate(-90deg) scale('+(R/RING)+')',offset:o(1.15)},{opacity:1,transform:'rotate(-88deg) scale('+(R/RING)+')',offset:o(1.4)},{opacity:0,transform:'rotate(-80deg) scale('+(R/RING*grow)+')',offset:o(1.85)},{opacity:0}],{duration:T,easing:ease});
+        A(a1,[{strokeDashoffset:100},{strokeDashoffset:9,offset:o(1.15)},{strokeDashoffset:9}],{duration:T,easing:ease});
+        A(a2,[{strokeDashoffset:100},{strokeDashoffset:30,offset:o(1.25)},{strokeDashoffset:30}],{duration:T,easing:ease});
+        // the navy curtain lifts while the logo travels
+        A(bg,[{opacity:1},{opacity:1,offset:o(1.5)},{opacity:0,offset:o(2.2)},{opacity:0}],{duration:T,easing:'ease-in-out'});
+        // hand-over: the curtain's logo gives way to the header's own logo, in the same place
+        A(logo,[{opacity:1},{opacity:1,offset:o(2.15)},{opacity:0}],{duration:T});
+        A(q('#siteHeader .hd-logo'),[{opacity:0},{opacity:0,offset:o(2.1)},{opacity:1,offset:o(2.35)},{opacity:1}],{duration:T});
+        // the page assembles around it
+        qa('#siteHeader .hd-nav, #siteHeader .hd-tools').forEach(function(el){A(el,[{opacity:0},{opacity:1}],{duration:700,delay:1600,easing:soft});});
+        A(q('main'),[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:850,delay:1550,easing:soft});
+        A(q('.foot'),[{opacity:0},{opacity:1}],{duration:600,delay:1800});
+        Promise.all(anims.map(function(a){return a.finished})).then(done,done);
+        var skip=function(){anims.forEach(function(a){try{a.finish()}catch(e){}});};
+        addEventListener('wheel',skip,{once:true,passive:true});addEventListener('touchmove',skip,{once:true,passive:true});
+        addEventListener('keydown',skip,{once:true});cur.addEventListener('pointerdown',skip,{once:true});
+        addEventListener('pagehide',done,{once:true});
+      }catch(e){done();}
+    };
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go,{once:true});else go();
+  })();
+</script>
+<style is:global>
+  .sbk-cur{display:none}
+  html.sbk-intro .sbk-cur{display:grid;place-items:center;position:fixed;inset:0;z-index:200;overflow:hidden}
+  /* opening state, painted before anything runs: only the logo needs a pre-state; the header and
+     page wait behind the curtain (the script fades them in, then removes this class). */
+  html.sbk-intro .sbk-cur-logo{clip-path:circle(0px at 50% 50%)}
+  html.sbk-intro .hd-logo,html.sbk-intro .hd-nav,html.sbk-intro .hd-tools,html.sbk-intro main,html.sbk-intro .foot{opacity:0}
+  .sbk-cur-bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 42%,var(--leaf) 0%,var(--leaf) 38%,var(--leaf-deep) 100%)}
+  .sbk-cur-light{position:absolute;inset:-20%;background:radial-gradient(38% 30% at 50% 45%,color-mix(in srgb,var(--sage) 24%,transparent) 0%,transparent 70%)}
+  .sbk-cur-weave{position:absolute;inset:0;opacity:.07;background:repeating-linear-gradient(45deg,var(--gold-lt) 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,var(--sage) 0 1px,transparent 1px 7px);
+    mask-image:radial-gradient(80% 70% at 50% 45%,#000 30%,transparent 85%);-webkit-mask-image:radial-gradient(80% 70% at 50% 45%,#000 30%,transparent 85%)}
+  .sbk-cur-mark{position:relative;display:grid;place-items:center}
+  .sbk-cur-logo{line-height:0}
+  .sbk-cur-logo img{width:min(560px,74vw);height:auto}
+  .sbk-cur-arc{position:absolute;left:50%;top:50%;width:110%;aspect-ratio:1;translate:-50% -50%;overflow:visible;pointer-events:none;opacity:0;fill:none;stroke-width:1}
+  .sbk-cur-arc circle{vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center}
+  .sbk-cur-arc .a1{stroke:var(--sage);stroke-opacity:.85;stroke-linecap:round}
+  .sbk-cur-arc .a2{stroke:var(--gold-lt);stroke-opacity:.35;transform:scale(-1,1)}
+  @media(max-width:640px){.sbk-cur-logo img{width:min(420px,80vw)}}
+</style>

@@ -1,0 +1,104 @@
+---
+/** BRIDAL SERVICES — the dedicated bridal page (Dec 2026, with Kass's feedback). The home page's
+ *  "Bridal Services" choice lands here. Short, in this order:
+ *   ① title + the one next step (Bridal inquiry, the existing on-site form) →
+ *   ② bridal hair: what's included (from src/content/services/bridal-hair.md) →
+ *   ③ the bridal-portfolio carousel (moved from the home page, intact) →
+ *   ④ her makeup recommendations (moved from the home page, intact) →
+ *   ⑤ closing inquiry card.
+ *  No pricing: none was supplied. Salon services are booked on GlossGenius, not here. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Plate from '../components/Plate.astro';
+import Film from '../components/Film.astro';
+import WorkCarousel from '../components/WorkCarousel.astro';
+import MakeupRecs from '../components/MakeupRecs.astro';
+import { getCollection } from 'astro:content';
+import { SITE, SMS, MEDIA, READY } from '../lib/content';
+import { businessJsonLd, breadcrumbJsonLd, serviceJsonLd } from '../lib/seo';
+const bridal = (await getCollection('services')).filter((s) => !s.data.draft && s.data.path === 'bridal').sort((a, b) => a.data.order - b.data.order);
+const jsonLd = [
+  businessJsonLd(),
+  breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Bridal Services', path: '/bridal' }]),
+  ...bridal.map((s) => serviceJsonLd({ name: s.data.title, description: s.data.summary, path: `/bridal#${s.id}`, serviceType: s.data.serviceType })),
+];
+---
+<BaseLayout
+  title="Bridal Hair Stylist in Massachusetts — Wedding Hair for Brides & Bridal Parties"
+  description={`Wedding-morning hair for brides, bridal parties and family in ${SITE.area.label}: polished, timeless styles that last to the last dance. See Kass's bridal work and send a bridal inquiry.`}
+  path="/bridal"
+  image="/media/reel-bride.jpg"
+  jsonLd={jsonLd}>
+
+  <section class="cov br-cov">
+    <div class="cov-c">
+      <p class="cov-kick fade">Bridal Services &middot; {SITE.area.label}</p>
+      <h1 class="disp rv">Wedding hair, <span class="ital">made to last the whole day.</span></h1>
+      <p class="cov-sub rv" style="--d:.08s">For the bride and everyone getting ready with her — polished, timeless styles from the first look to the last dance.</p>
+      <div class="cov-cta fade" style="--d:.16s">
+        <a class="btn btn--solid" href={SITE.bridal}>Bridal inquiry</a>
+        <a class="tlk" href="#portfolio">See the bridal work</a>
+      </div>
+    </div>
+  </section>
+
+  {bridal.map((s) => (
+    <section class="sec br-svc-sec" id={s.id} aria-labelledby={`${s.id}-h`}>
+      <div class="wrap br-svc">
+        <figure class="br-fig">
+          <div class="ph ph--framed rv-im br-ph"><Plate id={s.data.plate} alt="A bride with a low, soft updo and a veil in the wind" class="lv" sizes="(max-width:899px) 90vw, 46vw" /><i class="grain" aria-hidden="true"></i></div>
+          {s.data.film && <div class="br-film fade" style="--d:.2s"><Film film={MEDIA[s.data.film]} label="Reel" /></div>}
+        </figure>
+        <div class="br-copy">
+          <p class="caps-xs rv">What’s included</p>
+          <h2 class="rv" id={`${s.id}-h`} style="--d:.06s">{s.data.title}</h2>
+          <p class="br-sum rv" style="--d:.1s">{s.data.summary}</p>
+          {s.data.points.length > 0 && <ul class="br-inc rv" style="--d:.14s">{s.data.points.map((p) => <li>{p}</li>)}</ul>}
+          <div class="br-act fade" style="--d:.2s">
+            <a class="btn btn--solid" href={SITE.bridal}>Bridal inquiry</a>
+            <a class="tlk" href={SMS}>Text with a question</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <WorkCarousel />
+
+  <MakeupRecs />
+
+  <section class="sec br-end">
+    <div class="wrap">
+      <div class="note-card rv">
+        <span class="caps">{READY.heading}</span>
+        <p class="note-copy">Tell Kass about the day in a short inquiry. She replies by email with availability, your contract and deposit details.</p>
+        <span class="note-rule" aria-hidden="true"></span>
+        <div class="note-act">
+          <a class="btn btn--solid" href={SITE.bridal}>Bridal inquiry</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .br-cov{padding-bottom:clamp(1.6rem,4vh,2.6rem)}
+  .br-cov h1{font-size:clamp(2.5rem,6vw,5rem);margin-bottom:clamp(1rem,2vh,1.4rem)}
+  .br-svc-sec{padding-top:clamp(2rem,4vw,3.4rem);padding-bottom:clamp(1rem,3vw,2.4rem)}
+  .br-svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(2.4rem,6vw,6rem);align-items:center;scroll-margin-top:90px}
+  .br-fig{margin:0;position:relative;padding-right:18%;padding-bottom:10%}
+  .br-ph{aspect-ratio:4/4.6}
+  .br-ph :global(img){object-position:50% 22%}
+  .br-film{position:absolute;right:0;bottom:0;width:38%;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-lg);outline:6px solid var(--ivory)}
+  .br-copy .caps-xs{display:block;margin-bottom:1.1rem}
+  .br-copy h2{font-size:clamp(2rem,3.4vw,3.2rem);line-height:1.08;margin:0 0 1.1rem}
+  .br-sum{max-width:30em;margin:0 0 1.3rem}
+  .br-inc{list-style:none;margin:0 0 clamp(1.4rem,2.6vw,2rem);padding:0;display:grid;gap:.45rem;max-width:30em}
+  .br-inc li{position:relative;padding-left:1.5rem;font-size:.95rem;color:var(--ink)}
+  .br-inc li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1px;background:var(--brass)}
+  .br-act{display:flex;align-items:center;gap:1.8rem;flex-wrap:wrap}
+  @media(max-width:899px){
+    .br-svc{grid-template-columns:1fr;row-gap:1.8rem}
+    .br-fig{width:min(520px,100%)}
+    .br-ph{aspect-ratio:4/4}
+  }
+</style>

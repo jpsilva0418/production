@@ -31,29 +31,27 @@ export const INTRO = {
   caption: 'Kassandra · Sass by Kass',
 } as const;
 
-/** The two destinations. Bridal is the lead path everywhere. */
+/** The two destinations — the homepage's primary choice, directly under her introduction. */
 export const PATHS = [
   {
     key: 'bridal',
     kicker: 'Weddings',
-    title: 'Bridal & Wedding Hair',
-    body: 'For the bride, her party and her family. Send Kass a short bridal inquiry and she’ll reply by email with availability, your package, contract and deposit details.',
-    points: ['Brides and bridal parties', 'Updos, soft waves, half-up', 'Booked with a contract and deposit'],
-    cta: 'Bridal inquiry',
-    href: SITE.bridal,
-    note: 'A short on-site form — Kass replies by email',
+    title: 'Bridal Services',
+    body: 'Wedding-morning hair for the bride, her party and her family — see the work, the makeup artists Kass recommends, and send a bridal inquiry.',
+    cta: 'Bridal services',
+    href: '/bridal',
     plate: 'bride-veil',
+    alt: 'A bride with a low, soft updo and a veil in the wind',
   },
   {
     key: 'salon',
     kicker: 'In the salon',
     title: 'In-Salon Services',
-    body: 'Hand-tied extensions, dimensional color and styling. Pick a service and a time online, any hour of the day.',
-    points: ['Hand-tied extensions', 'Dimensional color', 'Styling and occasions'],
+    body: 'Hand-tied extensions, dimensional color and styling. Choose a service and a time on her GlossGenius booking page.',
     cta: 'Book in-salon',
     href: SITE.booking,
-    note: 'Opens her GlossGenius booking',
     plate: 'balayage-back',
+    alt: 'Blonde lived-in color seen from behind, soft waves',
   },
 ] as const;
 

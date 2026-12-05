@@ -1,0 +1,112 @@
+---
+/** The bridal-portfolio carousel — moved from the home page to /bridal (Dec 2026) intact:
+ *  a native scroll-snap track with prev / next / dots on phones and tablets, a three-up grid on
+ *  desktop. */
+import WorkTile from './WorkTile.astro';
+import { SITE, ext, WORK, SECTION_LABELS, FEATURED } from '../lib/content';
+---
+<section class="c7-work sec" id="portfolio" aria-labelledby="c7WorkH">
+  <div class="wrap c7-care-h">
+    <div>
+      <p class="kick rv" style="--d:.04s">{SECTION_LABELS.portfolio}</p>
+      <h2 class="disp rv" id="c7WorkH" style="--d:.08s">{WORK.heading[0]}<br /><span class="ital">{WORK.heading[1]}</span></h2>
+    </div>
+    <p class="ital c7-care-line rv" style="--d:.12s">{WORK.line}</p>
+  </div>
+  <div class="c7-seq">
+    <ul class="c7-trk c7-trk--work fade" id="c7Trk" tabindex="0" aria-label="A selection of Kass’s bridal work">
+      {FEATURED.map((item, i) => <li class="c7-pn c7-pn--tile" style={`--i:${i}`}><WorkTile item={item} sizes="(max-width:899px) 82vw, 400px" widths={[480, 800]} /></li>)}
+    </ul>
+    <div class="c7-ctl">
+      <div class="c7-dots" role="group" aria-label="Go to item">
+        {FEATURED.map((_, i) => <button type="button" class="c7-dot" data-go={i} aria-label={`Item ${i + 1} of ${FEATURED.length}`} aria-current={i === 0 ? 'true' : undefined}><i></i></button>)}
+      </div>
+      <div class="c7-arrows">
+        <button type="button" class="c7-arr" id="c7Prev" aria-label="Previous">&larr;</button>
+        <button type="button" class="c7-arr" id="c7Next" aria-label="Next">&rarr;</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap c7-work-foot fade"><a class="btn btn--line" href={SITE.links.portfolio}>{WORK.all}</a><a class="tlk" href={SITE.instagram.url} {...ext(SITE.instagram.url)}>More on Instagram {SITE.instagram.handle}</a></div>
+</section>
+
+<style>
+  .c7-work{--gut:max(20px,calc((100vw - var(--wrap)) / 2))}
+  .c7-care-h{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem 3rem;flex-wrap:wrap;margin-bottom:clamp(2.2rem,4.4vw,3.6rem)}
+  .c7-care-h>div{flex:1 1 420px}
+  .c7-care-h .kick{margin-bottom:1.2rem}
+  .c7-care-h .disp{font-size:clamp(2.2rem,4.4vw,4rem);font-weight:300}
+  .c7-care-line{margin:0;max-width:24em;font-size:1.1rem;color:var(--ink-soft);font-variation-settings:'opsz' 48,'SOFT' 60}
+  .c7-seq{position:relative}
+  .c7-trk{list-style:none;margin:0;display:flex;gap:16px;padding:8px var(--gut) 18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .c7-trk::-webkit-scrollbar{display:none}
+  .c7-trk:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
+  .c7-pn{flex:0 0 min(320px,76vw);scroll-snap-align:start;display:flex;flex-direction:column;position:relative;border-radius:var(--r)}
+  .c7-pn--tile :global(.tile-ph),.c7-pn--tile :global(.film){aspect-ratio:4/5;border-radius:var(--r);box-shadow:0 30px 60px -40px rgba(10,22,44,.5)}
+  .c7-work-foot{display:flex;align-items:center;gap:1.2rem 2.4rem;flex-wrap:wrap;margin-top:clamp(1.6rem,3vw,2.6rem)}
+  .c7-ctl{width:var(--wrap);margin:.2rem auto 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .c7-dots{display:flex}
+  .c7-dot{width:40px;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;padding:0}
+  .c7-dot i{display:block;width:7px;height:7px;border-radius:50%;border:1px solid var(--ink);transition:transform .35s var(--ease),background .35s}
+  .c7-dot[aria-current="true"] i{background:var(--ink);transform:scale(1.35)}
+  .c7-arrows{display:flex;gap:.5rem}
+  .c7-arr{width:46px;height:46px;border-radius:50%;border:1px solid var(--hair-strong);background:var(--paper);color:var(--ink);cursor:pointer;font-size:1.05rem;display:grid;place-items:center;transition:background .35s,color .35s,border-color .35s}
+  .c7-arr:hover,.c7-arr:focus-visible{background:var(--leaf);border-color:var(--leaf);color:var(--ivory)}
+  .c7-arr[disabled]{opacity:.35;cursor:default}
+  .c7-arr[disabled]:hover{background:var(--paper);color:var(--ink);border-color:var(--hair-strong)}
+  @media(max-width:599px){.c7-work{--gut:20px}}
+  @media(max-width:400px){.c7-dot{width:32px}.c7-arrows{gap:.4rem}.c7-arr{width:44px;height:44px}}
+  @media(min-width:900px){
+    .c7-trk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.6rem);width:var(--wrap);margin-inline:auto;padding:0;overflow:visible}
+    .c7-pn{flex:none}
+    .c7-ctl{display:none}
+    .c7-trk.fade{opacity:1;transform:none}
+    .c7-trk.fade .c7-pn{opacity:0;transform:translateY(28px);transition:opacity .7s ease calc(var(--i) * .08s),transform .95s var(--ease) calc(var(--i) * .08s)}
+    .c7-trk.fade.in .c7-pn{opacity:1;transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .c7-trk .c7-pn{opacity:1!important;transform:none!important}
+    .c7-pn,.c7-dot i,.c7-arr{transition:none}
+  }
+</style>
+
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const trk = document.getElementById('c7Trk');
+  if (trk) {
+    const panels = Array.from(trk.children) as HTMLElement[];
+    const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('.c7-dot'));
+    const prev = document.getElementById('c7Prev') as HTMLButtonElement | null;
+    const next = document.getElementById('c7Next') as HTMLButtonElement | null;
+    const pad = () => parseFloat(getComputedStyle(trk).paddingLeft) || 0;
+    let cur = 0;
+    const paint = () => {
+      dots.forEach((d, i) => { if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      if (prev) prev.disabled = cur === 0;
+      if (next) next.disabled = cur === panels.length - 1;
+    };
+    const go = (n: number) => {
+      cur = Math.max(0, Math.min(panels.length - 1, n));
+      trk.scrollTo({ left: panels[cur].offsetLeft - pad(), behavior: reduced ? 'auto' : 'smooth' });
+      paint();
+    };
+    prev?.addEventListener('click', () => go(cur - 1));
+    next?.addEventListener('click', () => go(cur + 1));
+    dots.forEach((d) => d.addEventListener('click', () => go(parseInt(d.dataset.go ?? '0', 10))));
+    let t: ReturnType<typeof setTimeout> | undefined;
+    trk.addEventListener('scroll', () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const x = trk.scrollLeft + pad();
+        let best = 0, dist = Infinity;
+        panels.forEach((p, i) => { const d = Math.abs(p.offsetLeft - x); if (d < dist) { dist = d; best = i; } });
+        if (best !== cur) { cur = best; paint(); }
+      }, 80);
+    }, { passive: true });
+    const wide = matchMedia('(min-width:900px)');
+    const setTab = () => { trk.tabIndex = wide.matches ? -1 : 0; };
+    wide.addEventListener('change', setTab);
+    setTab();
+    paint();
+  }
+</script>
