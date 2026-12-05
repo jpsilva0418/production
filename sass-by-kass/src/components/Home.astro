@@ -1,105 +1,60 @@
 ---
-/** HOME — short, rebuilt around Kass's feedback (Dec 2026):
- *   · the SBK signature entrance lands her logo in the top-left header (Intro.astro);
- *   · ① her introduction: portrait on the left, About Me on the right (desktop); on phones the
- *     portrait sits beside her greeting so the bio and both choices arrive with little scrolling;
- *   · ② directly beneath, the two primary choices: Bridal Services (/bridal) and In-Salon Services
- *     (straight to her GlossGenius booking page);
- *   · then the compact footer. Portfolio and makeup recommendations live on /bridal; there is no
- *     blog. BIOGRAPHY: Kass is supplying her final About Me — replace INTRO in src/lib/content.ts. */
+/** HOME — exactly what Kass asked for (her DMs, Nov 24 / Dec 2026):
+ *   "as simple as possible… not so much scrolling… my picture and then a bio of me… then just two
+ *    links under it: bridal services and in-salon services." "My photo to the left and then the
+ *    about me to the right."
+ *  So the whole page is: her portrait (left) + About Me (right), and directly under both, two links —
+ *  Bridal Services (/bridal, stays on her site) and In-Salon Services (straight to GlossGenius).
+ *  On phones: photo, then bio, then the two links, stacked. The SBK entrance lands her logo in the
+ *  header (Intro.astro). BIOGRAPHY: Kass is writing her own — replace INTRO in src/lib/content.ts. */
 import Plate from './Plate.astro';
 import { SITE, ext, INTRO, MEDIA, PATHS } from '../lib/content';
 ---
-<!-- ① HER INTRODUCTION -->
 <section class="hm-intro" id="about" aria-labelledby="hmH1">
   <div class="wrap hm-grid">
     <figure class="hm-fig">
-      <div class="hm-portrait rv-im"><Plate id={MEDIA.plates.portrait} alt="Kassandra Ortiz of Sass by Kass, a Massachusetts bridal hair stylist, in a black blazer" sizes="(max-width:699px) 38vw, (max-width:1099px) 40vw, 440px" widths={[320, 480, 800, 941]} loading="eager" fetchpriority="high" /><i class="grain" aria-hidden="true"></i></div>
+      <div class="hm-portrait rv-im"><Plate id={MEDIA.plates.portrait} alt="Kassandra Ortiz of Sass by Kass, a Massachusetts bridal hair stylist, in a black blazer" sizes="(max-width:699px) 62vw, (max-width:1099px) 40vw, 420px" widths={[320, 480, 800, 941]} loading="eager" fetchpriority="high" /><i class="grain" aria-hidden="true"></i></div>
     </figure>
-    <div class="hm-head">
-      <h1 class="hm-k rv" id="hmH1">{SITE.name} &middot; Bridal &amp; hair artist in {SITE.area.label}</h1>
-      <p class="disp hm-h rv" style="--d:.06s">{INTRO.heading[0]} <span class="ital">{INTRO.heading[1]}</span></p>
-    </div>
-    <div class="hm-body">
+    <div class="hm-copy">
+      <p class="hm-k rv">Meet your hair artist</p>
+      <h1 class="disp hm-h rv" id="hmH1" style="--d:.06s">{INTRO.heading[0]} <span class="ital">{INTRO.heading[1]}</span><span class="sr-only"> — {SITE.name}, bridal &amp; hair artist in {SITE.area.label}</span></h1>
       <p class="hm-lead rv" style="--d:.12s">{INTRO.lead}</p>
       {INTRO.sentences.map((s, i) => <p class="hm-s rv" style={`--d:${(0.18 + i * 0.06).toFixed(2)}s`}>{s}</p>)}
     </div>
-  </div>
-</section>
-
-<!-- ② THE TWO CHOICES — the page's primary focus -->
-<section class="hm-paths" aria-labelledby="hmPathsH">
-  <div class="wrap">
-    <h2 class="hm-paths-k fade" id="hmPathsH">How can Kass help?</h2>
-    <div class="hm-dual" data-stag=".1">
+    <nav class="hm-links fade" style="--d:.3s" aria-label="Services">
       {PATHS.map((p) => (
-        <a class:list={['hm-path rv', `hm-path--${p.key}`]} href={p.href} {...ext(p.href)}>
-          <div class="hm-path-ph"><Plate id={p.plate} alt={p.alt} sizes="(max-width:699px) 32vw, (max-width:1099px) 46vw, 540px" widths={[320, 480, 800, 1080]} /></div>
-          <div class="hm-path-b">
-            <span class="caps-xs">{p.kicker}</span>
-            <h3>{p.title}</h3>
-            <p>{p.body}</p>
-            <span class:list={['btn', p.key === 'bridal' ? 'btn--solid' : 'btn--line']}>{p.cta} <span aria-hidden="true">&rarr;</span></span>
-          </div>
-        </a>
+        <a class:list={['btn hm-path', `hm-path--${p.key}`, p.key === 'bridal' ? 'btn--solid' : 'btn--line']} href={p.href} {...ext(p.href)}>{p.title} <span aria-hidden="true">&rarr;</span></a>
       ))}
-    </div>
+    </nav>
   </div>
 </section>
 
 <style>
-  /* ===== ① introduction ===== */
-  .hm-intro{padding:clamp(6.6rem,13vh,9rem) 0 clamp(1.8rem,4vw,3.2rem);position:relative}
-  .hm-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-areas:"fig head" "fig body";column-gap:clamp(2.4rem,6vw,6rem);align-items:center}
-  .hm-fig{grid-area:fig;margin:0;justify-self:center;width:min(440px,100%)}
+  .hm-intro{padding:clamp(6.4rem,12vh,8.4rem) 0 clamp(2.6rem,5vw,4.4rem)}
+  .hm-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"fig copy" "links links";column-gap:clamp(2.4rem,6vw,5.6rem);row-gap:clamp(2rem,4vw,3rem);align-items:center}
+  .hm-fig{grid-area:fig;margin:0;justify-self:center;width:min(420px,100%)}
   .hm-portrait{position:relative;aspect-ratio:4/5;border-radius:999px 999px var(--r) var(--r);overflow:hidden;outline:1px solid var(--brass);outline-offset:11px;box-shadow:var(--shadow-lg);background:var(--linen)}
   .hm-portrait :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-  .hm-head{grid-area:head;align-self:end}
-  .hm-body{grid-area:body;align-self:start}
-  .hm-k{font-family:var(--utility);font-weight:600;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);line-height:1.6;margin:0 0 clamp(.9rem,1.6vw,1.3rem)}
-  .hm-h{font-size:clamp(2.6rem,5.4vw,4.8rem);font-weight:300;line-height:1.02;margin:0 0 clamp(1.1rem,2vw,1.6rem)}
-  .hm-lead{font-family:var(--display);font-weight:300;font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.35;color:var(--ink);max-width:22em;margin:0 0 1em;font-variation-settings:'opsz' 96,'SOFT' 60}
-  .hm-s{font-size:clamp(1rem,1.15vw,1.08rem);line-height:1.7;color:var(--ink-soft);max-width:34em;margin:0 0 .8em}
+  .hm-copy{grid-area:copy}
+  .hm-k{font-family:var(--utility);font-weight:600;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin:0 0 clamp(.8rem,1.4vw,1.1rem)}
+  .hm-h{font-size:clamp(2.6rem,5vw,4.4rem);font-weight:300;line-height:1.02;margin:0 0 clamp(1rem,1.8vw,1.4rem)}
+  .hm-lead{font-family:var(--display);font-weight:300;font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.38;color:var(--ink);max-width:24em;margin:0 0 .9em;font-variation-settings:'opsz' 96,'SOFT' 60}
+  .hm-s{font-size:clamp(1rem,1.12vw,1.06rem);line-height:1.7;color:var(--ink-soft);max-width:34em;margin:0 0 .75em}
   .hm-s:last-child{margin-bottom:0}
+  /* the two links: equal, side by side, directly under photo + bio */
+  .hm-links{grid-area:links;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.8rem,2vw,1.4rem)}
+  .hm-path{min-height:64px;font-size:.74rem;letter-spacing:.18em}
 
-  /* ===== ② the two choices ===== */
-  .hm-paths{padding:clamp(1rem,2vw,1.6rem) 0 clamp(3.4rem,7vw,6rem)}
-  .hm-paths-k{display:flex;align-items:center;gap:1.2rem;font-family:var(--utility);font-weight:600;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin:0 0 clamp(1.1rem,2vw,1.6rem)}
-  .hm-paths-k::after{content:"";flex:1;height:1px;background:var(--hair)}
-  .hm-dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem)}
-  .hm-path{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--hair);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);color:var(--ink);transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s var(--ease)}
-  .hm-path:hover,.hm-path:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--hair-strong)}
-  .hm-path:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
-  .hm-path-ph{aspect-ratio:16/9;overflow:hidden;background:var(--linen)}
-  .hm-path-ph :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform 1.1s var(--ease)}
-  .hm-path:hover .hm-path-ph :global(img){transform:scale(1.035)}
-  .hm-path-b{padding:clamp(1.3rem,2.4vw,2rem);display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;flex:1}
-  .hm-path-b .caps-xs{color:var(--brass)}
-  .hm-path-b h3{font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:350;line-height:1.1;margin:0}
-  .hm-path-b p{margin:0 0 .6rem;max-width:32em;color:var(--ink-soft)}
-  .hm-path-b .btn{margin-top:auto;pointer-events:none}
-  .hm-path--bridal{border-color:var(--hair-strong)}
-  .hm-path--bridal .hm-path-b{background:linear-gradient(var(--paper),color-mix(in srgb,var(--petal) 26%,var(--paper)))}
-
-  /* ===== phones: portrait beside the greeting; compact side-by-side choice cards ===== */
   @media(max-width:699px){
-    .hm-intro{padding-top:5.6rem}
-    .hm-grid{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-areas:"fig head" "body body";column-gap:1.3rem}
-    .hm-fig{width:100%}
-    .hm-portrait{outline-offset:6px}
-    .hm-head{align-self:center}
-    .hm-h{font-size:clamp(2.1rem,10vw,2.8rem);margin:0}
-    .hm-k{font-size:.56rem;letter-spacing:.18em;margin-bottom:.7rem}
-    .hm-body{margin-top:1.5rem}
-    .hm-lead{font-size:1.2rem}
-    .hm-s{font-size:.98rem;line-height:1.6}
-    .hm-dual{grid-template-columns:1fr;gap:.9rem}
-    .hm-path{flex-direction:row;align-items:stretch}
-    .hm-path-ph{aspect-ratio:auto;flex:0 0 34%}
-    .hm-path-b{padding:1rem 1.05rem 1.1rem;gap:.35rem}
-    .hm-path-b h3{font-size:1.35rem}
-    .hm-path-b p{font-size:.86rem;line-height:1.5;margin-bottom:.5rem}
-    .hm-path-b .btn{padding:.8em 1.1em .75em;min-height:40px;font-size:.58rem}
+    .hm-intro{padding-top:5.4rem}
+    .hm-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"fig" "copy" "links";row-gap:1.6rem}
+    .hm-fig{width:min(260px,64vw)}
+    .hm-portrait{outline-offset:7px}
+    .hm-copy{text-align:center}
+    .hm-h{font-size:clamp(2.2rem,10vw,2.8rem);margin-bottom:.9rem}
+    .hm-lead{font-size:1.15rem;margin-inline:auto}
+    .hm-s{font-size:.98rem;line-height:1.6;margin-inline:auto}
+    .hm-links{grid-template-columns:minmax(0,1fr);gap:.7rem}
+    .hm-path{min-height:56px}
   }
-  @media (prefers-reduced-motion:reduce){.hm-path,.hm-path-ph :global(img){transition:none}}
 </style>

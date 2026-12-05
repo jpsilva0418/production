@@ -1,13 +1,15 @@
 ---
 /** Site header + full-screen menu. Her SBK logo top-left on every page — on the home page the
  *  signature entrance (Intro.astro) lands the logo exactly here. Simplified navigation (Dec 2026):
- *  Bridal Services · In-Salon Services (straight to GlossGenius) · Reviews, plus the Bridal inquiry
- *  button. No blog. The menu repeats the same destinations with both booking buttons.
+ *  Home · Bridal Services · Reviews in the bar (Kass: "as simple as possible"). No blog. The menu repeats the same destinations with both booking buttons.
  *  Menu logic (scroll lock, focus, close-on-navigate) lives in BaseLayout's runtime. */
 import Logo from './Logo.astro';
 import { SITE, TEL, SMS, ext } from '../consts';
 interface Props { light?: boolean; prologue?: boolean; current?: string }
 const { light = false, prologue = false, current = '' } = Astro.props;
+/* Kass: "as simple as possible" — the bar carries only Home · Bridal Services · Reviews; the menu
+   adds In-Salon Services and both booking buttons. */
+const BAR = [{ href: '/', label: 'Home' }, { href: '/bridal', label: 'Bridal Services' }, { href: '/reviews', label: 'Reviews' }];
 const isCurrent = (href: string) => current === href || (href !== '/' && current.startsWith(href + '/'));
 ---
 <header class:list={['hd', { 'hd--lt': light, 'hd--plg': prologue }]} id="siteHeader">
@@ -17,10 +19,9 @@ const isCurrent = (href: string) => current === href || (href !== '/' && current
       <Logo tone="light" class="hd-mark hd-mark--lt" eager={!prologue} />
     </a>
     <nav class="hd-nav" aria-label="Primary">
-      {SITE.nav.map((n) => <a href={n.href} {...ext(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      {BAR.map((n) => <a href={n.href} aria-current={(n.href === '/' ? current === '/' : isCurrent(n.href)) ? 'page' : undefined}>{n.label}</a>)}
     </nav>
     <div class="hd-tools">
-      <a class="btn btn--solid hd-cta" href={SITE.bridal}>Bridal inquiry</a>
       <button class="menu-btn" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">Menu <span class="bars" aria-hidden="true"><i></i><i></i></span></button>
     </div>
   </div>
@@ -67,7 +68,4 @@ const isCurrent = (href: string) => current === href || (href !== '/' && current
   @media(max-width:560px){.menu-list .mlb{font-size:clamp(1.55rem,7.6vw,2.1rem)}}
   @media(max-height:700px){.menu-list .mlb{font-size:clamp(1.4rem,4.8vh,2rem)}}
   @media(max-width:560px){.hd-mark{height:38px}.hd--stuck .hd-mark{height:34px}}
-  /* show the Bridal inquiry button on phones too: it is the lead action */
-  @media(max-width:560px){.hd-cta{display:inline-flex;padding:.85em 1.1em .8em;min-height:40px;font-size:.58rem;letter-spacing:.12em}.menu-btn{font-size:0;gap:0}.menu-btn .bars{margin-left:0}}
-  @media(max-width:359px){.hd-cta{display:none}}
 </style>

@@ -1,47 +1,24 @@
 ---
-/** Compact footer (Dec 2026, with Kass's feedback: keep the site short). Logo + one line, the same
- *  destinations as the header, and every way to reach Kass. Only supplied facts — no address or
- *  hours (none supplied). */
-import Logo from './Logo.astro';
-import { SITE, TEL, SMS, ext } from '../consts';
-import { FOOTER } from '../lib/content';
+/** Compact footer (Dec 2026, Kass: "as simple as possible"). One line of links and one line of small
+ *  print. Only supplied facts — no address or hours (none supplied). */
+import { SITE, SMS, ext } from '../consts';
 const year = new Date().getUTCFullYear();
 ---
 <footer class="foot foot--compact">
-  <div class="foot-in">
-    <div class="fc-grid">
-      <div class="fc-brand">
-        <a href="/" aria-label={`${SITE.name} — home`}><Logo tone="dark" class="foot-logo" label={`${SITE.name} — ${SITE.tagline}`} /></a>
-        <p>{FOOTER.line}</p>
-      </div>
-      <nav class="fc-col" aria-label="Footer">
-        <a href="/">Home</a>
-        {SITE.nav.map((n) => <a href={n.href} {...ext(n.href)}>{n.label}</a>)}
-        <a href={SITE.bridal}>Bridal inquiry</a>
-      </nav>
-      <div class="fc-col">
-        <a href={SITE.instagram.url} {...ext(SITE.instagram.url)}>Instagram {SITE.instagram.handle}</a>
-        <a href={SMS}>Text {SITE.phone}</a>
-        <a href={`mailto:${SITE.email}`} style="overflow-wrap:anywhere">{SITE.email}</a>
-      </div>
-    </div>
-    <div class="foot-bar">
-      <span>&copy; {year} {SITE.name}</span>
-      <span>{SITE.tagline} &middot; {SITE.area.label}</span>
-      <span><a href={TEL}>Call {SITE.phone}</a></span>
-    </div>
+  <div class="foot-in fc">
+    <nav class="fc-links" aria-label="Footer">
+      <a href="/reviews">Reviews</a>
+      <a href={SITE.instagram.url} {...ext(SITE.instagram.url)}>Instagram</a>
+      <a href={`mailto:${SITE.email}`}>Email</a>
+      <a href={SMS}>Text {SITE.phone}</a>
+    </nav>
+    <p class="fc-small">&copy; {year} {SITE.name} &middot; {SITE.tagline} &middot; {SITE.area.label}</p>
   </div>
 </footer>
 <style>
-  .foot--compact .foot-in{padding-top:clamp(44px,5vw,64px)}
-  .fc-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr);gap:clamp(1.6rem,4vw,4rem);align-items:start;margin-bottom:clamp(1.8rem,3vw,2.6rem)}
-  .fc-brand :global(.foot-logo){display:block;width:min(200px,60%);height:auto;margin-bottom:1rem}
-  .fc-brand p{margin:0;font-family:var(--display);font-style:italic;font-size:1rem;line-height:1.55;max-width:26em;color:color-mix(in srgb,var(--ivory) 78%,transparent)}
-  .fc-col{display:grid;gap:.15rem}
-  .fc-col a{display:inline-flex;align-items:center;min-height:36px;font-family:var(--utility);font-size:.88rem;color:color-mix(in srgb,var(--ivory) 86%,transparent);transition:color .3s}
-  .fc-col a:hover,.fc-col a:focus-visible{color:var(--gold-lt)}
-  @media(max-width:819px){
-    .fc-grid{grid-template-columns:1fr 1fr}
-    .fc-brand{grid-column:1/-1}
-  }
+  .fc{padding-block:clamp(1.8rem,3.4vw,2.4rem) !important;display:grid;gap:.6rem;justify-items:center;text-align:center}
+  .fc-links{display:flex;flex-wrap:wrap;justify-content:center;column-gap:clamp(1rem,2.4vw,2rem);row-gap:.2rem}
+  .fc-links a{display:inline-flex;align-items:center;min-height:40px;font-family:var(--utility);font-size:.86rem;color:color-mix(in srgb,var(--ivory) 88%,transparent);transition:color .3s}
+  .fc-links a:hover,.fc-links a:focus-visible{color:var(--gold-lt)}
+  .fc-small{margin:0;font-family:var(--utility);font-size:.72rem;letter-spacing:.04em;color:color-mix(in srgb,var(--ivory) 60%,transparent)}
 </style>
