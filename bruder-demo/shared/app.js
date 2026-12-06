@@ -76,6 +76,16 @@
           field("Name", '<input name="name" required autocomplete="name">') + field("Phone", '<input name="phone" type="tel" required autocomplete="tel" inputmode="tel">') + field("Email", '<input name="email" type="email" required autocomplete="email" inputmode="email">', "wide"),
         cta: "Save my spot" };
     },
+    order: function (o) {
+      return { title: "Order " + (o.name || ""), sub: (o.price ? o.price + " each" : "") + (o.kind === "beer" ? " · 12 oz · enjoy it here, or ask about beer to go" : " · pickup at Bruder, inside Oviedo Mall"),
+        body: '<input type="hidden" name="item" value="' + B.esc(o.name || "") + '">' +
+          field("How many?", '<select name="size">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return "<option>" + n + "</option>"; }).join("") + "</select>") +
+          field("When", '<select name="time"><option>ASAP</option><option>In 30 min</option><option>In 1 hour</option><option>Later today</option></select>') +
+          field("Name", '<input name="name" required autocomplete="name">') + field("Phone", '<input name="phone" type="tel" required autocomplete="tel" inputmode="tel">') +
+          field("Email", '<input name="email" type="email" required autocomplete="email" inputmode="email">', "wide") +
+          field("Notes (optional)", '<input name="note" placeholder="Allergies, no onions, extra sauce…">', "wide"),
+        cta: "Place order" };
+    },
     private: function () {
       return { title: "Plan a private event", sub: "Birthdays, team dinners, celebrations. Tell us the basics and we'll come back with options.",
         body: field("Occasion", '<select name="occasion"><option>Birthday</option><option>Company or team event</option><option>Rehearsal dinner</option><option>Holiday party</option><option>Something else</option></select>') +
@@ -103,7 +113,7 @@
       modal.addEventListener("touchend", function () { if (sy === null) return; card.style.transition = "transform .2s"; card.style.transform = ""; if (dy > 90) B.close(); sy = null; });
     }
     modal.setAttribute("aria-label", f.title);
-    modal.innerHTML = '<div class="bk-card"><span class="bk-grab" aria-hidden="true"></span><button class="bk-x" data-close aria-label="Close">×</button><p class="bk-eyebrow">Bruder Brewery &amp; Kitchen</p><h2>' + B.esc(f.title) + '</h2><p class="bk-sub">' + B.esc(f.sub) + '</p><form novalidate><div class="bk-grid">' + f.body + '</div><p class="bk-err" role="alert" hidden></p><button class="bk-go" type="submit">' + f.cta + '</button><p class="bk-fine">Demo flow: nothing is sent. In the live site this goes straight to the host stand by text and email, or into the booking system Bruder already uses.</p></form></div>';
+    modal.innerHTML = '<div class="bk-card"><span class="bk-grab" aria-hidden="true"></span><button class="bk-x" data-close aria-label="Close">×</button><p class="bk-eyebrow">Bruder Brewery &amp; Kitchen</p><h2>' + B.esc(f.title) + '</h2><p class="bk-sub">' + B.esc(f.sub) + '</p><form novalidate><div class="bk-grid">' + f.body + '</div><p class="bk-err" role="alert" hidden></p><button class="bk-go" type="submit">' + f.cta + '</button><p class="bk-fine">' + (type === "order" ? "Demo flow: nothing is ordered or charged. In the live site this button opens Bruder’s own ordering system with this item ready to add. " + B.ph("ordering link") : "Demo flow: nothing is sent. In the live site this goes straight to the host stand by text and email, or into the booking system Bruder already uses.") + '</p></form></div>';
     var form = B.$("form", modal), sl = B.$("[data-slots]", modal), dateIn = B.$('input[type=date][name=date]', modal);
     function paint() {
       if (!sl) return; var s = slots(dateIn.value);
@@ -119,8 +129,8 @@
       var data = { type: type, concept: concept, at: Date.now() }; new FormData(form).forEach(function (v, k) { data[k] = v; });
       store(data); track("submit:" + type);
       var when = data.date ? B.fmtDate(new Date(data.date + "T12:00:00"), { weekday: "long", month: "long", day: "numeric" }) : "";
-      var line = type === "table" ? "Table for " + data.size + " · " + when + " at " + data.time : type === "event" ? data.size + (data.size === "1" ? " spot" : " spots") + " · " + (data.event || "") + (opts.when ? " · " + opts.when : "") : data.occasion + " for " + data.size + " · " + when;
-      B.$(".bk-card", modal).innerHTML = '<button class="bk-x" data-close aria-label="Close">×</button><div class="bk-done"><div class="bk-tick" aria-hidden="true">✓</div><h2>' + (type === "private" ? "Inquiry received" : "You’re on the list") + "</h2><p class=\"bk-line\">" + B.esc(line) + "</p><p>Thanks, " + B.esc(data.name.split(" ")[0]) + ". " + (type === "private" ? "An events lead would reply within one business day." : "A confirmation text would go to " + B.esc(data.phone) + ".") + '</p><p class="bk-fine">Demo flow: nothing was sent. This request now shows in the <a href="' + base + 'dashboard/">owner view</a>.</p><button class="bk-go" data-close>Done</button></div>';
+      var line = type === "order" ? data.size + " × " + data.item + " · " + data.time.toLowerCase() : type === "table" ? "Table for " + data.size + " · " + when + " at " + data.time : type === "event" ? data.size + (data.size === "1" ? " spot" : " spots") + " · " + (data.event || "") + (opts.when ? " · " + opts.when : "") : data.occasion + " for " + data.size + " · " + when;
+      B.$(".bk-card", modal).innerHTML = '<button class="bk-x" data-close aria-label="Close">×</button><div class="bk-done"><div class="bk-tick" aria-hidden="true">✓</div><h2>' + (type === "private" ? "Inquiry received" : type === "order" ? "Order received" : "You’re on the list") + "</h2><p class=\"bk-line\">" + B.esc(line) + "</p><p>Thanks, " + B.esc(data.name.split(" ")[0]) + ". " + (type === "private" ? "An events lead would reply within one business day." : "A confirmation text would go to " + B.esc(data.phone) + ".") + '</p><p class="bk-fine">Demo flow: nothing was sent. This request now shows in the <a href="' + base + 'dashboard/">owner view</a>.</p><button class="bk-go" data-close>Done</button></div>';
       B.$(".bk-go", modal).focus();
     });
     modal.classList.add("on"); document.documentElement.classList.add("bk-lock");
@@ -130,7 +140,7 @@
 
   /* ---------- wiring by attribute ---------- */
   document.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-book]"); if (b) { e.preventDefault(); var o = {}; try { o = JSON.parse(b.getAttribute("data-opts") || "{}"); } catch (x) {} B.open(b.getAttribute("data-book"), o); return; }
+    var b = e.target.closest("[data-book]"), inner = e.target.closest("a"); if (b && inner && inner !== b && b.contains(inner)) b = null; if (b) { e.preventDefault(); var o = {}; try { o = JSON.parse(b.getAttribute("data-opts") || "{}"); } catch (x) {} B.open(b.getAttribute("data-book"), o); return; }
     var t = e.target.closest("[data-track]"); if (t) track(t.getAttribute("data-track"));
   });
   document.addEventListener("DOMContentLoaded", function () {
