@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner view | Bruder demo</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../img/icon.png">
+<style>
+@font-face{font-family:Inter;font-weight:300 700;font-display:swap;src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{--bg:#F4F2EE;--card:#fff;--ink:#1b1a18;--soft:#6a655d;--line:#e4dfd6;--mark:#2A6B58;--mark2:#B9D6CC;--gold:#C68A2B}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+header{background:#111;color:#eee}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:66px;flex-wrap:wrap;padding:8px 0}
+header img{height:44px;width:auto}
+header h1{font-size:16px;font-weight:600}
+header nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+header a{color:#ddd;text-decoration:none;font-size:13px;font-weight:600;padding:8px 12px;border:1px solid #3a3a3a;border-radius:99px}
+header a:hover{border-color:#E0B567;color:#fff}
+.note{background:#fff6dc;border:1px dashed var(--gold);border-radius:8px;padding:12px 16px;margin:20px 0;font-size:14px;color:#5c3f08}
+.note b{color:#3d2a05}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.bar h2{font-size:24px;font-weight:650;letter-spacing:-.01em}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;min-height:40px;padding:0 14px;font:inherit;font-weight:600;font-size:13px;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.tile .l{font-size:13px;color:var(--soft);font-weight:500}
+.tile .v{font-size:34px;font-weight:650;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px;color:var(--soft)}
+.tile .d b{color:#1d7a4d}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:12px}
+.card h3{font-size:15px;font-weight:650}
+.card .sub{font-size:13px;color:var(--soft);margin:2px 0 14px}
+.chart{position:relative}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:Inter,system-ui,sans-serif;font-size:11px;fill:#6a655d}
+.col{fill:var(--mark)}.col.wk{fill:var(--mark)}.col:hover,.hb:hover .fill{filter:brightness(1.18)}
+.tip{position:absolute;pointer-events:none;background:#111;color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);opacity:0;transition:opacity .12s}
+.hbars{display:grid;gap:12px}
+.hb{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:13px}
+.hb .track{height:14px;background:#f0ede7;border-radius:4px;overflow:hidden}
+.hb .fill{display:block;height:100%;background:var(--mark);border-radius:0 4px 4px 0}
+.hb b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--soft);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:3px 9px;background:#eef3f0;color:#1f4e40;border:1px solid #cfe0d8}
+.pill.live{background:#111;color:#E0B567;border-color:#111}
+.empty{color:var(--soft);font-size:14px;padding:18px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.heat{display:grid;grid-template-columns:44px repeat(6,1fr);gap:3px;font-size:11px;color:var(--soft);align-items:center}
+.heat span.c{height:26px;border-radius:3px;display:block}
+.legend{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--soft);margin-top:10px}
+.legend i{width:18px;height:10px;border-radius:2px;display:block}
+footer{padding:30px 0 50px;font-size:13px;color:var(--soft)}
+button.clear{border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:36px;padding:0 12px;font:inherit;font-size:13px;cursor:pointer}
+@media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}.grid,.two{grid-template-columns:1fr}.hb{grid-template-columns:118px 1fr 40px}.tile .v{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="../img/logo-white-wordmark.webp" width="640" height="456" alt="Bruder">
+  <h1>Owner view · what the website is doing for you</h1>
+  <nav><a href="../">All concepts</a><a href="../a/">A</a><a href="../b/">B</a><a href="../c/">C</a></nav>
+</div></header>
+<main class="wrap">
+  <p class="note"><b>Sample numbers.</b> The charts below use made-up figures to show what Bruder’s owner would see each week. They are not Bruder’s real traffic. The “Requests from this demo” list is real: it fills in as you try the booking buttons in concepts A, B and C on this device.</p>
+
+  <div class="bar"><h2>This week at a glance</h2><div class="seg" role="group" aria-label="Date range"><button aria-pressed="false" data-r="7">7 days</button><button aria-pressed="true" data-r="14">14 days</button><button aria-pressed="false" data-r="28">28 days</button></div></div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="grid">
+    <div class="card"><h3>Website visits per day</h3><p class="sub" id="vsub"></p><div class="chart" id="visits"><div class="tip"></div></div></div>
+    <div class="card"><h3>What visitors did</h3><p class="sub">Taps on the buttons that bring people in</p><div class="hbars" id="actions"></div></div>
+  </div>
+
+  <div class="two">
+    <div class="card"><h3>Requests from this demo <span class="pill live">Live on this device</span></h3><p class="sub">Tables, event spots and private-event inquiries you submitted while testing</p><div id="inbox"></div></div>
+    <div class="card"><h3>When people ask for a table</h3><p class="sub">Requested seating time, by day (sample)</p><div class="heat" id="heat"></div><div class="legend">Fewer <i style="background:#E3EEE9"></i><i style="background:#B9D6CC"></i><i style="background:#7FB3A2"></i><i style="background:#4A8E79"></i><i style="background:#2A6B58"></i> More</div></div>
+  </div>
+
+  <div class="two">
+    <div class="card"><h3>Most viewed beers</h3><p class="sub">Which beers people open or pair (sample)</p><table id="beers"><thead><tr><th>Beer</th><th>Style</th><th class="n" style="text-align:right">Views</th></tr></thead><tbody></tbody></table></div>
+    <div class="card"><h3>Event nights</h3><p class="sub">Spots saved through the site, last 4 weeks (sample)</p><div class="hbars" id="events"></div>
+      <p class="sub" style="margin-top:18px">Private-event inquiries: <b style="color:var(--ink)" id="pe"></b> this period (sample). Each one arrives by text and email with date, headcount and budget.</p></div>
+  </div>
+</main>
+<footer><div class="wrap">Concept demo by JP Silva Digital. In a live build these figures come from privacy-friendly analytics and the booking forms, with a weekly summary emailed to the owner.</div></footer>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/app.js"></script>
+<script>
+(function(){var D=BRUDER,$=B.$,$$=B.$$;
+/* deterministic sample series: quiet Mondays (closed), busy Fri–Sun */
+function rnd(seed){var s=seed;return function(){s=(s*9301+49297)%233280;return s/233280}}
+var base=[310,95,150,170,205,330,365]; /* Sun..Sat */
+function series(n){var r=rnd(7),out=[],d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);for(var i=0;i<n;i++){d.setDate(d.getDate()+1);out.push({date:new Date(d),v:Math.round(base[d.getDay()]*(.86+r()*.3))})}return out}
+function fmt(n){return n.toLocaleString("en-US")}
+function draw(n){
+ var s=series(n),tot=s.reduce(function(a,x){return a+x.v},0),k=n/14;
+ var acts=[["Reserve a table opened",Math.round(402*k)],["Menu & tap list views",Math.round(1310*k)],["Directions taps",Math.round(356*k)],["Calls from the site",Math.round(118*k)],["Event spots saved",Math.round(87*k)],["Private-event inquiries",Math.round(11*k)]];
+ var tables=Math.round(143*k);
+ $("#tiles").innerHTML=[["Website visits",fmt(tot),"<b>▲ 12%</b> vs. previous "+n+" days"],["Table requests",fmt(tables),(tables/tot*100).toFixed(1)+"% of visits"],["Event spots saved",fmt(acts[4][1]),"Salsa Night leads"],["Private-event inquiries",fmt(acts[5][1]),"avg. party of 24"]].map(function(t){return '<div class="card tile"><div class="l">'+t[0]+'</div><div class="v">'+t[1]+'</div><div class="d">'+t[2]+"</div></div>"}).join("");
+ $("#vsub").textContent=fmt(tot)+" visits in the last "+n+" days. Weekends carry the week; Monday is the closed day.";
+ /* column chart */
+ var W=720,H=250,pl=34,pb=24,pt=8,max=Math.ceil(Math.max.apply(null,s.map(function(x){return x.v}))/100)*100,bw=(W-pl)/n,g="";
+ for(var t=0;t<=max;t+=100){var y=pt+(H-pb-pt)*(1-t/max);g+='<line x1="'+pl+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#ebe7df"/><text x="'+(pl-6)+'" y="'+(y+4)+'" text-anchor="end">'+t+"</text>"}
+ s.forEach(function(x,i){var h=(H-pb-pt)*x.v/max,xx=pl+i*bw+1,w=Math.max(2,bw-2);g+='<path class="col" data-t="'+B.fmtDate(x.date)+": "+x.v+' visits" d="M'+xx+" "+(H-pb)+"V"+(H-pb-h+3)+"q0-3 3-3h"+(w-6)+"q3 0 3 3V"+(H-pb)+'z"/>';
+  if(n<=14||x.date.getDay()===6)g+='<text x="'+(xx+w/2)+'" y="'+(H-6)+'" text-anchor="middle">'+(n<=14?B.fmtDate(x.date,{weekday:"narrow"}):B.fmtDate(x.date,{month:"numeric",day:"numeric"}))+"</text>"});
+ var c=$("#visits");c.innerHTML='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Column chart of daily website visits (sample data)">'+g+'</svg><div class="tip"></div>';
+ var tip=$(".tip",c);c.onmousemove=function(e){var p=e.target.closest(".col");if(!p){tip.style.opacity=0;return}var r=c.getBoundingClientRect();tip.textContent=p.dataset.t;tip.style.left=(e.clientX-r.left)+"px";tip.style.top=(e.clientY-r.top)+"px";tip.style.opacity=1};c.onmouseleave=function(){tip.style.opacity=0};
+ hb("#actions",acts);
+ hb("#events",[["Salsa / Bingo Night",Math.round(64*k)],["Trivia & Beer Pairing",Math.round(48*k)],["Family Night",Math.round(39*k)],["Football Sunday",Math.round(31*k)],["Dinner & Wine",Math.round(22*k)],["Saturday Lunch",Math.round(14*k)]]);
+ $("#pe").textContent=acts[5][1];
+}
+function hb(sel,rows){var m=Math.max.apply(null,rows.map(function(r){return r[1]}));$(sel).innerHTML=rows.map(function(r){return '<div class="hb" title="'+r[0]+": "+r[1]+'"><span>'+r[0]+'</span><span class="track"><span class="fill" style="width:'+(r[1]/m*100)+'%"></span></span><b>'+fmt(r[1])+"</b></div>"}).join("")}
+$(".seg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;$$(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw(+b.dataset.r)});
+draw(14);
+/* heat: days x time blocks */
+var days=["Tue","Wed","Thu","Fri","Sat","Sun"],blocks=["12–2","2–4","4–6","6–8","8–10"],val=[[0,0,2,4,2],[0,0,3,4,2],[0,0,2,5,3],[2,1,3,5,4],[3,2,3,5,4],[4,3,3,3,1]],ramp=["#F3F1EC","#E3EEE9","#B9D6CC","#7FB3A2","#4A8E79","#2A6B58"];
+var h="<span></span>"+days.map(function(d){return '<span style="text-align:center">'+d+"</span>"}).join("");
+blocks.forEach(function(b,bi){h+="<span>"+b+"</span>"+days.map(function(d,di){var v=val[di][bi];return '<span class="c" style="background:'+ramp[v]+'" title="'+d+" "+b+" PM: "+["closed","very few","few","some","many","most"][v]+'"></span>'}).join("")});
+$("#heat").innerHTML=h;
+/* beers */
+var views=[412,198,171,236,120,143,131,188,97,301,164,156,274,88,109,209];
+$("#beers tbody").innerHTML=D.beers.map(function(b,i){return {b:b,v:views[i]}}).sort(function(a,b){return b.v-a.v}).slice(0,7).map(function(x){return "<tr><td>"+x.b.name+"</td><td>"+x.b.style+'</td><td class="n">'+x.v+"</td></tr>"}).join("");
+/* live inbox */
+function inbox(){var r=B.requests(),names={table:"Table",event:"Event spot",private:"Private event"};
+ $("#inbox").innerHTML=r.length?"<table><thead><tr><th>Type</th><th>Details</th><th>Guest</th><th>From</th></tr></thead><tbody>"+r.slice(0,8).map(function(x){var det=x.type==="table"?x.size+" guests · "+x.date+" · "+x.time:x.type==="event"?x.size+" · "+x.event:x.occasion+" · "+x.size+" guests · "+x.date;return '<tr><td><span class="pill">'+names[x.type]+"</span></td><td>"+B.esc(det)+"</td><td>"+B.esc(x.name)+"<br><span style='color:var(--soft);font-size:12px'>"+B.esc(x.phone||"")+"</span></td><td>Concept "+B.esc((x.concept||"").toUpperCase())+"</td></tr>"}).join("")+'</tbody></table><p style="margin-top:12px"><button class="clear" id="clr">Clear test requests</button></p>':'<p class="empty">Nothing yet. Open concept A, B or C, press “Reserve”, “Save a spot” or “Plan your event”, then come back here.</p>';
+ var c=$("#clr");if(c)c.onclick=function(){localStorage.removeItem("bruder-demo-requests");inbox()}}
+inbox();
+/* remove ribbon injected by app.js (this page has its own header) */
+document.addEventListener("DOMContentLoaded",function(){var r=$(".demo-ribbon");if(r)r.remove()});
+})();
+</script>
+</body>
+</html>

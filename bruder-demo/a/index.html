@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" data-concept="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bruder Brewery &amp; Kitchen | Craft Beer &amp; Latin Kitchen in Oviedo, FL</title>
+<meta name="description" content="Award-winning Colombian craft beer and a Latin kitchen inside Oviedo Mall. See what's on tap, browse the menu, reserve a table or plan a private event.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Bruder Brewery & Kitchen | Oviedo, FL">
+<meta property="og:description" content="Exotic ingredients. Timeless brewing traditions.">
+<meta property="og:image" content="../img/hero-bar-900.webp">
+<link rel="icon" href="../img/icon.png">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/poppins-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="../img/hero-bar-900.webp" media="(max-width:700px)">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(../fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(../fonts/poppins-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(../fonts/poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(../fonts/poppins-latin-700-normal.woff2) format("woff2")}
+:root{--ink:#0e0e0e;--coal:#151515;--char:#1d1c1a;--line:#2e2c28;--gold:#C68A2B;--gold2:#E0B567;--cream:#f3ece0;--mute:#a9a297;
+  --bk-bg:#171614;--bk-fg:#f3ece0;--bk-accent:#E0B567;--bk-on-accent:#111;--bk-line:#3a3731;--bk-field:#0f0f0e;--bk-radius:0;--bk-field-radius:0;--bk-btn-radius:0;--bk-btn-track:.16em;--bk-err:#ff9d8a;--bk-border:1px solid #3a3731;--bk-head:700 26px/1.1 Poppins,sans-serif}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--ink);color:var(--cream);font-size:16px;padding-bottom:0}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+h1,h2,h3{font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
+h2{font-size:clamp(28px,4.2vw,46px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);background:var(--gold);color:#111;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--gold2);border-color:var(--gold2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:rgba(243,236,224,.5)}
+.btn.ghost:hover{background:var(--cream);color:#111;border-color:var(--cream)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:11px}
+/* header */
+.top{position:sticky;top:0;z-index:100;background:rgba(14,14,14,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:26px;height:74px}
+.top .logo img{height:50px;width:auto}
+.top nav{display:flex;gap:26px;margin-left:10px}
+.top nav a{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--cream);opacity:.85;padding:12px 0}
+.top nav a:hover{color:var(--gold2);opacity:1}
+.top .acts{margin-left:auto;display:flex;gap:10px;align-items:center}
+.chip{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:#8a8a8a}
+.chip.is-open::before{background:#4fcf78;box-shadow:0 0 0 4px rgba(79,207,120,.18)}
+/* hero */
+.hero{position:relative;min-height:min(78vh,720px);display:grid;align-items:end;isolation:isolate;overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.6) 48%,rgba(10,10,10,.15) 100%),linear-gradient(0deg,rgba(14,14,14,1) 0%,rgba(14,14,14,0) 38%)}
+.hero .wrap{padding:90px 0 54px}
+.hero h1{font-size:clamp(38px,6.6vw,84px);max-width:13ch;margin:16px 0 18px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p.lede{font-size:clamp(16px,1.6vw,19px);max-width:46ch;color:#e3dccf;margin-bottom:28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.awards{border-block:1px solid var(--line);background:var(--coal)}
+.awards .wrap{display:flex;align-items:center;gap:28px;padding:18px 0;overflow-x:auto}
+.awards p{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);white-space:nowrap;line-height:1.5}
+.awards p b{display:block;color:var(--gold2);font-size:22px;letter-spacing:.04em}
+.awards ul{display:flex;gap:34px;align-items:center;margin-left:auto}
+.awards li img{height:54px;width:auto;background:#fff;padding:5px;border-radius:3px}
+/* fold block */
+.fold{padding:64px 0 80px}
+.fold .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:var(--coal);border:1px solid var(--line)}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;min-height:58px;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.tabs button[aria-selected=true]{color:var(--gold2);border-bottom-color:var(--gold2);background:rgba(224,181,103,.05)}
+.tabpanel{padding:22px 24px 26px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.filters button{min-height:40px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--cream);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.filters button[aria-pressed=true]{background:var(--gold2);border-color:var(--gold2);color:#111;font-weight:600}
+.filters .live{margin-left:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;gap:8px;align-items:center}
+.filters .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#4fcf78;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.taps{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+.tap{display:grid;grid-template-columns:14px 1fr auto;gap:2px 12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);background:none;border-inline:0;border-top:0;text-align:left;color:inherit;width:100%}
+.tap:hover .tn{color:var(--gold2)}
+.tap i{width:12px;height:12px;border-radius:50%;align-self:center;box-shadow:0 0 0 2px rgba(255,255,255,.14)}
+.tn{font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.tn small{font-size:9px;letter-spacing:.14em;color:#111;background:var(--gold2);padding:2px 6px;margin-left:6px;vertical-align:2px;font-weight:700}
+.tp{font-weight:600;color:var(--gold2);font-size:15px}
+.ts{grid-column:2/-1;font-size:13px;color:var(--mute)}
+.foot{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px;font-size:12px;color:var(--mute)}
+.dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dish{background:#000;border:1px solid var(--line);display:flex;flex-direction:column}
+.dish img{aspect-ratio:1;width:100%;object-fit:contain;padding:10px;background:#000}
+.dish img.cover{object-fit:cover;padding:0}
+.dish div{padding:12px 14px 14px;border-top:1px solid var(--line);flex:1}
+.dish h3{font-size:13px;letter-spacing:.06em;display:flex;justify-content:space-between;gap:8px}
+.dish h3 span{color:var(--gold2)}
+.dish p{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.45}
+.dish p b{color:var(--cream);font-weight:500}
+.hours{width:100%;font-size:15px}
+.hours th{text-align:left;font-weight:500;padding:9px 0;color:var(--mute)}
+.hours td{text-align:right;padding:9px 0}
+.hours tr{border-bottom:1px solid var(--line)}
+.hours tr.today th,.hours tr.today td{color:var(--gold2);font-weight:600}
+.visit-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+.visit-grid address{font-style:normal;line-height:1.7}
+.visit-grid .stack{display:grid;gap:10px;margin-top:16px}
+.story{position:relative}
+.story img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
+.story .in{padding:24px 24px 28px}
+.story h2{font-size:clamp(22px,2.4vw,30px);margin:10px 0 12px}
+.story p{color:#d9d2c5;font-size:15px}
+.story ul{margin:18px 0 20px;display:grid;gap:10px}
+.story li{display:flex;gap:12px;font-size:14px;align-items:baseline}
+.story li b{color:var(--gold2);font-size:11px;letter-spacing:.2em;text-transform:uppercase;min-width:88px}
+/* sections */
+section.band{padding:84px 0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.head p.sub{color:var(--mute);max-width:52ch;margin-top:12px}
+/* pairing */
+.pair{background:var(--coal)}
+.pair-grid{display:grid;grid-template-columns:320px 1fr;gap:28px}
+.pair-list{display:grid;gap:2px;max-height:520px;overflow:auto;border:1px solid var(--line);padding:6px;background:var(--ink)}
+.pair-list button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;background:none;border:0;color:var(--cream);text-align:left;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.pair-list button i{width:11px;height:11px;border-radius:50%;flex:none}
+.pair-list button[aria-pressed=true]{background:var(--char);color:var(--gold2);box-shadow:inset 3px 0 0 var(--gold2)}
+.pair-out{border:1px solid var(--line);background:var(--ink);padding:26px;position:relative;overflow:hidden;min-height:400px}
+.pair-out::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--c,#C68A2B)}
+.pair-out h3{font-size:30px}
+.pair-out .meta{color:var(--mute);font-size:14px;margin:8px 0 6px}
+.pair-out .line{font-style:italic;color:var(--gold2);margin-bottom:20px}
+.pair-out ul{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair-out li{display:flex;gap:12px;align-items:center;background:var(--coal);border:1px solid var(--line);padding:10px}
+.pair-out li img{width:58px;height:58px;object-fit:contain;background:#000;flex:none}
+.pair-out li b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.pair-out li span{font-size:12px;color:var(--mute)}
+.pair-out .bottle{position:absolute;right:-30px;bottom:-30px;width:260px;opacity:.9;border-radius:50%;aspect-ratio:1;object-fit:cover;mask-image:radial-gradient(circle,#000 55%,transparent 72%)}
+/* events */
+.week{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ev{background:var(--coal);border:1px solid var(--line);padding:20px 18px;display:flex;flex-direction:column;gap:10px;min-height:250px;transition:border-color .2s,transform .2s}
+.ev:hover{border-color:var(--gold);transform:translateY(-3px)}
+.ev .day{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);font-weight:600}
+.ev .date{font-size:34px;font-weight:700;line-height:1}
+.ev h3{font-size:15px;letter-spacing:.04em;line-height:1.25}
+.ev p{font-size:13px;color:var(--mute);flex:1}
+.ev button{margin-top:auto}
+.ev.next{background:linear-gradient(160deg,#2a2114,#151515);border-color:var(--gold)}
+/* private */
+.private{position:relative;isolation:isolate;padding:110px 0;overflow:hidden;border-top:1px solid var(--line)}
+.private>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.private::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,10,10,.93) 30%,rgba(10,10,10,.5))}
+.private .box{max-width:560px}
+.private h2{margin:12px 0 14px}
+.private p{color:#e3dccf;margin-bottom:10px}
+.private ul{display:flex;gap:22px;flex-wrap:wrap;margin:22px 0 28px;font-size:13px}
+.private li b{display:block;font-size:26px;color:var(--gold2)}
+/* reviews */
+.rev{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start}
+.score b{font-size:76px;font-weight:700;line-height:1;color:var(--gold2)}
+.stars{color:var(--gold2);letter-spacing:4px;font-size:20px;margin:8px 0}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.quotes blockquote{background:var(--coal);border:1px solid var(--line);padding:22px;font-size:15px;display:flex;flex-direction:column;gap:16px}
+.quotes cite{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:auto}
+.quotes cite b{color:var(--cream);display:block}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:10px}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .t{grid-row:span 2}.gal .w{grid-column:span 2}
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 110px;background:#0a0a0a;font-size:14px;color:var(--mute)}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:34px}
+footer img{height:84px;width:auto;margin-bottom:14px}
+footer h3{font-size:11px;letter-spacing:.24em;color:var(--gold2);margin-bottom:14px}
+footer a{text-decoration:none;display:block;padding:5px 0;color:var(--cream)}
+footer a:hover{color:var(--gold2)}
+.legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* mobile bar */
+.bar{display:none}
+@media (max-width:1080px){.top nav{display:none}.week{grid-template-columns:repeat(3,1fr)}.fold .wrap{grid-template-columns:1fr}.story{display:grid;grid-template-columns:1fr 1.2fr}.story img{height:100%;aspect-ratio:auto}}
+@media (max-width:760px){
+  .wrap{width:min(1200px,100% - 32px)}
+  .top .wrap{height:62px;gap:12px}.top .logo img{height:42px}.chip{display:none}.top .acts .btn.ghost{display:none}
+  .hero{min-height:560px}.hero .wrap{padding:70px 0 34px}
+  .hero::after{background:linear-gradient(0deg,rgba(14,14,14,1) 4%,rgba(14,14,14,.72) 45%,rgba(14,14,14,.3) 100%)}
+  .awards .wrap{flex-wrap:wrap;gap:14px;overflow:visible}.awards ul{gap:12px;margin-left:0}.awards li img{height:42px}
+  .fold{padding:36px 0 56px}.story{display:block;order:-1}.story img{aspect-ratio:16/9}
+  .tabpanel{padding:16px 14px 20px}.tabs button{letter-spacing:.12em;font-size:11px}
+  .taps{grid-template-columns:1fr}.dishes{grid-template-columns:1fr 1fr}.visit-grid{grid-template-columns:1fr}
+  .filters .live{width:100%;margin:4px 0 0}
+  section.band{padding:56px 0}.pair-grid{grid-template-columns:1fr}.pair-list{display:flex;overflow-x:auto;max-height:none;padding:6px}.pair-list button{white-space:nowrap;border:1px solid var(--line);margin-right:4px}
+  .pair-out{padding:20px 18px 20px 22px}.pair-out ul{grid-template-columns:1fr}.pair-out .bottle{display:none}
+  .week{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px}.ev{min-width:230px;scroll-snap-align:start}
+  .private{padding:70px 0}.rev{grid-template-columns:1fr;gap:22px}.quotes{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:110;display:grid;grid-template-columns:1fr 1fr 1.3fr;background:#0b0b0b;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .bar a,.bar button{min-height:58px;display:grid;place-items:center;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--cream);background:none;border:0;border-right:1px solid var(--line)}
+  .bar button{background:var(--gold);color:#111;border:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Bruder Brewery & Kitchen, home"><img src="../img/logo-white-wordmark.webp" width="640" height="456" alt="Bruder Cerveza Artesanal"></a>
+    <nav aria-label="Primary"><a href="#taps">Beers</a><a href="#taps" data-tab="menu">Menu</a><a href="#events">Events</a><a href="#private">Private Events</a><a href="#visit">Visit</a></nav>
+    <div class="acts">
+      <span class="chip" data-status>Hours</span>
+      <a class="btn ghost sm" href="tel:+14078104712" data-track="call">Call</a>
+      <button class="btn sm" data-book="table">Reserve</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <picture><source media="(max-width:700px)" srcset="../img/hero-bar-900.webp"><img src="../img/hero-bar.webp" width="1920" height="1080" alt="The bar at Bruder in Oviedo, with the Bruder sign lit above it" fetchpriority="high"></picture>
+  <div class="wrap">
+    <p class="eyebrow">Craft Brewery &amp; Kitchen · Oviedo, FL</p>
+    <h1>Exotic ingredients. <em>Timeless brewing traditions.</em></h1>
+    <p class="lede">Colombian craft beer and a Latin kitchen inside Oviedo Mall. Sixteen beers, a brick oven, and a table with your name on it.</p>
+    <div class="cta"><button class="btn" data-book="table">Reserve a table</button><a class="btn ghost" href="#taps">See what’s on tap</a></div>
+  </div>
+</section>
+
+<div class="awards"><div class="wrap">
+  <p><b>18+</b>international awards <span class="ph">confirm: count</span></p>
+  <ul role="list" id="awards"></ul>
+</div></div>
+
+<section class="fold" id="taps" aria-label="Beers, menu, hours and our story">
+  <div class="wrap">
+    <div class="panel">
+      <div class="tabs" role="tablist" aria-label="Beers, menu and hours">
+        <button role="tab" id="t-taps" aria-controls="p-taps" aria-selected="true">Tap list</button>
+        <button role="tab" id="t-menu" aria-controls="p-menu" aria-selected="false" tabindex="-1">Menu</button>
+        <button role="tab" id="t-hours" aria-controls="p-hours" aria-selected="false" tabindex="-1">Hours &amp; visit</button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p-taps" aria-labelledby="t-taps">
+        <div class="filters" id="filters"><button aria-pressed="true" data-f="all">All 16</button><button aria-pressed="false" data-f="light">Light</button><button aria-pressed="false" data-f="fruity">Fruity</button><button aria-pressed="false" data-f="hoppy">Hoppy</button><button aria-pressed="false" data-f="dark">Dark</button><span class="live">Live list, edited by staff</span></div>
+        <div class="taps" id="taplist"></div>
+        <div class="foot"><span>12 oz pours, prices as printed on the beer menu.</span><a class="btn ghost sm" href="#pair">Find a pairing</a></div>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p-menu" aria-labelledby="t-menu" hidden>
+        <div class="dishes" id="dishes"></div>
+        <div class="foot"><span>Six favourites. The full menu has 31 dishes, each with a beer pairing.</span><button class="btn sm" data-book="table">Reserve a table</button></div>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="p-hours" aria-labelledby="t-hours" hidden>
+        <div class="visit-grid">
+          <table class="hours"><caption class="sr">Opening hours</caption><tbody data-hours></tbody></table>
+          <div>
+            <p class="eyebrow">Find us</p>
+            <address style="margin-top:10px">1280 Oviedo Mall Blvd, Space 1095<br>Oviedo, FL 32765<br>Inside Oviedo Mall, off SR-417</address>
+            <div class="stack"><a class="btn sm" id="dir1" target="_blank" rel="noopener" data-track="directions">Get directions</a><a class="btn ghost sm" href="tel:+14078104712" data-track="call">Call (407) 810-4712</a><a class="btn ghost sm" href="https://wa.me/14078104712" target="_blank" rel="noopener" data-track="whatsapp">WhatsApp us</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="panel story">
+      <img src="../img/founders.webp" width="900" height="1350" loading="lazy" alt="Bruder's founders sharing a beer at the bar">
+      <div class="in">
+        <p class="eyebrow">Our story · Est. 2009</p>
+        <h2>Two brothers. One idea worth sharing.</h2>
+        <p>“Bruder” means brother. Two engineer brothers set out to honor German brewing tradition with the fruits and flavors of Colombia. Oviedo is our first home in the United States. <span class="ph">confirm: founder names</span></p>
+        <ul role="list"><li><b>Technique</b>German methods, like triple decoction</li><li><b>Ingredients</b>Passion fruit, lulo, cacao, coffee</li><li><b>Why Oviedo</b>Great beer belongs where neighbors know each other</li></ul>
+        <a class="btn ghost sm" href="#events">What’s happening this week</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="band pair" id="pair">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">Pair it</p><h2>Pick a beer. We’ll set the table.</h2><p class="sub">Every dish on Bruder’s menu already names its beer. Choose one to see what the kitchen recommends with it.</p></div></div>
+    <div class="pair-grid"><div class="pair-list" id="pairlist" role="group" aria-label="Choose a beer"></div><div class="pair-out" id="pairout" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section class="band" id="events">
+  <div class="wrap">
+    <div class="head"><div><p class="eyebrow">This week at Bruder</p><h2>Something on, six nights a week</h2><p class="sub">Save a spot in two taps. <span class="ph">confirm: schedule</span></p></div><button class="btn ghost" data-book="table">Just want a table?</button></div>
+    <div class="week" id="week"></div>
+  </div>
+</section>
+
+<section class="private" id="private">
+  <img src="../img/friends-cheers-800.webp" srcset="../img/friends-cheers-800.webp 800w, ../img/friends-cheers.webp 1600w" sizes="100vw" width="1600" height="1072" loading="lazy" alt="A group of friends raising their glasses at a long table">
+  <div class="wrap"><div class="box">
+    <p class="eyebrow">Private events &amp; groups</p>
+    <h2>Bring the whole table</h2>
+    <p>Birthdays, team dinners, rehearsal dinners, the game with thirty friends. Tell us the date and the headcount, and we’ll build the night around it.</p>
+    <ul role="list"><li><b>10+</b>guests <span class="ph">confirm: minimum</span></li><li><b>8,789</b>sq ft of space</li><li><b>16</b>house beers</li></ul>
+    <button class="btn" data-book="private">Plan your event</button>
+  </div></div>
+</section>
+
+<section class="band" id="reviews">
+  <div class="wrap rev">
+    <div class="score"><p class="eyebrow">Guests say</p><b>4.8</b><div class="stars" aria-hidden="true">★★★★★</div><p style="color:var(--mute);font-size:14px">on Google <span class="ph">confirm: live rating</span></p></div>
+    <div class="quotes" id="quotes"></div>
+  </div>
+</section>
+
+<section class="band" id="gallery" style="padding-top:0;border-top:0">
+  <div class="wrap gal">
+    <img class="t" src="../img/interior-tall.webp" width="900" height="1600" loading="lazy" alt="Bruder's dining room with hanging plants and woven lamps">
+    <img class="w" src="../img/toast-women-800.webp" width="800" height="533" loading="lazy" alt="Two guests laughing over a beer">
+    <img class="t" src="../img/mixed-grill.webp" width="900" height="1350" loading="lazy" alt="The Bruder mixed grill on a wooden board">
+    <img src="../img/bottle-maracuya-ipa-480.webp" width="480" height="459" loading="lazy" alt="Bruder Maracuyá IPA bottle and glass">
+    <img src="../img/pour-stout.webp" width="682" height="1024" loading="lazy" alt="A stout being poured at the table">
+    <img class="w" src="../img/group-table.webp" width="1200" height="801" loading="lazy" alt="Friends around a table at Bruder">
+    <img class="w" src="../img/bottles-lineup-800.webp" width="800" height="533" loading="lazy" alt="A lineup of Bruder bottles">
+  </div>
+</section>
+
+<section class="band" id="visit" style="background:var(--coal)">
+  <div class="wrap visit-grid" style="align-items:center;gap:50px">
+    <div><p class="eyebrow">Visit</p><h2 style="margin:12px 0 16px">Inside Oviedo Mall</h2><p style="color:#d9d2c5;max-width:44ch">Plenty of parking, minutes from SR-417. Limited seating every night. Save your spot and let us pour you something great.</p>
+      <div class="hero cta" style="min-height:0;display:flex;margin-top:24px"><button class="btn" data-book="table">Reserve a table</button><a class="btn ghost" id="dir2" target="_blank" rel="noopener" data-track="directions">Directions</a></div></div>
+    <table class="hours"><caption class="sr">Opening hours</caption><tbody data-hours></tbody></table>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div><img src="../img/logo-white-wordmark.webp" width="640" height="456" loading="lazy" alt="Bruder Cerveza Artesanal"><p>Good beer. Good food. Good people.</p></div>
+  <div><h3>Visit</h3><p>1280 Oviedo Mall Blvd, Space 1095<br>Oviedo, FL 32765</p><a href="tel:+14078104712">(407) 810-4712</a><a href="mailto:team@usbruder.com">team@usbruder.com</a></div>
+  <div><h3>Explore</h3><a href="#taps">Beers</a><a href="#pair">Pairings</a><a href="#events">Events</a><a href="#private">Private events</a></div>
+  <div><h3>Follow</h3><a href="https://instagram.com/usbruder" rel="noopener">Instagram</a><a href="https://facebook.com/usbruder" rel="noopener">Facebook</a><a href="https://tiktok.com/@usbruder" rel="noopener">TikTok</a><a href="#top" title="Spanish version planned">EN · ES <span class="ph">planned</span></a></div>
+  <p class="legal"><span>© <span data-year></span> Bruder. Please drink responsibly.</span><span>Concept demo by JP Silva Digital</span></p>
+</div></footer>
+
+<div class="bar"><a href="tel:+14078104712" data-track="call">Call</a><a id="dir3" target="_blank" rel="noopener" data-track="directions">Directions</a><button data-book="table">Reserve</button></div>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Brewery","Restaurant"],"name":"Bruder Brewery & Kitchen","servesCuisine":["Latin American","Colombian"],"telephone":"+1-407-810-4712","address":{"@type":"PostalAddress","streetAddress":"1280 Oviedo Mall Blvd, Space 1095","addressLocality":"Oviedo","addressRegion":"FL","postalCode":"32765","addressCountry":"US"},"openingHours":["Tu-Th 16:00-22:00","Fr-Sa 12:00-23:00","Su 12:00-21:00"],"acceptsReservations":"True"}</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/app.js"></script>
+<script>
+(function(){var D=BRUDER,$=B.$,$$=B.$$;
+["dir1","dir2","dir3"].forEach(function(i){$("#"+i).href=D.maps});
+$("#awards").innerHTML=D.awards.map(function(a){return '<li><img src="../img/'+a.img+'.webp" height="54" loading="lazy" alt="'+a.name+'"></li>'}).join("");
+function tap(b){return '<button class="tap" data-beer="'+b.id+'" data-tags="'+b.tags.join(" ")+'"><i style="background:'+b.color+'"></i><span class="tn">'+b.name+(b.badge==="Most awarded"?"<small>Most awarded</small>":"")+'</span><span class="tp">'+B.money(b.price)+(b.priceConfirm?" "+B.ph("price"):"")+'</span><span class="ts">'+b.style+" · "+b.abv.toFixed(1)+"% ABV"+(b.ibu?" · "+b.ibu+" IBU":"")+"</span></button>"}
+$("#taplist").innerHTML=D.beers.map(tap).join("");
+$("#filters").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;$$("#filters button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});var f=b.dataset.f;$$("#taplist .tap").forEach(function(t){t.hidden=f!=="all"&&t.dataset.tags.split(" ").indexOf(f)<0});B.track("filter:"+f)});
+$("#taplist").addEventListener("click",function(e){var t=e.target.closest(".tap");if(t){pick(t.dataset.beer);$("#pair").scrollIntoView()}});
+$("#dishes").innerHTML=D.highlights.map(function(n){var i=B.item(n);return '<article class="dish"><img'+(i.img==="dish-tropical-pizza"?' class="cover"':"")+' src="../img/'+i.img+'.webp" loading="lazy" alt="'+i.n+'"><div><h3>'+i.n+"<span>"+B.money(i.p)+"</span></h3><p>"+i.d+"</p><p>Pair with <b>"+i.pair.map(function(p){return B.beer(p).name}).join("</b> or <b>")+"</b></p></div></article>"}).join("");
+/* tabs */
+var tabs=$$("[role=tab]");function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;$("#"+x.getAttribute("aria-controls")).hidden=!on})}
+tabs.forEach(function(t,i){t.addEventListener("click",function(){sel(t);B.track("tab:"+t.id)});t.addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];sel(n);n.focus()}})});
+$$("[data-tab=menu]").forEach(function(a){a.addEventListener("click",function(){sel($("#t-menu"))})});
+/* pairing */
+var paired=D.beers.filter(function(b){return B.dishesFor(b.id).length});
+$("#pairlist").innerHTML=paired.map(function(b){return '<button data-beer="'+b.id+'" aria-pressed="false"><i style="background:'+b.color+'"></i>'+b.name+"</button>"}).join("");
+function pick(id){var b=B.beer(id),ds=B.dishesFor(id);if(!ds.length){b=B.beer("passion-fruit");ds=B.dishesFor(b.id)}
+ $$("#pairlist button").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.beer===b.id)});
+ var o=$("#pairout");o.style.setProperty("--c",b.color);
+ o.innerHTML="<h3>"+b.name+'</h3><p class="meta">'+b.style+" · "+b.abv.toFixed(1)+"% ABV"+(b.ibu?" · "+b.ibu+" IBU":"")+" · "+B.money(b.price)+'</p><p class="line">'+b.line+'</p><ul role="list">'+ds.slice(0,8).map(function(d){return "<li>"+(d.img&&d.img!=="dish-tropical-pizza"?'<img src="../img/'+d.img+'.webp" loading="lazy" alt="">':'<img src="../img/icon.png" alt="" style="padding:10px">')+"<div><b>"+d.n+"</b><span>"+d.cat+" · "+B.money(d.p)+"</span></div></li>"}).join("")+"</ul>"+(ds.length>8?'<p class="meta" style="margin-top:12px">and '+(ds.length-8)+" more on the full menu</p>":"")+(b.img?'<img class="bottle" src="../img/'+b.img+'-480.webp" loading="lazy" alt="">':"")}
+$("#pairlist").addEventListener("click",function(e){var b=e.target.closest("button");if(b){pick(b.dataset.beer);B.track("pair")}});pick("passion-fruit");
+/* events */
+var up=B.upcoming();$("#week").innerHTML=up.map(function(e,i){var when=B.fmtDate(e.date)+" · "+B.t12(e.time);return '<article class="ev'+(i===0?" next":"")+'"><span class="day">'+(i===0?"Next up · ":"")+B.fmtDate(e.date,{weekday:"long"})+'</span><span class="date">'+B.fmtDate(e.date,{month:"short",day:"numeric"})+"</span><h3>"+e.name+"</h3><p>"+e.blurb+'</p><button class="btn sm '+(i===0?"":"ghost")+'" data-book="event" data-opts=\''+JSON.stringify({name:e.name,when:when,blurb:"",date:B.iso(e.date)}).replace(/'/g,"&#39;")+"'>Save a spot</button></article>"}).join("");
+$("#quotes").innerHTML=D.reviews.map(function(r){return "<blockquote><p>“"+r.q+"”</p><cite><b>"+r.by+"</b>"+r.src+"</cite></blockquote>"}).join("");
+})();
+</script>
+</body>
+</html>
