@@ -257,3 +257,4 @@ footer a:hover{color:var(--gold2)}
 }
 
 @media (max-width:560px){.bc{grid-template-columns:1fr}.bc>img{height:auto;min-height:0;aspect-ratio:16/10}.bc div{padding:16px 18px 18px}}
+.quotes .ql{display:flex;text-decoration:none;color:inherit}.quotes .ql blockquote{flex:1;transition:border-color .2s}.quotes .ql:hover blockquote{border-color:var(--gold)}.quotes .more{display:block;margin-top:10px;color:var(--gold2)}.score a{color:inherit;text-decoration:none}

@@ -17,7 +17,7 @@ fill("[data-highlights]",function(){return D.highlights.map(function(n){var i=B.
 var up=B.upcoming();
 fill("[data-nextevents]",function(){return up.slice(0,3).map(evCard).join("")});
 fill("[data-allevents]",function(){return up.map(evCard).join("")});
-fill("[data-quotes]",function(){return D.reviews.map(function(r){return "<blockquote><p>“"+r.q+"”</p><cite><b>"+r.by+"</b>"+r.src+"</cite></blockquote>"}).join("")});
+fill("[data-quotes]",function(){return D.reviews.map(function(r){var g=/google/i.test(r.src),h="<blockquote><p>“"+r.q+"”</p><cite><b>"+r.by+"</b>"+r.src+(g?'<span class="more">Read on Google →</span>':"")+"</cite></blockquote>";return g?'<a class="ql" href="'+D.maps+'" target="_blank" rel="noopener" data-track="google-review">'+h+"</a>":h}).join("")});
 
 /* food page */
 fill("[data-foodnav]",function(){return D.menu.map(function(c){return '<a href="#'+slug(c.cat)+'">'+c.cat+"</a>"}).join("")});
