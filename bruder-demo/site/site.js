@@ -39,6 +39,13 @@ if(pl){var paired=D.beers.filter(function(b){return B.dishesFor(b.id).length});
 var AQ=encodeURIComponent("Tell me about Bruder Brewery & Kitchen at 1280 Oviedo Mall Blvd, Oviedo, FL (usbruder.com). What are the best beers and dishes to order, what are the hours, and what do people say about it?");
 fill("[data-askai]",function(){return [["ChatGPT","https://chatgpt.com/?q="],["Claude","https://claude.ai/new?q="],["Gemini","https://www.google.com/search?udm=50&q="],["Grok","https://grok.com/?q="],["Perplexity","https://www.perplexity.ai/search?q="]].map(function(a){return '<a href="'+a[1]+AQ+'" target="_blank" rel="noopener" data-track="ask-ai:'+a[0]+'">'+a[0]+"</a>"}).join("")});
 
+/* photos: tap to view large, with links to where more of Bruder's photos live */
+var lb=document.createElement("div");lb.className="lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-label","Photo");
+lb.innerHTML='<button class="lbx" aria-label="Close">×</button><img alt=""><p><span></span><a href="https://instagram.com/usbruder" target="_blank" rel="noopener" data-track="photo:instagram">More on Instagram</a><a target="_blank" rel="noopener" data-track="photo:google">Photos on Google</a></p>';
+document.body.appendChild(lb);$("a:last-child",lb).href=D.maps;
+document.addEventListener("click",function(e){var i=e.target.closest(".gal img,.split>img");if(i){$("img",lb).src=i.currentSrc||i.src;$("span",lb).textContent=i.alt;lb.classList.add("on");B.track("photo")}else if(lb.classList.contains("on")&&!e.target.closest(".lb a"))lb.classList.remove("on")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")});
+
 /* site menu (drawer) */
 var dr=$(".drawer");
 function drawer(on){dr.classList.toggle("on",on);H.classList.toggle("bk-lock",on);if(on)$(".dx",dr).focus();else{var b=$(".burger");if(b)b.focus()}}
