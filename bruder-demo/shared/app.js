@@ -49,6 +49,7 @@
 
   /* ---------- booking modal ---------- */
   var concept = document.documentElement.getAttribute("data-concept") || "";
+  var base = document.documentElement.getAttribute("data-base") || "../", isSite = document.documentElement.hasAttribute("data-site");
   function slots(dateStr) {
     var d = new Date(dateStr + "T12:00:00"), h = D.hours[d.getDay()];
     if (!h || h.closed) return [];
@@ -112,7 +113,7 @@
       store(data); track("submit:" + type);
       var when = data.date ? B.fmtDate(new Date(data.date + "T12:00:00"), { weekday: "long", month: "long", day: "numeric" }) : "";
       var line = type === "table" ? "Table for " + data.size + " · " + when + " at " + data.time : type === "event" ? data.size + (data.size === "1" ? " spot" : " spots") + " · " + (data.event || "") + (opts.when ? " · " + opts.when : "") : data.occasion + " for " + data.size + " · " + when;
-      B.$(".bk-card", modal).innerHTML = '<button class="bk-x" data-close aria-label="Close">×</button><div class="bk-done"><div class="bk-tick" aria-hidden="true">✓</div><h2>' + (type === "private" ? "Inquiry received" : "You’re on the list") + "</h2><p class=\"bk-line\">" + B.esc(line) + "</p><p>Thanks, " + B.esc(data.name.split(" ")[0]) + ". " + (type === "private" ? "An events lead would reply within one business day." : "A confirmation text would go to " + B.esc(data.phone) + ".") + '</p><p class="bk-fine">Demo flow: nothing was sent. This request now shows in the <a href="../dashboard/">owner view</a>.</p><button class="bk-go" data-close>Done</button></div>';
+      B.$(".bk-card", modal).innerHTML = '<button class="bk-x" data-close aria-label="Close">×</button><div class="bk-done"><div class="bk-tick" aria-hidden="true">✓</div><h2>' + (type === "private" ? "Inquiry received" : "You’re on the list") + "</h2><p class=\"bk-line\">" + B.esc(line) + "</p><p>Thanks, " + B.esc(data.name.split(" ")[0]) + ". " + (type === "private" ? "An events lead would reply within one business day." : "A confirmation text would go to " + B.esc(data.phone) + ".") + '</p><p class="bk-fine">Demo flow: nothing was sent. This request now shows in the <a href="' + base + 'dashboard/">owner view</a>.</p><button class="bk-go" data-close>Done</button></div>';
       B.$(".bk-go", modal).focus();
     });
     modal.classList.add("on"); document.documentElement.classList.add("bk-lock");
@@ -133,6 +134,7 @@
     track("view:" + concept);
     /* demo ribbon */
     var r = document.createElement("div"); r.className = "demo-ribbon";
+    if (isSite) r.innerHTML = '<span><b>Concept demo</b> by JP Silva Digital · not Bruder’s live site · bookings are simulated</span><nav aria-label="Demo navigation"><a href="' + base + 'dashboard/">Owner view</a></nav>'; else
     r.innerHTML = '<span><b>Concept demo</b> by JP Silva Digital · not Bruder’s live site · bookings are simulated</span><nav aria-label="Demo navigation"><a href="../">All concepts</a><a href="../a/"' + (concept === "a" ? ' aria-current="page"' : "") + '>A</a><a href="../b/"' + (concept === "b" ? ' aria-current="page"' : "") + '>B</a><a href="../c/"' + (concept === "c" ? ' aria-current="page"' : "") + '>C</a><a href="../dashboard/">Owner view</a></nav>';
     document.body.insertBefore(r, document.body.firstChild);
     /* reveal on scroll */
