@@ -115,9 +115,9 @@ def uri(path):
     data=open(path,'rb').read(); ext=path.rsplit('.',1)[1]
     if ext=='webp':
         im=Image.open(path); b=os.path.basename(path)
-        mw=170 if b.startswith('dish-') and 'pizza' not in b else 300 if b.startswith("bottle-") else 760 if b.startswith("hero-bar.") else 440
+        mw=230 if b.startswith('beer-') else 170 if b.startswith('dish-') and 'pizza' not in b else 300 if b.startswith("bottle-") else 760 if b.startswith("hero-bar.") else 400
         if im.width>mw: im=im.resize((mw,round(im.height*mw/im.width)),Image.LANCZOS)
-        buf=io.BytesIO(); im.save(buf,'WEBP',quality=42,method=6)
+        buf=io.BytesIO(); im.save(buf,'WEBP',quality=38,method=6)
         if len(buf.getvalue())<len(data): data=buf.getvalue()
     return "data:"+{'webp':'image/webp','png':'image/png','woff2':'font/woff2'}[ext]+";base64,"+base64.b64encode(data).decode()
 top,foot=chrome("home")
@@ -127,7 +127,7 @@ js="".join(open(os.path.join(ROOT,f)).read()+"\n" for f in ["shared/data.js","sh
 sitejs=open(os.path.join(HERE,"site.js")).read()
 css=open(os.path.join(ROOT,"shared/base.css")).read()+open(os.path.join(HERE,"site.css")).read()
 css=re.sub(r'url\(\.\./fonts/([^)]+)\)',lambda m:'url('+uri(os.path.join(ROOT,"fonts",m.group(1)))+')',css)
-used=set(re.findall(r'img/([\w.-]+\.(?:webp|png))',body))|{os.path.basename(f) for f in glob.glob(ROOT+"/img/dish-*.webp")+glob.glob(ROOT+"/img/award-*.webp")}|{"icon.png","bottle-lulo-480.webp","bottle-mango-passion-480.webp","bottle-maracuya-ipa-480.webp","bottle-imperial-stout-480.webp","friends-mugs.webp","group-table.webp","friends-selfie-700.webp","toast-man.webp","mixed-grill.webp","hero-bar-900.webp"}
+used=set(re.findall(r'img/([\w.-]+\.(?:webp|png))',body))|{os.path.basename(f) for f in glob.glob(ROOT+"/img/dish-*.webp")+glob.glob(ROOT+"/img/award-*.webp")+glob.glob(ROOT+"/img/beer-*.webp")}|{"icon.png","bottle-lulo-480.webp","bottle-mango-passion-480.webp","bottle-maracuya-ipa-480.webp","bottle-imperial-stout-480.webp","friends-mugs.webp","group-table.webp","friends-selfie-700.webp","toast-man.webp","mixed-grill.webp","hero-bar-900.webp"}
 body=re.sub(r'<source[^>]*>','',body)
 M="{"+",".join(f'"{f}":"{uri(os.path.join(ROOT,"img",f))}"' for f in sorted(used))+"}"
 shim='<script>(function(){var M='+M+';function fix(i){var s=i.getAttribute&&i.getAttribute("src");if(s&&s.indexOf("data:")!==0){var f=s.split("/").pop();if(M[f])i.src=M[f]}}function scan(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")fix(n);n.querySelectorAll&&n.querySelectorAll("img").forEach(fix)}new MutationObserver(function(ms){ms.forEach(function(x){x.addedNodes.forEach(scan)})}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",function(){scan(document.body)})})();</script>'

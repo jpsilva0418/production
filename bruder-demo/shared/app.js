@@ -65,6 +65,7 @@
           field("Party size", '<select name="size">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return "<option" + (n === 2 ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select>") +
           '<fieldset class="f wide"><legend>Time</legend><div class="slots" data-slots></div></fieldset>' +
           field("Name", '<input name="name" required autocomplete="name">') + field("Phone", '<input name="phone" type="tel" required autocomplete="tel" inputmode="tel">') +
+          field("Email", '<input name="email" type="email" required autocomplete="email" inputmode="email">', "wide") +
           field("Anything we should know? (optional)", '<input name="note" placeholder="High chair, birthday, patio…">', "wide"),
         cta: "Request this table" };
     },
@@ -72,7 +73,7 @@
       return { title: o.name || "Save your spot", sub: (o.when || "") + (o.blurb ? " · " + o.blurb : ""),
         body: '<input type="hidden" name="event" value="' + B.esc(o.name || "") + '"><input type="hidden" name="date" value="' + B.esc(o.date || "") + '">' +
           field("How many of you?", '<select name="size">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return "<option" + (n === 2 ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select>") +
-          field("Name", '<input name="name" required autocomplete="name">') + field("Phone", '<input name="phone" type="tel" required autocomplete="tel" inputmode="tel">', "wide"),
+          field("Name", '<input name="name" required autocomplete="name">') + field("Phone", '<input name="phone" type="tel" required autocomplete="tel" inputmode="tel">') + field("Email", '<input name="email" type="email" required autocomplete="email" inputmode="email">', "wide"),
         cta: "Save my spot" };
     },
     private: function () {
@@ -82,8 +83,8 @@
           field("Preferred date", '<input type="date" name="date" required min="' + B.iso(new Date()) + '">') +
           field("Start time", '<select name="time"><option>Lunch (12–3 PM)</option><option>Afternoon (3–6 PM)</option><option selected>Evening (6–10 PM)</option></select>') +
           field("Name", '<input name="name" required autocomplete="name">') + field("Phone", '<input name="phone" type="tel" required autocomplete="tel" inputmode="tel">') +
-          field("Email", '<input name="email" type="email" autocomplete="email">', "wide") +
-          field("Budget or details (optional)", '<textarea name="note" rows="2"></textarea>', "wide"),
+          field("Email", '<input name="email" type="email" required autocomplete="email" inputmode="email">', "wide") +
+          field("Tell us about the event", '<textarea name="note" rows="2" required placeholder="Budget, food and drink ideas, anything special"></textarea>', "wide"),
         cta: "Send my inquiry" };
     }
   };
@@ -96,9 +97,13 @@
     if (!modal) { modal = document.createElement("div"); modal.className = "bk"; modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); document.body.appendChild(modal);
       modal.addEventListener("click", function (e) { if (e.target === modal || e.target.closest("[data-close]")) B.close(); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("on")) B.close(); });
+      var sy = null, dy = 0, card;
+      modal.addEventListener("touchstart", function (e) { card = B.$(".bk-card", modal); var t = e.target; sy = (card.scrollTop <= 0 && !(t.closest && t.closest("input,select,textarea,.slot"))) || (t.closest && t.closest(".bk-grab")) ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+      modal.addEventListener("touchmove", function (e) { if (sy === null) return; dy = e.touches[0].clientY - sy; if (dy > 0) { card.style.transition = "none"; card.style.transform = "translateY(" + dy + "px)"; } }, { passive: true });
+      modal.addEventListener("touchend", function () { if (sy === null) return; card.style.transition = "transform .2s"; card.style.transform = ""; if (dy > 90) B.close(); sy = null; });
     }
     modal.setAttribute("aria-label", f.title);
-    modal.innerHTML = '<div class="bk-card"><button class="bk-x" data-close aria-label="Close">×</button><p class="bk-eyebrow">Bruder Brewery &amp; Kitchen</p><h2>' + B.esc(f.title) + '</h2><p class="bk-sub">' + B.esc(f.sub) + '</p><form novalidate><div class="bk-grid">' + f.body + '</div><p class="bk-err" role="alert" hidden></p><button class="bk-go" type="submit">' + f.cta + '</button><p class="bk-fine">Demo flow: nothing is sent. In the live site this goes straight to the host stand by text and email, or into the booking system Bruder already uses.</p></form></div>';
+    modal.innerHTML = '<div class="bk-card"><span class="bk-grab" aria-hidden="true"></span><button class="bk-x" data-close aria-label="Close">×</button><p class="bk-eyebrow">Bruder Brewery &amp; Kitchen</p><h2>' + B.esc(f.title) + '</h2><p class="bk-sub">' + B.esc(f.sub) + '</p><form novalidate><div class="bk-grid">' + f.body + '</div><p class="bk-err" role="alert" hidden></p><button class="bk-go" type="submit">' + f.cta + '</button><p class="bk-fine">Demo flow: nothing is sent. In the live site this goes straight to the host stand by text and email, or into the booking system Bruder already uses.</p></form></div>';
     var form = B.$("form", modal), sl = B.$("[data-slots]", modal), dateIn = B.$('input[type=date][name=date]', modal);
     function paint() {
       if (!sl) return; var s = slots(dateIn.value);
@@ -108,6 +113,8 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault(); var err = B.$(".bk-err", modal), bad = B.$$("[required]", form).filter(function (i) { return !i.value.trim(); })[0];
       if (!bad && sl && !B.$("input[name=time]:checked", form)) { err.textContent = "Pick a time to continue."; err.hidden = false; return; }
+      var em = B.$("input[name=email]", form);
+      if (!bad && em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())) { err.textContent = "Please enter a valid email."; err.hidden = false; em.focus(); return; }
       if (bad) { err.textContent = "Please fill in " + bad.closest("label").querySelector("span").textContent.toLowerCase() + "."; err.hidden = false; bad.focus(); return; }
       var data = { type: type, concept: concept, at: Date.now() }; new FormData(form).forEach(function (v, k) { data[k] = v; });
       store(data); track("submit:" + type);

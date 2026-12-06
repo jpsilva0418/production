@@ -64,4 +64,5 @@ table{border-collapse:collapse}
 .bk-done h2{padding:0}
 .bk-tick{width:58px;height:58px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:var(--bk-accent,#C68A2B);color:var(--bk-on-accent,#111);font-size:28px;font-weight:700}
 .bk-line{font-weight:700;font-size:17px;margin:10px 0 8px}
-@media (max-width:480px){.bk{padding:0;align-items:flex-end}.bk-card{border-radius:16px 16px 0 0;max-height:92dvh;padding:26px 18px 20px}.bk-grid{gap:10px}}
+.bk-grab{display:none}
+@media (max-width:480px){.bk-grab{display:block;position:sticky;top:-26px;margin:-18px auto 8px;width:100%;height:22px;z-index:2}.bk-grab::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:currentColor;opacity:.35;margin:6px auto 0}.bk-card{overscroll-behavior:contain}.bk{padding:0;align-items:flex-end}.bk-card{border-radius:16px 16px 0 0;max-height:92dvh;padding:26px 18px 20px}.bk-grid{gap:10px}}
