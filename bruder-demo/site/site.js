@@ -10,7 +10,10 @@ function meta(b){return b.style+" · "+b.abv.toFixed(1)+"% ABV"+(b.ibu?" · "+b.
 var EVIMG={2:'friends-mugs',3:'group-table',4:'friends-selfie-700',5:'toast-man',6:'mixed-grill',0:'hero-bar-900'};
 function evCard(e,i){var when=B.fmtDate(e.date)+" · "+B.t12(e.time);return '<article class="ev'+(i===0?" next":"")+'"><img src="'+IMG+EVIMG[e.dow]+'.webp" loading="lazy" alt=""><span class="day">'+(i===0?"Next up · ":"")+B.fmtDate(e.date,{weekday:"long"})+'</span><span class="date">'+B.fmtDate(e.date,{month:"short",day:"numeric"})+"</span><h3>"+e.name+"</h3><p>"+e.blurb+'</p><button class="btn sm '+(i===0?"":"ghost")+'" data-book="event" data-opts=\''+JSON.stringify({name:e.name,when:when,date:B.iso(e.date)}).replace(/'/g,"&#39;")+"'>Save a spot</button></article>"}
 
-$$("[data-dir]").forEach(function(a){a.href=D.maps;a.target="_blank";a.rel="noopener"});
+var ADDR="Bruder Brewery & Kitchen, 1280 Oviedo Mall Blvd, Oviedo, FL 32765",UA=navigator.userAgent,APPLE=/iPhone|iPad|iPod/.test(UA)&&!/CriOS|FxiOS/.test(UA);
+var DIR=APPLE?"https://maps.apple.com/?daddr="+encodeURIComponent(ADDR):"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(ADDR);
+$$("[data-dir]").forEach(function(a){a.href=DIR;a.target="_blank";a.rel="noopener"});
+$$("[data-gmap]").forEach(function(a){a.href=D.maps;a.target="_blank";a.rel="noopener"});
 fill("[data-awards]",function(){return D.awards.map(function(a){return '<li><img src="'+IMG+a.img+'.webp" height="52" loading="lazy" alt="'+a.name+'"></li>'}).join("")});
 
 /* home: featured beers + dishes + next events + quotes */
