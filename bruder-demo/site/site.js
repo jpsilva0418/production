@@ -35,6 +35,10 @@ if(pl){var paired=D.beers.filter(function(b){return B.dishesFor(b.id).length});
   po.innerHTML="<h3>"+b.name+'</h3><p class="meta">'+meta(b)+" · "+B.money(b.price)+'</p><p class="line">'+b.line+'</p><ul role="list">'+ds.slice(0,8).map(function(d){return "<li>"+(d.img&&d.img!=="dish-tropical-pizza"?'<img src="'+IMG+d.img+'.webp" loading="lazy" alt="">':'<img src="'+IMG+'icon.png" alt="" style="padding:10px">')+"<div><b>"+d.n+"</b><span>"+d.cat+" · "+B.money(d.p)+"</span></div></li>"}).join("")+"</ul>"+(ds.length>8?'<p class="meta" style="margin-top:12px">and '+(ds.length-8)+" more on the food page</p>":"")};
  pl.addEventListener("click",function(e){var b=e.target.closest("button");if(b){pick(b.dataset.beer);B.track("pair")}});pick("passion-fruit")}
 
+/* ask AI about us: opens each assistant with the question already typed */
+var AQ=encodeURIComponent("Tell me about Bruder Brewery & Kitchen at 1280 Oviedo Mall Blvd, Oviedo, FL (usbruder.com). What are the best beers and dishes to order, what are the hours, and what do people say about it?");
+fill("[data-askai]",function(){return [["ChatGPT","https://chatgpt.com/?q="],["Claude","https://claude.ai/new?q="],["Gemini","https://www.google.com/search?udm=50&q="],["Grok","https://grok.com/?q="],["Perplexity","https://www.perplexity.ai/search?q="]].map(function(a){return '<a href="'+a[1]+AQ+'" target="_blank" rel="noopener" data-track="ask-ai:'+a[0]+'">'+a[0]+"</a>"}).join("")});
+
 /* site menu (drawer) */
 var dr=$(".drawer");
 function drawer(on){dr.classList.toggle("on",on);H.classList.toggle("bk-lock",on);if(on)$(".dx",dr).focus();else{var b=$(".burger");if(b)b.focus()}}
