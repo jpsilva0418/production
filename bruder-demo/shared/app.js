@@ -76,16 +76,6 @@
           field("Name", '<input name="name" required autocomplete="name">') + field("Phone", '<input name="phone" type="tel" required autocomplete="tel" inputmode="tel">') + field("Email", '<input name="email" type="email" required autocomplete="email" inputmode="email">', "wide"),
         cta: "Save my spot" };
     },
-    order: function (o) {
-      return { title: "Order " + (o.name || ""), sub: (o.price ? o.price + " each" : "") + (o.kind === "beer" ? " · 12 oz · enjoy it here, or ask about beer to go" : " · pickup at Bruder, inside Oviedo Mall"),
-        body: '<input type="hidden" name="item" value="' + B.esc(o.name || "") + '">' +
-          field("How many?", '<select name="size">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return "<option>" + n + "</option>"; }).join("") + "</select>") +
-          field("When", '<select name="time"><option>ASAP</option><option>In 30 min</option><option>In 1 hour</option><option>Later today</option></select>') +
-          field("Name", '<input name="name" required autocomplete="name">') + field("Phone", '<input name="phone" type="tel" required autocomplete="tel" inputmode="tel">') +
-          field("Email", '<input name="email" type="email" required autocomplete="email" inputmode="email">', "wide") +
-          field("Notes (optional)", '<input name="note" placeholder="Allergies, no onions, extra sauce…">', "wide"),
-        cta: "Place order" };
-    },
     private: function () {
       return { title: "Plan a private event", sub: "Birthdays, team dinners, celebrations. Tell us the basics and we'll come back with options.",
         body: field("Occasion", '<select name="occasion"><option>Birthday</option><option>Company or team event</option><option>Rehearsal dinner</option><option>Holiday party</option><option>Something else</option></select>') +
@@ -100,11 +90,38 @@
   };
   function nextOpen() { var d = new Date(); for (var i = 0; i < 7; i++) { if (!D.hours[d.getDay()].closed) return d; d.setDate(d.getDate() + 1); } return d; }
 
+  /* ordering: Bruder already sells through Toast (pickup, no fees) and DoorDash / Uber Eats (delivery) */
+  function openOrder(o) {
+    var O = D.order, item = o.toast ? O.toast + o.toast : O.toast;
+    var go = function (href, label, sub, cls, plat) { return '<a class="og ' + (cls || "") + '" href="' + href + '" target="_blank" rel="noopener" data-plat="' + plat + '"><b>' + label + "</b><span>" + sub + "</span><i>→</i></a>"; };
+    return '<div class="bk-card ord"><span class="bk-grab" aria-hidden="true"></span><button class="bk-x" data-close aria-label="Close">×</button>' +
+      (o.img ? '<img class="oi" src="' + o.img + '" alt="">' : "") +
+      '<p class="bk-eyebrow">' + (o.kind === "beer" ? "Bruder beer" : "Bruder kitchen") + '</p><h2>' + B.esc(o.name || "") + '</h2><p class="bk-sub">' + B.esc(o.price || "") + (o.kind === "beer" ? " · 12 oz" : "") + (o.sim ? " · photo shows the full-size dish" : "") + '</p>' +
+      '<div class="otab" role="tablist"><button role="tab" aria-selected="true" data-ot="pick">Pickup</button><button role="tab" aria-selected="false" data-ot="del">Delivery</button></div>' +
+      '<div data-op="pick">' + go(item, o.toast ? "Order this on Toast" : "Order on Toast", "Bruder’s own online ordering · no fees · ready in about 15 min", "main", "toast") + "</div>" +
+      '<div data-op="del" hidden>' + go(O.doordash, "DoorDash", "Delivered from Bruder", "", "doordash") + go(O.ubereats, "Uber Eats", "Delivered from Bruder", "", "ubereats") + "</div>" +
+      '<p class="bk-fine">' + (o.toast ? "Opens Bruder’s Toast page on this item." : "Opens Bruder’s menu on that app. Find " + B.esc(o.name || "it") + " there.") + ' Rather call? <a href="tel:' + D.tel + '">' + D.phone + "</a></p></div>";
+  }
   var modal, lastFocus;
+  function ensureModal() {
+    if (modal) return; modal = document.createElement("div"); modal.className = "bk"; modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); document.body.appendChild(modal);
+    modal.addEventListener("click", function (e) { if (e.target === modal || e.target.closest("[data-close]")) B.close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("on")) B.close(); });
+    var sy = null, dy = 0, card;
+    modal.addEventListener("touchstart", function (e) { card = B.$(".bk-card", modal); var t = e.target; sy = (card.scrollTop <= 0 && !(t.closest && t.closest("input,select,textarea,.slot"))) || (t.closest && t.closest(".bk-grab")) ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+    modal.addEventListener("touchmove", function (e) { if (sy === null) return; dy = e.touches[0].clientY - sy; if (dy > 0) { card.style.transition = "none"; card.style.transform = "translateY(" + dy + "px)"; } }, { passive: true });
+    modal.addEventListener("touchend", function () { if (sy === null) return; card.style.transition = "transform .2s"; card.style.transform = ""; if (dy > 90) B.close(); sy = null; });
+  }
   B.open = function (type, opts) {
     opts = opts || {}; track("open:" + type);
-    var f = forms[type](opts); lastFocus = document.activeElement;
-    if (!modal) { modal = document.createElement("div"); modal.className = "bk"; modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); document.body.appendChild(modal);
+    lastFocus = document.activeElement;
+    if (type === "order") { ensureModal(); modal.setAttribute("aria-label", "Order " + (opts.name || "")); modal.innerHTML = openOrder(opts);
+      B.$$("[data-ot]", modal).forEach(function (t) { t.onclick = function () { B.$$("[data-ot]", modal).forEach(function (x) { x.setAttribute("aria-selected", x === t); }); B.$$("[data-op]", modal).forEach(function (pn) { pn.hidden = pn.getAttribute("data-op") !== t.getAttribute("data-ot"); }); }; });
+      B.$$("[data-plat]", modal).forEach(function (l) { l.addEventListener("click", function () { track("order:" + l.getAttribute("data-plat")); store({ type: "order", concept: concept, at: Date.now(), item: opts.name, platform: l.querySelector("b").textContent }); }); });
+      modal.classList.add("on"); document.documentElement.classList.add("bk-lock"); setTimeout(function () { var x = B.$("[data-ot]", modal); if (x) x.focus(); }, 30); return; }
+    var f = forms[type](opts);
+    ensureModal();
+    if (false) { modal.className = "bk"; modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); document.body.appendChild(modal);
       modal.addEventListener("click", function (e) { if (e.target === modal || e.target.closest("[data-close]")) B.close(); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("on")) B.close(); });
       var sy = null, dy = 0, card;

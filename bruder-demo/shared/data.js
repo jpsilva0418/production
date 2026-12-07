@@ -9,6 +9,11 @@ window.BRUDER = {
   whatsapp: "https://wa.me/14078104712",
   email: "team@usbruder.com",
   address: ["1280 Oviedo Mall Blvd, Space 1095", "Oviedo, FL 32765"],
+  order: {
+    toast: "https://www.toasttab.com/local/order/brewmade-usa-1280-oviedo-mall-boulevardspace-1095/",
+    doordash: "https://www.doordash.com/store/brewmade-us-llc-bruder-oviedo-52423583/",
+    ubereats: "https://www.ubereats.com/store/bruder-brewery-&-kitchen-1280-oviedo-mail-blvd/5aWLTTLAV3COhiIs2k8hHg"
+  },
   maps: "https://www.google.com/maps/search/?api=1&query=Bruder+1280+Oviedo+Mall+Blvd+Oviedo+FL+32765",
   social: { instagram: "https://instagram.com/usbruder", facebook: "https://facebook.com/usbruder", tiktok: "https://tiktok.com/@usbruder" },
 
@@ -29,7 +34,7 @@ window.BRUDER = {
     { id: "coffee", name: "Coffee", style: "Schwarzbier with Colombian coffee", abv: 5.0, ibu: 30, price: 7.0, color: "#2B1A12", tags: ["dark"], line: "For coffee lovers. For beer lovers.", note: "High-altitude Colombian coffee meets traditional German Schwarzbier technique.", badge: "Awarded" },
     { id: "villa", name: "Villa de Leyva", style: "Witbier", abv: 5.0, ibu: 13, price: 6.5, color: "#D9B872", tags: ["light"], line: "Some places stay with you forever.", note: "Citrus, coriander and delicate spice. A beer meant to be shared and remembered." },
     { id: "barley-wine", name: "Barley Wine", style: "Plum-flavored British ale", abv: 10.7, ibu: 30, price: 9.9, color: "#7A2233", tags: ["dark"], line: "Great things take time.", note: "Dried plum, caramel and malt. Our most complex beer, and our most rewarding." },
-    { id: "blonde", name: "Blonde Ale", style: "Pilsner lager style, triple decoction", abv: 4.5, ibu: 25, price: 6.5, color: "#E8C860", tags: ["light"], line: "Simplicity takes mastery.", note: "Pure highland water and a centuries-old German method. Crisp, balanced, refreshing.", badge: "Awarded" },
+    { id: "blonde", toast: "item-bruder-blonde_e9c5f0c6-0201-4ffd-b9e5-9b44e1d48950", name: "Blonde Ale", style: "Pilsner lager style, triple decoction", abv: 4.5, ibu: 25, price: 6.5, color: "#E8C860", tags: ["light"], line: "Simplicity takes mastery.", note: "Pure highland water and a centuries-old German method. Crisp, balanced, refreshing.", badge: "Awarded" },
     { id: "vienna", name: "Vienna Lager", style: "Vienna lager", abv: 4.5, ibu: 32, price: 6.5, color: "#B5612A", tags: ["light"], line: "The beer that loves food.", note: "Toasted bread, subtle caramel and a remarkably clean finish.", badge: "Awarded" },
     { id: "ipa65", name: "IPA 65", style: "English IPA", abv: 6.5, ibu: 65, price: 7.5, color: "#C9772B", tags: ["hoppy"], line: "Balance is our signature.", note: "Rich caramel malts and carefully selected hops, working together." },
     { id: "ginger-mint", name: "Ginger & Mint", style: "English botanical ale", abv: 5.0, ibu: 27, price: 6.5, color: "#5E9B5A", tags: ["light"], line: "Fresh botanicals. Timeless English brewing.", note: "Fresh ginger, mint and spearmint with a crisp, clean finish." },
@@ -45,46 +50,46 @@ window.BRUDER = {
   /* pair: beer ids, exactly as printed under each dish in the food menu */
   menu: [
     { cat: "Starters", items: [
-      { n: "Crispy Onion Rings", d: "Beer-battered onion rings, stout sauce.", p: 10, pair: ["coffee", "passion-fruit"], img: "dish-onion-rings" },
-      { n: "Mediterranean Eggplant", d: "Slow-cooked eggplant over tomato pesto, goat cheese, fresh arugula.", p: 12, pair: ["villa", "passion-fruit"] },
-      { n: "Chicken Wings", d: "Six wings, celery, carrots, choice of sweet & sour, chimichurri aioli or garlic sauce.", p: 16, pair: ["ipa65", "passion-fruit"], img: "dish-wings" },
-      { n: "Colombian Empanadas", d: "Two empanadas: chicken, beef or mixed, served with ají criollo.", p: 9, pair: ["villa", "passion-fruit"], img: "dish-empanadas" },
-      { n: "Green Pea Hummus", d: "Green pea hummus, sweet potato mousse, barley, pico de gallo, alfalfa sprout.", p: 10, pair: ["villa", "ginger-mint"] },
-      { n: "Kale & Quinoa Croquettes", d: "Crispy kale and quinoa croquettes with blue cheese cream.", p: 10, pair: ["villa", "passion-fruit"], img: "dish-croquettes" },
-      { n: "Bruder Potatoes", d: "Roasted herb potatoes.", p: 8, pair: ["mango-passion", "villa"], img: "dish-bruder-potatoes" },
-      { n: "Crispy Pork Ceviche", d: "Crispy pork belly, lime, avocado, sweet potato mousse, sweet drop peppers, red onion.", p: 16, pair: ["passion-fruit", "barley-wine"], img: "dish-pork-ceviche" },
-      { n: "Pesto Roasted Potatoes", d: "Roasted potatoes, pesto, vegetables.", p: 10, pair: ["villa", "ginger-mint"], img: "dish-pesto-potatoes" }
+      { n: "Crispy Onion Rings", d: "Beer-battered onion rings, stout sauce.", p: 10, pair: ["coffee", "passion-fruit"], img: "food-onion-rings" },
+      { n: "Mediterranean Eggplant", d: "Slow-cooked eggplant over tomato pesto, goat cheese, fresh arugula.", p: 12, pair: ["villa", "passion-fruit"], img: "food-eggplant" },
+      { n: "Chicken Wings", d: "Six wings, celery, carrots, choice of sweet & sour, chimichurri aioli or garlic sauce.", p: 16, pair: ["ipa65", "passion-fruit"], img: "food-wings", toast: "item-wings_1706f253-a5e8-44f3-b438-4ef1c46c6bfe" },
+      { n: "Colombian Empanadas", d: "Two empanadas: chicken, beef or mixed, served with ají criollo.", p: 9, pair: ["villa", "passion-fruit"], img: "food-empanadas" },
+      { n: "Green Pea Hummus", d: "Green pea hummus, sweet potato mousse, barley, pico de gallo, alfalfa sprout.", p: 10, pair: ["villa", "ginger-mint"], img: "food-hummus" },
+      { n: "Kale & Quinoa Croquettes", d: "Crispy kale and quinoa croquettes with blue cheese cream.", p: 10, pair: ["villa", "passion-fruit"], img: "food-croquettes" },
+      { n: "Bruder Potatoes", d: "Roasted herb potatoes.", p: 8, pair: ["mango-passion", "villa"], img: "food-bruder-potatoes" },
+      { n: "Crispy Pork Ceviche", d: "Crispy pork belly, lime, avocado, sweet potato mousse, sweet drop peppers, red onion.", p: 16, pair: ["passion-fruit", "barley-wine"], img: "food-pork-ceviche", toast: "item-crispy-pork-ceviche_cfeb8e00-0aea-4fc4-858d-0d1ad4510685" },
+      { n: "Pesto Roasted Potatoes", d: "Roasted potatoes, pesto, vegetables.", p: 10, pair: ["villa", "ginger-mint"], img: "food-pesto-potatoes" }
     ]},
     { cat: "From the Grill", items: [
-      { n: "Chimichurri Steak", d: "Flame-grilled steak with chimichurri, served with mashed potatoes.", p: 32, pair: ["barley-wine", "coffee"], img: "dish-steak" },
-      { n: "Garlic Salmon", d: "Grilled salmon, roasted garlic olive oil, roasted vegetables, white rice.", p: 24, pair: ["villa", "passion-fruit"], img: "dish-salmon" },
-      { n: "Bruder Mixed Grill", d: "Churrasco steak, beer-roasted chicken breast, crispy pork belly, sweet plantains, roasted potatoes, salad, chimichurri, Bruder vinaigrette, garlic-cilantro aioli.", p: 66, pair: ["barley-wine", "villa"] },
-      { n: "Drunken Sausage", d: "Colombian-style sausage, red wine demi-glace, roasted potatoes.", p: 14, pair: ["barley-wine", "chocolate"], img: "dish-sausage" },
-      { n: "Beer Roasted Chicken", d: "Beer-marinated chicken quarter, roasted potatoes, sweet plantains.", p: 20, pair: ["passion-fruit", "mango-passion"], img: "dish-chicken" }
+      { n: "Chimichurri Steak", d: "Flame-grilled steak with chimichurri, served with mashed potatoes.", p: 32, pair: ["barley-wine", "coffee"], img: "food-steak" },
+      { n: "Garlic Salmon", d: "Grilled salmon, roasted garlic olive oil, roasted vegetables, white rice.", p: 24, pair: ["villa", "passion-fruit"], img: "food-salmon" },
+      { n: "Bruder Mixed Grill", d: "Churrasco steak, beer-roasted chicken breast, crispy pork belly, sweet plantains, roasted potatoes, salad, chimichurri, Bruder vinaigrette, garlic-cilantro aioli.", p: 66, pair: ["barley-wine", "villa"], img: "food-mixed-grill" },
+      { n: "Drunken Sausage", d: "Colombian-style sausage, red wine demi-glace, roasted potatoes.", p: 14, pair: ["barley-wine", "chocolate"], img: "food-sausage" },
+      { n: "Beer Roasted Chicken", d: "Beer-marinated chicken quarter, roasted potatoes, sweet plantains.", p: 20, pair: ["passion-fruit", "mango-passion"], img: "food-chicken", toast: "item-dipsy-chicken_c28326ac-aa78-439c-8a36-c369cc6c56c2" }
     ]},
     { cat: "Greens, Soup & Dessert", items: [
-      { n: "Bruder Salad", d: "Spring greens, cherry tomatoes, red onion, sweet peppers, marinated mushrooms, goat cheese, house vinaigrette.", p: 16, pair: ["villa", "ginger-mint"], img: "dish-salad" },
-      { n: "Pumpkin Soup", d: "Creamy pumpkin soup, herb oil, heavy cream, roasted pumpkin seeds.", p: 8, pair: ["coffee", "barley-wine"], img: "dish-pumpkin-soup" },
-      { n: "Cake", d: "Chocolate or carrot.", p: 10, pair: [], img: "dish-chocolate-cake" }
+      { n: "Bruder Salad", d: "Spring greens, cherry tomatoes, red onion, sweet peppers, marinated mushrooms, goat cheese, house vinaigrette.", p: 16, pair: ["villa", "ginger-mint"], img: "food-salad" },
+      { n: "Pumpkin Soup", d: "Creamy pumpkin soup, herb oil, heavy cream, roasted pumpkin seeds.", p: 8, pair: ["coffee", "barley-wine"], img: "food-pumpkin-soup" },
+      { n: "Cake", d: "Chocolate or carrot.", p: 10, pair: [], img: "food-chocolate-cake" }
     ]},
     { cat: "Burgers", sub: "Served with fries or house salad", items: [
-      { n: "Blue Cheese Burger", d: "Blue cheese sauce, onion jam, brioche bun, arugula.", p: 16, pair: ["barley-wine", "coffee"] },
-      { n: "Tropical Burger", d: "Red onion jam, garlic cilantro aioli, blue cheese, sweet plantains.", p: 16, pair: ["passion-fruit", "pineapple-peach"] },
-      { n: "Peppercorn Burger", d: "Peppercorn sauce, crispy onions.", p: 16, pair: ["barley-wine", "ipa65"] },
-      { n: "Bacon Cheese Burger", d: "Lettuce, tomatoes, applewood bacon, white American cheese, ketchup.", p: 16, pair: ["passion-fruit", "villa"] },
-      { n: "Vegan Burger", d: "Veggie patty, pickled beets, crispy onions, yellow mustard.", p: 16, pair: ["villa", "ginger-mint"] },
-      { n: "Crispy Chicken", d: "Crispy chicken breast patty, yellow mustard, coleslaw.", p: 15, pair: ["passion-fruit", "villa"] }
+      { n: "Blue Cheese Burger", d: "Blue cheese sauce, onion jam, brioche bun, arugula.", p: 16, pair: ["barley-wine", "coffee"], img: "food-blue-cheese-burger" },
+      { n: "Tropical Burger", d: "Red onion jam, garlic cilantro aioli, blue cheese, sweet plantains.", p: 16, pair: ["passion-fruit", "pineapple-peach"], img: "food-tropical-burger" },
+      { n: "Peppercorn Burger", d: "Peppercorn sauce, crispy onions.", p: 16, pair: ["barley-wine", "ipa65"], img: "food-peppercorn-burger" },
+      { n: "Bacon Cheese Burger", d: "Lettuce, tomatoes, applewood bacon, white American cheese, ketchup.", p: 16, pair: ["passion-fruit", "villa"], img: "food-bacon-cheese-burger" },
+      { n: "Vegan Burger", d: "Veggie patty, pickled beets, crispy onions, yellow mustard.", p: 16, pair: ["villa", "ginger-mint"], img: "food-vegan-burger", toast: "item-vegan-burger_aab0cc91-becf-41ec-bd0a-c6645266275f" },
+      { n: "Crispy Chicken", d: "Crispy chicken breast patty, yellow mustard, coleslaw.", p: 15, pair: ["passion-fruit", "villa"], img: "food-crispy-chicken" }
     ]},
     { cat: "Brick Oven Pizzas", sub: "8 inches", items: [
-      { n: "Tropical Pizza", d: "Sweet plantains, bacon, parmesan.", p: 16, pair: ["passion-fruit", "mango-passion"], img: "dish-tropical-pizza" },
-      { n: "Hawaiian Pizza", d: "Pineapple, bacon, ham.", p: 16, pair: ["passion-fruit", "radler"] },
-      { n: "Tomato & Parmesan Pizza", d: "Tomato, parmesan crisp, basil mayo.", p: 16, pair: ["villa", "ginger-mint"] },
-      { n: "Pepperoni Pizza", d: "Pepperoni, mozzarella.", p: 16, pair: ["ipa65", "coffee"] }
+      { n: "Tropical Pizza", d: "Sweet plantains, bacon, parmesan.", p: 16, pair: ["passion-fruit", "mango-passion"], img: "food-tropical-pizza" },
+      { n: "Hawaiian Pizza", d: "Pineapple, bacon, ham.", p: 16, pair: ["passion-fruit", "radler"], img: "food-hawaiian-pizza", toast: "item-hawaii-pizza_110edcf6-4885-4c6c-8012-ad2aa8cad2ca" },
+      { n: "Tomato & Parmesan Pizza", d: "Tomato, parmesan crisp, basil mayo.", p: 16, pair: ["villa", "ginger-mint"], img: "food-tomato-parmesan-pizza" },
+      { n: "Pepperoni Pizza", d: "Pepperoni, mozzarella.", p: 16, pair: ["ipa65", "coffee"], img: "food-pepperoni-pizza" }
     ]},
     { cat: "Kids", items: [
-      { n: "Mini Burger", d: "A juicy, bite-sized cheeseburger with crispy fries.", p: 10, pair: [] },
-      { n: "Chicken Tenders & Fries", d: "Golden, crispy chicken strips served with fries.", p: 10, pair: [] },
-      { n: "Mini Pizza", d: "A classic, personal-sized cheese pizza.", p: 10, pair: [] }
+      { n: "Mini Burger", d: "A juicy, bite-sized cheeseburger with crispy fries.", p: 10, pair: [], img: "food-peppercorn-burger", sim: 1 },
+      { n: "Chicken Tenders & Fries", d: "Golden, crispy chicken strips served with fries.", p: 10, pair: [], img: "food-crispy-chicken", sim: 1 },
+      { n: "Mini Pizza", d: "A classic, personal-sized cheese pizza.", p: 10, pair: [], img: "food-pepperoni-pizza", sim: 1 }
     ]}
   ],
   highlights: ["Tropical Pizza", "Colombian Empanadas", "Chimichurri Steak", "Drunken Sausage", "Crispy Pork Ceviche", "Pumpkin Soup"],
