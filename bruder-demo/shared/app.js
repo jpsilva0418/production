@@ -34,7 +34,7 @@
   };
   /* next calendar date for a weekday, as a Date (local) */
   B.nextDate = function (dow) { var d = new Date(); d.setHours(12, 0, 0, 0); var add = (dow - d.getDay() + 7) % 7; d.setDate(d.getDate() + add); return d; };
-  B.fmtDate = function (d, o) { return d.toLocaleDateString("en-US", o || { weekday: "short", month: "short", day: "numeric" }); };
+  B.fmtDate = function (d, o) { return d.toLocaleDateString(document.documentElement.lang === "es" ? "es-US" : "en-US", o || { weekday: "short", month: "short", day: "numeric" }); };
   B.iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
   B.upcoming = function () {
     return D.events.map(function (e) { return Object.assign({ date: B.nextDate(e.dow) }, e); }).sort(function (a, b) { return a.date - b.date; });
@@ -46,6 +46,7 @@
   B.clicks = function () { try { return JSON.parse(localStorage.getItem(CK)) || {}; } catch (e) { return {}; } };
   function track(k) { try { var c = B.clicks(); c[k] = (c[k] || 0) + 1; localStorage.setItem(CK, JSON.stringify(c)); } catch (e) {} }
   B.track = track;
+  B.store = store;
 
   /* ---------- booking modal ---------- */
   var concept = document.documentElement.getAttribute("data-concept") || "";
@@ -152,6 +153,14 @@
     });
     modal.classList.add("on"); document.documentElement.classList.add("bk-lock");
     setTimeout(function () { var i = B.$("input:not([type=hidden]),select", modal); if (i) i.focus(); }, 30);
+  };
+  /* a bottom sheet with any content (quiz, calendar, gift cards) */
+  B.sheet = function (html, label) {
+    ensureModal(); lastFocus = document.activeElement; modal.setAttribute("aria-label", label || "");
+    modal.innerHTML = '<div class="bk-card sheet"><span class="bk-grab" aria-hidden="true"></span><button class="bk-x" data-close aria-label="Close">×</button>' + html + "</div>";
+    modal.classList.add("on"); document.documentElement.classList.add("bk-lock");
+    setTimeout(function () { var x = B.$("button:not(.bk-x),a", modal); if (x) x.focus(); }, 30);
+    return B.$(".bk-card", modal);
   };
   B.close = function () { if (!modal) return; modal.classList.remove("on"); document.documentElement.classList.remove("bk-lock"); if (lastFocus) lastFocus.focus(); };
 

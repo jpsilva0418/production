@@ -8,7 +8,7 @@ function ord(n,p,k,x){x=x||{};return ' data-book="order" tabindex="0" role="butt
 var OB='<span class="ob">Order</span>';
 function meta(b){return b.style+" · "+b.abv.toFixed(1)+"% ABV"+(b.ibu?" · "+b.ibu+" IBU":"")}
 var EVIMG={2:'friends-mugs',3:'group-table',4:'friends-selfie-700',5:'toast-man',6:'mixed-grill',0:'hero-bar-900'};
-function evCard(e,i){var when=B.fmtDate(e.date)+" · "+B.t12(e.time);return '<article class="ev'+(i===0?" next":"")+'"><img src="'+IMG+EVIMG[e.dow]+'.webp" loading="lazy" alt=""><span class="day">'+(i===0?"Next up · ":"")+B.fmtDate(e.date,{weekday:"long"})+'</span><span class="date">'+B.fmtDate(e.date,{month:"short",day:"numeric"})+"</span><h3>"+e.name+"</h3><p>"+e.blurb+'</p><button class="btn sm '+(i===0?"":"ghost")+'" data-book="event" data-opts=\''+JSON.stringify({name:e.name,when:when,date:B.iso(e.date)}).replace(/'/g,"&#39;")+"'>Save a spot</button></article>"}
+function evCard(e,i){var when=B.fmtDate(e.date)+" · "+B.t12(e.time);return '<article class="ev'+(i===0?" next":"")+'"><img src="'+IMG+EVIMG[e.dow]+'.webp" loading="lazy" alt=""><span class="day">'+(i===0?"Next up · ":"")+B.fmtDate(e.date,{weekday:"long"})+'</span><span class="date">'+B.fmtDate(e.date,{month:"short",day:"numeric"})+"</span><h3>"+e.name+"</h3><p>"+e.blurb+'</p><button class="btn sm '+(i===0?"":"ghost")+'" data-book="event" data-opts=\''+JSON.stringify({name:e.name,when:when,date:B.iso(e.date)}).replace(/'/g,"&#39;")+"'>Save a spot</button><button class=\"cal\" data-cal=\""+e.dow+"\">+ Add to calendar</button></article>"}
 
 var ADDR="Bruder Brewery & Kitchen, 1280 Oviedo Mall Blvd, Oviedo, FL 32765",UA=navigator.userAgent,APPLE=/iPhone|iPad|iPod/.test(UA)&&!/CriOS|FxiOS/.test(UA);
 var DIR=APPLE?"https://maps.apple.com/?daddr="+encodeURIComponent(ADDR):"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(ADDR);
@@ -49,6 +49,54 @@ document.body.appendChild(lb);$("a:last-child",lb).href=D.maps;
 document.addEventListener("click",function(e){var i=e.target.closest(".gal img,.split>img");if(i){$("img",lb).src=i.currentSrc||i.src;$("span",lb).textContent=i.alt;lb.classList.add("on");B.track("photo")}else if(lb.classList.contains("on")&&!e.target.closest(".lb a"))lb.classList.remove("on")});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")});
 
+/* tonight at Bruder (home, under the hero) */
+fill("[data-tonight]",function(){var st=B.status(),ev=up.filter(function(e){return B.iso(e.date)===B.iso(new Date())})[0],nx=up[0];
+ return '<span class="dot'+(st.open?" on":"")+'"></span><b>'+(ev?"Tonight at Bruder":"Next at Bruder")+'</b><span class="tn">'+(ev?ev.short:nx.short+" · "+B.fmtDate(nx.date,{weekday:"long"}))+'</span><span class="ts">'+st.text+'</span><i>→</i>'});
+
+/* find your beer: three taps to one beer */
+var QZ=[{q:"What sounds good right now?",k:"tag",o:[["light","Light & crisp"],["fruity","Fruity & tropical"],["hoppy","Hoppy & bright"],["dark","Dark & rich"]]},
+ {q:"How strong?",k:"abv",o:[["easy","Easy-going (under 5.5%)"],["mid","In the middle"],["bold","Bold (7% and up)"]]},
+ {q:"Drinking it with…",k:"food",o:[["food","Food"],["solo","Just the beer"]]}];
+function quiz(){var A={},step=0,card;
+ function band(b){return b.abv<5.5?"easy":b.abv<7?"mid":"bold"}
+ function pick(){var best=null,bs=-1;D.beers.forEach(function(b,i){var sc=(b.tags.indexOf(A.tag)>=0?4:0)+(band(b)===A.abv?2:0)+(A.food==="food"&&B.dishesFor(b.id).length?1:0)-(i*.01);if(sc>bs){bs=sc;best=b}});return best}
+ function draw(){if(step<QZ.length){var Q=QZ[step];card.innerHTML=card.innerHTML.split('<div class="qz"')[0]+'<div class="qz"><p class="bk-eyebrow">Find your beer · '+(step+1)+' / 3</p><h2>'+Q.q+'</h2><div class="qo">'+Q.o.map(function(o){return '<button data-a="'+o[0]+'">'+o[1]+"</button>"}).join("")+'</div><div class="qbar"><i style="width:'+((step)/3*100)+'%"></i></div></div>';return}
+  var b=pick(),ds=B.dishesFor(b.id);B.track("quiz:"+b.id);
+  card.innerHTML=card.innerHTML.split('<div class="qz"')[0]+'<div class="qz done"><img class="oi" src="'+IMG+"beer-"+b.id+'.webp" alt="Bruder '+b.name+'"><p class="bk-eyebrow">Your beer</p><h2>'+b.name+'</h2><p class="bk-sub">'+meta(b)+" · "+B.money(b.price)+'</p><p class="qline">'+b.line+"</p>"+(A.food==="food"&&ds.length?'<p class="qpair">Goes great with <b>'+ds[0].n+"</b>"+(ds[1]?" or <b>"+ds[1].n+"</b>":"")+"</p>":"")+'<div class="row"><button class="btn" data-book="order" data-opts=\''+JSON.stringify({name:b.name,price:B.money(b.price),kind:"beer",img:IMG+"beer-"+b.id+".webp",toast:b.toast||""}).replace(/'/g,"&#39;")+'\'>Order it</button><button class="btn ghost" data-again>Try again</button></div></div>'}
+ card=B.sheet("","Find your beer");draw();
+ card.addEventListener("click",function(e){var o=e.target.closest("[data-a]");if(o){A[QZ[step].k]=o.getAttribute("data-a");step++;draw();return}if(e.target.closest("[data-again]")){A={};step=0;draw()}})}
+document.addEventListener("click",function(e){if(e.target.closest("[data-quiz]")){e.preventDefault();quiz();B.track("quiz:open")}});
+
+/* add to calendar */
+function ics(e){var d=new Date(e.date),t=e.time.split(":"),z=function(n){return(n<10?"0":"")+n};d.setHours(+t[0],+t[1],0,0);var end=new Date(d.getTime()+2*36e5);
+ var f=function(x){return x.getFullYear()+z(x.getMonth()+1)+z(x.getDate())+"T"+z(x.getHours())+z(x.getMinutes())+"00"};
+ return {start:f(d),end:f(end),file:"BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Bruder//Events//EN\r\nBEGIN:VEVENT\r\nUID:"+f(d)+"-"+e.dow+"@usbruder.com\r\nDTSTART;TZID=America/New_York:"+f(d)+"\r\nDTEND;TZID=America/New_York:"+f(end)+"\r\nSUMMARY:"+e.name+" at Bruder\r\nLOCATION:Bruder Brewery & Kitchen, 1280 Oviedo Mall Blvd, Space 1095, Oviedo, FL 32765\r\nDESCRIPTION:"+e.blurb+"\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"}}
+document.addEventListener("click",function(ev){var c=ev.target.closest("[data-cal]");if(!c)return;ev.preventDefault();var e=up.filter(function(x){return String(x.dow)===c.getAttribute("data-cal")})[0];if(!e)return;var x=ics(e);
+ var g="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.name+" at Bruder")+"&dates="+x.start+"/"+x.end+"&ctz=America/New_York&location="+encodeURIComponent("Bruder Brewery & Kitchen, 1280 Oviedo Mall Blvd, Oviedo, FL 32765")+"&details="+encodeURIComponent(e.blurb);
+ B.sheet('<p class="bk-eyebrow">Add to calendar</p><h2>'+e.name+'</h2><p class="bk-sub">'+B.fmtDate(e.date,{weekday:"long",month:"long",day:"numeric"})+" · "+B.t12(e.time)+" "+B.ph("time")+'</p><a class="og main" href="data:text/calendar;charset=utf-8,'+encodeURIComponent(x.file)+'" download="bruder-'+e.dow+'.ics" data-track="cal:apple"><b>Apple or Outlook calendar</b><span>Adds it to the calendar on this phone</span><i>→</i></a><a class="og" href="'+g+'" target="_blank" rel="noopener" data-track="cal:google"><b>Google Calendar</b><span>Opens Google Calendar with it filled in</span><i>→</i></a>',"Add to calendar");B.track("cal:open")});
+
+/* gift cards */
+document.addEventListener("click",function(e){if(!e.target.closest("[data-gift]"))return;e.preventDefault();B.track("gift:open");
+ B.sheet('<img class="oi" src="'+IMG+'friends-cheers-800.webp" alt=""><p class="bk-eyebrow">Gift cards</p><h2>Give a night at Bruder</h2><p class="bk-sub">Good for beer, food and everything in between. The easiest gift for anyone in Oviedo.</p><a class="og main" href="'+D.order.toast+'" target="_blank" rel="noopener" data-track="gift:toast"><b>Buy a gift card online</b><span>Through Bruder’s Toast page · sent by email</span><i>→</i></a><a class="og" href="tel:'+D.tel+'"><b>Or pick one up at the bar</b><span>'+D.phone+'</span><i>→</i></a><p class="bk-fine">'+B.ph("gift card link")+"</p>","Gift cards")});
+
+/* event lineup sign-up */
+$$("[data-join]").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();var v=f.contact.value.trim(),m=$(".jmsg",f);
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)&&v.replace(/\D/g,"").length<10){m.textContent="Enter an email or a 10-digit phone number.";m.className="jmsg err";f.contact.focus();return}
+ B.store({type:"signup",concept:"a",at:Date.now(),contact:v,name:"Website visitor"});B.track("signup");f.innerHTML='<p class="jdone"><b>You’re on the list.</b> The lineup lands every Monday. <span class="ph">demo: nothing sent</span></p>'})});
+
+/* motion: header shrinks on scroll, cards rise in as they enter, rating counts up */
+var top=$(".top");addEventListener("scroll",function(){if(top)top.classList.toggle("small",scrollY>40)},{passive:true});
+var calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!calm&&"IntersectionObserver" in window){
+ var rio=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");rio.unobserve(x.target)}})},{rootMargin:"0px 0px -6% 0px"});
+ var groups=[".feat",".dishes",".week",".beers",".quotes",".posts",".gal",".steps",".values",".quick .wrap"];
+ groups.forEach(function(g){$$(g).forEach(function(box){[].slice.call(box.children).forEach(function(c,i){c.classList.add("reveal");c.style.setProperty("--i",i%4);rio.observe(c)})})});
+ $$("main .head, main .split>*, .private .box, .visit-grid>*, .rev .score, .prose>*, .join .wrap>*").forEach(function(c){c.classList.add("reveal");rio.observe(c)});
+ var cio=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;cio.unobserve(x.target);var el=x.target,to=parseFloat(el.textContent),t0=null;
+  (function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/1100),v=to*(1-Math.pow(1-k,3));el.textContent=v.toFixed(1);if(k<1)requestAnimationFrame(f)})(performance.now())})},{threshold:.6});
+ $$(".score b").forEach(function(b){cio.observe(b)});
+}
+
 /* site menu (drawer) */
 var dr=$(".drawer");
 function drawer(on){dr.classList.toggle("on",on);H.classList.toggle("bk-lock",on);if(on)$(".dx",dr).focus();else{var b=$(".burger");if(b)b.focus()}}
@@ -58,10 +106,12 @@ document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.mat
 /* single-file preview: pages are sections, links switch between them */
 if(window.BUNDLE){
  var titles=window.BUNDLE;
- var go=function(p,hash){if(!titles[p])p="home";$$("[data-page]").forEach(function(s){s.hidden=s.getAttribute("data-page")!==p});document.title=titles[p];
+ var go=function(p,hash){if(!titles[p])p="home";cur=p;$$("[data-page]").forEach(function(s){s.hidden=s.getAttribute("data-page")!==p});document.title=window.BLANG&&BLANG.t?BLANG.t(titles[p]):titles[p];
   $$(".top nav a,.drawer nav a").forEach(function(a){if(a.getAttribute("data-go")===p||(p.indexOf("blog")===0&&a.getAttribute("data-go")==="blog"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   var t=hash&&document.getElementById(hash);if(t)t.scrollIntoView();else window.scrollTo(0,0);B.track("view:"+p)};
  document.addEventListener("click",function(e){var a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();var h=(a.getAttribute("href")||"").split("#")[1];go(a.getAttribute("data-go"),h)});
- go("home");
+ var cur="home";window.BUNDLE_PAGE=function(){return cur};
+ var start="home";try{start=sessionStorage.getItem("bruder-page")||"home";sessionStorage.removeItem("bruder-page")}catch(e){}
+ go(start);
 }
 })();
