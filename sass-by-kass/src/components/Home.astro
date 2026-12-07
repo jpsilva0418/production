@@ -1,60 +1,91 @@
 ---
-/** HOME — exactly what Kass asked for (her DMs, Nov 24 / Dec 2026):
+/** HOME — Kass's DMs, read against the site she already approved:
  *   "as simple as possible… not so much scrolling… my picture and then a bio of me… then just two
  *    links under it: bridal services and in-salon services." "My photo to the left and then the
  *    about me to the right."
- *  So the whole page is: her portrait (left) + About Me (right), and directly under both, two links —
- *  Bridal Services (/bridal, stays on her site) and In-Salon Services (straight to GlossGenius).
- *  On phones: photo, then bio, then the two links, stacked. The SBK entrance lands her logo in the
- *  header (Intro.astro). BIOGRAPHY: Kass is writing her own — replace INTRO in src/lib/content.ts. */
+ *  Her approved first screen was the navy SBK card: logo in the middle, two buttons under it. This is
+ *  that same card with one swap — her photo (left) and About Me (right) take the logo's place, and the
+ *  two buttons stay underneath: Bridal Services (/bridal) · In-Salon Services (GlossGenius). The logo
+ *  now lives in the top-left header, where the signature entrance lands it (Intro.astro).
+ *  Same ground as before: deep navy, powder-blue light, champagne double frame, linen weave, grain.
+ *  BIOGRAPHY: Kass is writing her own — replace INTRO in src/lib/content.ts. */
 import Plate from './Plate.astro';
 import { SITE, ext, INTRO, MEDIA, PATHS } from '../lib/content';
 ---
-<section class="hm-intro" id="about" aria-labelledby="hmH1">
-  <div class="wrap hm-grid">
-    <figure class="hm-fig">
-      <div class="hm-portrait rv-im"><Plate id={MEDIA.plates.portrait} alt="Kassandra Ortiz of Sass by Kass, a Massachusetts bridal hair stylist, in a black blazer" sizes="(max-width:699px) 92vw, (max-width:1099px) 46vw, 560px" widths={[320, 480, 800, 941]} loading="eager" fetchpriority="high" /><i class="grain" aria-hidden="true"></i></div>
-    </figure>
-    <div class="hm-copy">
-      <p class="hm-k rv">Meet your hair artist</p>
-      <h1 class="disp hm-h rv" id="hmH1" style="--d:.06s">{INTRO.heading[0]} <span class="ital">{INTRO.heading[1]}</span><span class="sr-only"> — {SITE.name}, bridal &amp; hair artist in {SITE.area.label}</span></h1>
-      <p class="hm-lead rv" style="--d:.12s">{INTRO.lead}</p>
-      {INTRO.sentences.map((s, i) => <p class="hm-s rv" style={`--d:${(0.18 + i * 0.06).toFixed(2)}s`}>{s}</p>)}
+<section class="hm" id="about" aria-labelledby="hmH1">
+  <div class="hm-ground" aria-hidden="true"><i class="hm-light"></i><i class="hm-weave"></i><i class="grain"></i></div>
+  <div class="hm-frame" aria-hidden="true"></div>
+  <div class="hm-c">
+    <div class="hm-grid">
+      <figure class="hm-fig">
+        <div class="hm-portrait rv-im"><Plate id={MEDIA.plates.portrait} alt="Kassandra Ortiz of Sass by Kass, a Massachusetts bridal hair stylist, in a black blazer" sizes="(max-width:699px) 72vw, (max-width:1099px) 40vw, 480px" widths={[320, 480, 800, 941]} loading="eager" fetchpriority="high" /><i class="grain" aria-hidden="true"></i></div>
+      </figure>
+      <div class="hm-copy">
+        <p class="hm-k rv">Meet your hair artist</p>
+        <h1 class="disp hm-h rv" id="hmH1" style="--d:.06s">{INTRO.heading[0]} <span class="ital">{INTRO.heading[1]}</span><span class="sr-only"> — {SITE.name}, bridal &amp; hair artist in {SITE.area.label}</span></h1>
+        <span class="hm-rule rv" aria-hidden="true" style="--d:.1s"></span>
+        <p class="hm-lead rv" style="--d:.12s">{INTRO.lead}</p>
+        {INTRO.sentences.map((s, i) => <p class="hm-s rv" style={`--d:${(0.18 + i * 0.06).toFixed(2)}s`}>{s}</p>)}
+      </div>
     </div>
     <nav class="hm-links fade" style="--d:.3s" aria-label="Services">
       {PATHS.map((p) => (
-        <a class:list={['btn hm-path', `hm-path--${p.key}`, p.key === 'bridal' ? 'btn--solid' : 'btn--line']} href={p.href} {...ext(p.href)}>{p.title} <span aria-hidden="true">&rarr;</span></a>
+        <a class:list={['btn hm-path', `hm-path--${p.key}`, p.key === 'bridal' ? 'btn--ivory' : 'btn--ghost']} href={p.href} {...ext(p.href)}>{p.title} <span aria-hidden="true">&rarr;</span></a>
       ))}
     </nav>
   </div>
 </section>
 
 <style>
-  /* sized to read big and confident on every screen (Kass's site felt too small) */
-  .hm-intro{padding:clamp(7.6rem,14vh,9.6rem) 0 clamp(3rem,6vw,5rem)}
-  .hm-grid{width:min(92vw,1320px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"fig copy" "links links";column-gap:clamp(2.6rem,6vw,6rem);row-gap:clamp(2.4rem,4.5vw,3.6rem);align-items:center}
-  .hm-fig{grid-area:fig;margin:0;justify-self:center;width:min(560px,100%)}
-  .hm-portrait{position:relative;aspect-ratio:4/5;border-radius:999px 999px var(--r) var(--r);overflow:hidden;outline:1px solid var(--brass);outline-offset:12px;box-shadow:var(--shadow-lg);background:var(--linen)}
-  .hm-portrait :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-  .hm-copy{grid-area:copy}
-  .hm-k{font-family:var(--utility);font-weight:600;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin:0 0 clamp(.9rem,1.6vw,1.3rem)}
-  .hm-h{font-size:clamp(3.4rem,6.6vw,6.2rem);font-weight:300;line-height:1;margin:0 0 clamp(1.2rem,2vw,1.6rem)}
-  .hm-lead{font-family:var(--display);font-weight:300;font-size:clamp(1.5rem,2.3vw,2.05rem);line-height:1.32;color:var(--ink);max-width:22em;margin:0 0 .9em;font-variation-settings:'opsz' 96,'SOFT' 60}
-  .hm-s{font-size:clamp(1.08rem,1.3vw,1.24rem);line-height:1.7;color:var(--ink-soft);max-width:32em;margin:0 0 .8em}
-  .hm-s:last-child{margin-bottom:0}
-  /* the two links: big, equal, side by side, directly under photo + bio */
-  .hm-links{grid-area:links;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.2vw,1.6rem)}
-  .hm-path{min-height:clamp(76px,7vw,96px);font-family:var(--display);font-weight:400;font-size:clamp(1.35rem,2vw,1.85rem);letter-spacing:.01em;text-transform:none;border-radius:var(--r-lg)}
+  /* ===== the navy SBK card (same ground as the approved hero) ===== */
+  .hm{--inset:clamp(14px,2.4vw,30px);position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:grid;place-items:center;color:var(--ivory);
+    background:radial-gradient(120% 90% at 50% 42%,var(--leaf) 0%,var(--leaf) 38%,var(--leaf-deep) 100%)}
+  .hm-ground{position:absolute;inset:0;pointer-events:none}
+  .hm-light{position:absolute;inset:-20%;background:
+      radial-gradient(34% 34% at 30% 44%,color-mix(in srgb,var(--sage) 22%,transparent) 0%,transparent 70%),
+      radial-gradient(60% 40% at 50% 100%,color-mix(in srgb,var(--gold-lt) 9%,transparent) 0%,transparent 70%)}
+  .hm-weave{position:absolute;inset:0;opacity:.07;background:
+      repeating-linear-gradient(45deg,var(--gold-lt) 0 1px,transparent 1px 7px),
+      repeating-linear-gradient(-45deg,var(--sage) 0 1px,transparent 1px 7px);
+      mask-image:radial-gradient(80% 70% at 50% 45%,#000 30%,transparent 85%);-webkit-mask-image:radial-gradient(80% 70% at 50% 45%,#000 30%,transparent 85%)}
+  .hm-ground .grain{opacity:.06}
+  .hm-frame{position:absolute;inset:calc(var(--inset) + 84px) var(--inset) var(--inset) var(--inset);border:1px solid color-mix(in srgb,var(--gold-lt) 38%,transparent);border-radius:calc(var(--r-lg) + 6px);pointer-events:none}
+  .hm-frame::after{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--gold-lt) 16%,transparent);border-radius:var(--r-lg)}
+  .hm-c{position:relative;z-index:2;width:min(86vw,1180px);padding:calc(84px + clamp(2.4rem,6vh,4rem)) 0 clamp(3rem,7vh,4.6rem);display:grid;gap:clamp(2rem,4.5vh,3rem)}
 
+  /* ===== photo left · About Me right ===== */
+  .hm-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:clamp(2.4rem,5.5vw,5.4rem);align-items:center}
+  .hm-fig{margin:0;justify-self:center;width:min(480px,100%)}
+  .hm-portrait{position:relative;aspect-ratio:4/5;max-height:62vh;margin-inline:auto;border-radius:999px 999px var(--r) var(--r);overflow:hidden;outline:1px solid color-mix(in srgb,var(--gold-lt) 70%,transparent);outline-offset:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);background:var(--leaf-deep)}
+  .hm-portrait :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+  .hm-k{font-family:var(--utility);font-weight:600;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-lt);margin:0 0 clamp(.9rem,1.6vw,1.2rem)}
+  .hm-h{font-size:clamp(3.2rem,6vw,5.6rem);font-weight:300;line-height:1;color:var(--ivory);margin:0}
+  .hm-h .ital{color:#fff}
+  .hm-rule{display:block;width:clamp(56px,6vw,80px);height:1px;background:var(--gold-lt);opacity:.65;margin:clamp(1.3rem,2.6vh,1.8rem) 0}
+  .hm-lead{font-family:var(--display);font-weight:300;font-size:clamp(1.4rem,2.1vw,1.9rem);line-height:1.34;color:var(--ivory);max-width:23em;margin:0 0 .9em;font-variation-settings:'opsz' 96,'SOFT' 60}
+  .hm-s{font-size:clamp(1.04rem,1.2vw,1.16rem);line-height:1.7;color:color-mix(in srgb,var(--ivory) 80%,transparent);max-width:33em;margin:0 0 .7em}
+  .hm-s:last-child{margin-bottom:0}
+
+  /* ===== the two links, right under both ===== */
+  .hm-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.9rem,2vw,1.4rem)}
+  .hm-path{min-height:clamp(70px,6.4vw,86px);font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,1.9vw,1.7rem);letter-spacing:.01em;text-transform:none}
+
+  @media (prefers-reduced-motion:no-preference){.hm-light{animation:hmBreathe 9s ease-in-out infinite alternate}}
+  @keyframes hmBreathe{from{opacity:.75;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}
+
+  /* ===== phones: photo, then About Me, then the two links ===== */
   @media(max-width:699px){
-    .hm-intro{padding-top:6.6rem}
-    .hm-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"fig" "copy" "links";row-gap:2rem}
-    .hm-fig{width:100%}
-    .hm-portrait{outline-offset:8px}
-    .hm-h{font-size:clamp(3rem,14vw,3.8rem);margin-bottom:1rem}
-    .hm-lead{font-size:1.4rem}
-    .hm-s{font-size:1.08rem;line-height:1.65}
-    .hm-links{grid-template-columns:minmax(0,1fr);gap:.9rem}
-    .hm-path{min-height:72px;font-size:1.45rem}
+    .hm-frame{inset:calc(var(--inset) + 70px) var(--inset) var(--inset) var(--inset)}
+    .hm-c{width:calc(100% - 2 * var(--inset) - 36px);padding:calc(70px + 2.2rem) 0 2.4rem;gap:1.9rem}
+    .hm-grid{grid-template-columns:minmax(0,1fr);row-gap:1.8rem}
+    .hm-fig{width:min(290px,74vw)}
+    .hm-portrait{max-height:none;outline-offset:7px}
+    .hm-copy{text-align:center}
+    .hm-h{font-size:clamp(2.9rem,13vw,3.6rem)}
+    .hm-rule{margin:1.1rem auto}
+    .hm-lead{font-size:1.32rem;margin-inline:auto}
+    .hm-s{font-size:1.02rem;line-height:1.62;margin-inline:auto}
+    .hm-links{grid-template-columns:minmax(0,1fr);gap:.8rem}
+    .hm-path{min-height:66px;font-size:1.4rem}
   }
 </style>
