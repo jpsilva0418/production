@@ -111,17 +111,21 @@ print("pages:",len(P))
 
 # ---- single-file preview (all pages in one file, images embedded small)
 from PIL import Image
+AQ=int(os.environ.get('AQ','24'))
 def uri(path):
-    data=open(path,'rb').read(); ext=path.rsplit('.',1)[1]
+    data=open(path,'rb').read(); ext=path.rsplit('.',1)[1]; mime={'webp':'image/webp','png':'image/png','woff2':'font/woff2'}[ext]
     if ext=='webp':
-        im=Image.open(path); b=os.path.basename(path)
-        mw=240 if b.startswith('logo') else 200 if b.startswith('beer-') else 270 if b.startswith('food-') else 300 if b.startswith("bottle-") else 720 if b.startswith("hero-bar.") else 360
+        im=Image.open(path).convert('RGB'); b=os.path.basename(path)
+        mw=300 if b.startswith('logo') else 520 if b.startswith(('beer-','food-')) else 440 if b.startswith('bottle-') else 1100 if b.startswith('hero-bar.') else 150 if b.startswith('award') else 700
         if im.width>mw: im=im.resize((mw,round(im.height*mw/im.width)),Image.LANCZOS)
-        buf=io.BytesIO(); im.save(buf,'WEBP',quality=38,method=6)
-        if len(buf.getvalue())<len(data): data=buf.getvalue()
+        if b.startswith(('logo','award')):
+            im=Image.open(path); im.thumbnail((mw,mw*2)); buf=io.BytesIO(); im.save(buf,'WEBP',quality=80,method=6)
+        else:
+            buf=io.BytesIO(); im.save(buf,'AVIF',quality=AQ,speed=4); mime='image/avif'
+        data=buf.getvalue()
     if ext=='png':
         im=Image.open(path); im.thumbnail((96,96)); buf=io.BytesIO(); im.save(buf,'PNG',optimize=True); data=buf.getvalue()
-    return "data:"+{'webp':'image/webp','png':'image/png','woff2':'font/woff2'}[ext]+";base64,"+base64.b64encode(data).decode()
+    return "data:"+mime+";base64,"+base64.b64encode(data).decode()
 top,foot=chrome("home")
 mains="".join(f'<div data-page="{k}"{"" if k=="home" else " hidden"}>{p["body"]}</div>' for k,p in P.items())
 body=(top+'<main id="main">'+mains+'</main>'+foot).replace("@@ROOT@@","#").replace("@@IMG@@","../img/")
@@ -129,10 +133,10 @@ js="".join(open(os.path.join(ROOT,f)).read()+"\n" for f in ["shared/data.js","sh
 sitejs=open(os.path.join(HERE,"site.js")).read()
 css=open(os.path.join(ROOT,"shared/base.css")).read()+open(os.path.join(HERE,"site.css")).read()
 css=re.sub(r'url\(\.\./fonts/([^)]+)\)',lambda m:'url('+uri(os.path.join(ROOT,"fonts",m.group(1)))+')',css)
-used=set(re.findall(r'img/([\w.-]+\.(?:webp|png))',body))|{os.path.basename(f) for f in glob.glob(ROOT+"/img/food-*.webp")+glob.glob(ROOT+"/img/award-*.webp")+glob.glob(ROOT+"/img/beer-*.webp")}|{"icon.png","bottle-lulo-480.webp","bottle-mango-passion-480.webp","bottle-maracuya-ipa-480.webp","bottle-imperial-stout-480.webp","friends-mugs.webp","group-table.webp","friends-selfie-700.webp","toast-man.webp","mixed-grill.webp","hero-bar-900.webp"}
+used=set(re.findall(r'img/([\w.-]+\.(?:webp|png))',body))|{os.path.basename(f) for f in [f for f in glob.glob(ROOT+"/img/food-*.webp")+glob.glob(ROOT+"/img/beer-*.webp") if "-480" not in f]+glob.glob(ROOT+"/img/award-*.webp")}|{"icon.png","bottle-lulo-480.webp","bottle-mango-passion-480.webp","bottle-maracuya-ipa-480.webp","bottle-imperial-stout-480.webp","friends-mugs.webp","group-table.webp","friends-selfie-700.webp","toast-man.webp","mixed-grill.webp","hero-bar-900.webp"}
 body=re.sub(r'<source[^>]*>','',body)
 M="{"+",".join(f'"{f}":"{uri(os.path.join(ROOT,"img",f))}"' for f in sorted(used))+"}"
-shim='<script>(function(){var M='+M+';function fix(i){var s=i.getAttribute&&i.getAttribute("src");if(s&&s.indexOf("data:")!==0){var f=s.split("/").pop();if(M[f])i.src=M[f]}}function scan(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")fix(n);n.querySelectorAll&&n.querySelectorAll("img").forEach(fix)}new MutationObserver(function(ms){ms.forEach(function(x){x.addedNodes.forEach(scan)})}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",function(){scan(document.body)})})();</script>'
+shim='<script>(function(){var M='+M+';function fix(i){var s=i.getAttribute&&i.getAttribute("src");if(s&&s.indexOf("data:")!==0){var f=s.split("/").pop();if(!M[f])f=f.replace("-480","");if(M[f]){i.removeAttribute("srcset");i.src=M[f]}}}function scan(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")fix(n);n.querySelectorAll&&n.querySelectorAll("img").forEach(fix)}new MutationObserver(function(ms){ms.forEach(function(x){x.addedNodes.forEach(scan)})}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",function(){scan(document.body)})})();</script>'
 titles=json.dumps({k:p["title"] for k,p in P.items()})
 out=f'''<!doctype html><html lang="en" data-concept="a" data-site data-base="../" data-root=""><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{P["home"]["title"]}</title><meta name="robots" content="noindex,nofollow"><style>{css}.demo-ribbon nav{{display:none!important}}</style>{shim}</head><body>{body}<script>window.BUNDLE={titles};</script><script>{js}</script><script>{sitejs}</script></body></html>'''
 out=out.replace(' This request now shows in the <a href="\' + base + \'dashboard/">owner view</a>.','')
