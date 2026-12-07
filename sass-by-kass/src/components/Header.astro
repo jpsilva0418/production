@@ -55,17 +55,19 @@ const isCurrent = (href: string) => current === href || (href !== '/' && current
 </nav>
 <style is:global>
   .hd-logo{padding-block:4px}
-  .hd-mark{display:block;height:44px;width:auto}
+  .hd-mark{display:block;height:68px;width:auto}
   .hd-mark--lt{display:none}
   .hd:not(.hd--lt) .hd-mark--dk{display:none}
   .hd:not(.hd--lt) .hd-mark--lt{display:block}
   .hd--stuck .hd-mark--dk{display:none}
   .hd--stuck .hd-mark--lt{display:block}
-  .hd--stuck .hd-mark{height:38px}
-  .menu-top .hd-mark{height:44px}
+  .hd--stuck .hd-mark{height:52px}
+  .menu-top .hd-mark{height:56px}
   /* four destinations: large, tappable rows */
   .menu-list a{gap:0}
   @media(max-width:560px){.menu-list .mlb{font-size:clamp(1.55rem,7.6vw,2.1rem)}}
   @media(max-height:700px){.menu-list .mlb{font-size:clamp(1.4rem,4.8vh,2rem)}}
-  @media(max-width:560px){.hd-mark{height:38px}.hd--stuck .hd-mark{height:34px}}
+  @media(max-width:560px){.hd-mark{height:54px}.hd--stuck .hd-mark{height:44px}}
+  /* the bar's links read at a comfortable size (Kass: the site felt too small) */
+  .hd-nav a{font-size:.95rem}
 </style>

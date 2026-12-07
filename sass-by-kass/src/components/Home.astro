@@ -13,7 +13,7 @@ import { SITE, ext, INTRO, MEDIA, PATHS } from '../lib/content';
 <section class="hm-intro" id="about" aria-labelledby="hmH1">
   <div class="wrap hm-grid">
     <figure class="hm-fig">
-      <div class="hm-portrait rv-im"><Plate id={MEDIA.plates.portrait} alt="Kassandra Ortiz of Sass by Kass, a Massachusetts bridal hair stylist, in a black blazer" sizes="(max-width:699px) 62vw, (max-width:1099px) 40vw, 420px" widths={[320, 480, 800, 941]} loading="eager" fetchpriority="high" /><i class="grain" aria-hidden="true"></i></div>
+      <div class="hm-portrait rv-im"><Plate id={MEDIA.plates.portrait} alt="Kassandra Ortiz of Sass by Kass, a Massachusetts bridal hair stylist, in a black blazer" sizes="(max-width:699px) 92vw, (max-width:1099px) 46vw, 560px" widths={[320, 480, 800, 941]} loading="eager" fetchpriority="high" /><i class="grain" aria-hidden="true"></i></div>
     </figure>
     <div class="hm-copy">
       <p class="hm-k rv">Meet your hair artist</p>
@@ -30,31 +30,31 @@ import { SITE, ext, INTRO, MEDIA, PATHS } from '../lib/content';
 </section>
 
 <style>
-  .hm-intro{padding:clamp(6.4rem,12vh,8.4rem) 0 clamp(2.6rem,5vw,4.4rem)}
-  .hm-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"fig copy" "links links";column-gap:clamp(2.4rem,6vw,5.6rem);row-gap:clamp(2rem,4vw,3rem);align-items:center}
-  .hm-fig{grid-area:fig;margin:0;justify-self:center;width:min(420px,100%)}
-  .hm-portrait{position:relative;aspect-ratio:4/5;border-radius:999px 999px var(--r) var(--r);overflow:hidden;outline:1px solid var(--brass);outline-offset:11px;box-shadow:var(--shadow-lg);background:var(--linen)}
+  /* sized to read big and confident on every screen (Kass's site felt too small) */
+  .hm-intro{padding:clamp(7.6rem,14vh,9.6rem) 0 clamp(3rem,6vw,5rem)}
+  .hm-grid{width:min(92vw,1320px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"fig copy" "links links";column-gap:clamp(2.6rem,6vw,6rem);row-gap:clamp(2.4rem,4.5vw,3.6rem);align-items:center}
+  .hm-fig{grid-area:fig;margin:0;justify-self:center;width:min(560px,100%)}
+  .hm-portrait{position:relative;aspect-ratio:4/5;border-radius:999px 999px var(--r) var(--r);overflow:hidden;outline:1px solid var(--brass);outline-offset:12px;box-shadow:var(--shadow-lg);background:var(--linen)}
   .hm-portrait :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 18%}
   .hm-copy{grid-area:copy}
-  .hm-k{font-family:var(--utility);font-weight:600;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin:0 0 clamp(.8rem,1.4vw,1.1rem)}
-  .hm-h{font-size:clamp(2.6rem,5vw,4.4rem);font-weight:300;line-height:1.02;margin:0 0 clamp(1rem,1.8vw,1.4rem)}
-  .hm-lead{font-family:var(--display);font-weight:300;font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.38;color:var(--ink);max-width:24em;margin:0 0 .9em;font-variation-settings:'opsz' 96,'SOFT' 60}
-  .hm-s{font-size:clamp(1rem,1.12vw,1.06rem);line-height:1.7;color:var(--ink-soft);max-width:34em;margin:0 0 .75em}
+  .hm-k{font-family:var(--utility);font-weight:600;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin:0 0 clamp(.9rem,1.6vw,1.3rem)}
+  .hm-h{font-size:clamp(3.4rem,6.6vw,6.2rem);font-weight:300;line-height:1;margin:0 0 clamp(1.2rem,2vw,1.6rem)}
+  .hm-lead{font-family:var(--display);font-weight:300;font-size:clamp(1.5rem,2.3vw,2.05rem);line-height:1.32;color:var(--ink);max-width:22em;margin:0 0 .9em;font-variation-settings:'opsz' 96,'SOFT' 60}
+  .hm-s{font-size:clamp(1.08rem,1.3vw,1.24rem);line-height:1.7;color:var(--ink-soft);max-width:32em;margin:0 0 .8em}
   .hm-s:last-child{margin-bottom:0}
-  /* the two links: equal, side by side, directly under photo + bio */
-  .hm-links{grid-area:links;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.8rem,2vw,1.4rem)}
-  .hm-path{min-height:64px;font-size:.74rem;letter-spacing:.18em}
+  /* the two links: big, equal, side by side, directly under photo + bio */
+  .hm-links{grid-area:links;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.2vw,1.6rem)}
+  .hm-path{min-height:clamp(76px,7vw,96px);font-family:var(--display);font-weight:400;font-size:clamp(1.35rem,2vw,1.85rem);letter-spacing:.01em;text-transform:none;border-radius:var(--r-lg)}
 
   @media(max-width:699px){
-    .hm-intro{padding-top:5.4rem}
-    .hm-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"fig" "copy" "links";row-gap:1.6rem}
-    .hm-fig{width:min(260px,64vw)}
-    .hm-portrait{outline-offset:7px}
-    .hm-copy{text-align:center}
-    .hm-h{font-size:clamp(2.2rem,10vw,2.8rem);margin-bottom:.9rem}
-    .hm-lead{font-size:1.15rem;margin-inline:auto}
-    .hm-s{font-size:.98rem;line-height:1.6;margin-inline:auto}
-    .hm-links{grid-template-columns:minmax(0,1fr);gap:.7rem}
-    .hm-path{min-height:56px}
+    .hm-intro{padding-top:6.6rem}
+    .hm-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"fig" "copy" "links";row-gap:2rem}
+    .hm-fig{width:100%}
+    .hm-portrait{outline-offset:8px}
+    .hm-h{font-size:clamp(3rem,14vw,3.8rem);margin-bottom:1rem}
+    .hm-lead{font-size:1.4rem}
+    .hm-s{font-size:1.08rem;line-height:1.65}
+    .hm-links{grid-template-columns:minmax(0,1fr);gap:.9rem}
+    .hm-path{min-height:72px;font-size:1.45rem}
   }
 </style>
