@@ -22,6 +22,7 @@ const isCurrent = (href: string) => current === href || (href !== '/' && current
       {BAR.map((n) => <a href={n.href} aria-current={(n.href === '/' ? current === '/' : isCurrent(n.href)) ? 'page' : undefined}>{n.label}</a>)}
     </nav>
     <div class="hd-tools">
+      <a class="btn btn--solid hd-cta" href={SITE.bridal}>Bridal inquiry</a>
       <button class="menu-btn" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu">Menu <span class="bars" aria-hidden="true"><i></i><i></i></span></button>
     </div>
   </div>
@@ -70,4 +71,7 @@ const isCurrent = (href: string) => current === href || (href !== '/' && current
   @media(max-width:560px){.hd-mark{height:54px}.hd--stuck .hd-mark{height:44px}}
   /* the bar's links read at a comfortable size (Kass: the site felt too small) */
   .hd-nav a{font-size:.95rem}
+  /* the Bridal inquiry button stays visible on phones: it is the lead action */
+  @media(max-width:560px){.hd-cta{display:inline-flex;padding:.85em 1.1em .8em;min-height:40px;font-size:.58rem;letter-spacing:.12em}.menu-btn{font-size:0;gap:0}.menu-btn .bars{margin-left:0}}
+  @media(max-width:359px){.hd-cta{display:none}}
 </style>

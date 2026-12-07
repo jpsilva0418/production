@@ -26,11 +26,12 @@ import { SITE, ext, INTRO, MEDIA, PATHS } from '../lib/content';
         <span class="hm-rule rv" aria-hidden="true" style="--d:.1s"></span>
         <p class="hm-lead rv" style="--d:.12s">{INTRO.lead}</p>
         {INTRO.sentences.map((s, i) => <p class="hm-s rv" style={`--d:${(0.18 + i * 0.06).toFixed(2)}s`}>{s}</p>)}
+        <ul class="hm-vals fade" style="--d:.36s" aria-label="Specialties">{INTRO.values.map((v) => <li>{v}</li>)}</ul>
       </div>
     </div>
     <nav class="hm-links fade" style="--d:.3s" aria-label="Services">
       {PATHS.map((p) => (
-        <a class:list={['btn hm-path', `hm-path--${p.key}`, p.key === 'bridal' ? 'btn--ivory' : 'btn--ghost']} href={p.href} {...ext(p.href)}>{p.title} <span aria-hidden="true">&rarr;</span></a>
+        <a class:list={['btn hm-path', `hm-path--${p.key}`, p.key === 'bridal' ? 'btn--ivory' : 'btn--ghost']} href={p.href} {...ext(p.href)}><span class="hm-path-t">{p.title} <span aria-hidden="true">&rarr;</span></span><span class="hm-path-n">{p.key === 'bridal' ? 'Weddings, bridal parties, her work & inquiries' : 'Extensions, color & styling · book on GlossGenius'}</span></a>
       ))}
     </nav>
   </div>
@@ -64,11 +65,15 @@ import { SITE, ext, INTRO, MEDIA, PATHS } from '../lib/content';
   .hm-rule{display:block;width:clamp(56px,6vw,80px);height:1px;background:var(--gold-lt);opacity:.65;margin:clamp(1.3rem,2.6vh,1.8rem) 0}
   .hm-lead{font-family:var(--display);font-weight:300;font-size:clamp(1.4rem,2.1vw,1.9rem);line-height:1.34;color:var(--ivory);max-width:23em;margin:0 0 .9em;font-variation-settings:'opsz' 96,'SOFT' 60}
   .hm-s{font-size:clamp(1.04rem,1.2vw,1.16rem);line-height:1.7;color:color-mix(in srgb,var(--ivory) 80%,transparent);max-width:33em;margin:0 0 .7em}
-  .hm-s:last-child{margin-bottom:0}
+  .hm-s:last-of-type{margin-bottom:0}
+  .hm-vals{list-style:none;margin:clamp(1.3rem,2.4vh,1.7rem) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;font-family:var(--utility);font-weight:600;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-lt)}
+  .hm-vals li+li::before{content:"·";margin-right:1.6rem;opacity:.6}
 
   /* ===== the two links, right under both ===== */
   .hm-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.9rem,2vw,1.4rem)}
-  .hm-path{min-height:clamp(70px,6.4vw,86px);font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,1.9vw,1.7rem);letter-spacing:.01em;text-transform:none}
+  .hm-path{flex-direction:column;gap:.35rem;min-height:clamp(86px,7.6vw,104px);padding-block:1rem;text-transform:none;letter-spacing:0}
+  .hm-path-t{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,1.9vw,1.7rem);letter-spacing:.01em;line-height:1.1}
+  .hm-path-n{font-family:var(--utility);font-weight:500;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
 
   @media (prefers-reduced-motion:no-preference){.hm-light{animation:hmBreathe 9s ease-in-out infinite alternate}}
   @keyframes hmBreathe{from{opacity:.75;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}
@@ -85,7 +90,8 @@ import { SITE, ext, INTRO, MEDIA, PATHS } from '../lib/content';
     .hm-rule{margin:1.1rem auto}
     .hm-lead{font-size:1.32rem;margin-inline:auto}
     .hm-s{font-size:1.02rem;line-height:1.62;margin-inline:auto}
+    .hm-vals{justify-content:center}
     .hm-links{grid-template-columns:minmax(0,1fr);gap:.8rem}
-    .hm-path{min-height:66px;font-size:1.4rem}
+    .hm-path{min-height:80px}.hm-path-t{font-size:1.4rem}.hm-path{padding-inline:1rem}.hm-path-n{font-size:.56rem;letter-spacing:.08em;text-wrap:balance}
   }
 </style>

@@ -53,6 +53,7 @@ export const SITE = {
    *  straight to GlossGenius, and there is no blog (she does not want one). */
   nav: [
     { href: '/bridal', label: 'Bridal Services', note: 'Weddings and bridal parties' },
+    { href: '/portfolio', label: 'Portfolio', note: 'Her brides, her work' },
     { href: 'https://sassbykass.glossgenius.com/', label: 'In-Salon Services', note: 'Book on GlossGenius' },
     { href: '/reviews', label: 'Reviews', note: 'Kind words from clients' },
   ],
