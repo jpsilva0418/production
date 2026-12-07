@@ -177,7 +177,7 @@
     track("view:" + concept);
     /* demo ribbon */
     var r = document.createElement("div"); r.className = "demo-ribbon";
-    if (isSite) r.innerHTML = '<span><b>Concept demo</b> by JP Silva Digital · not Bruder’s live site · bookings are simulated</span><nav aria-label="Demo navigation"><a href="' + base + 'dashboard/">Owner view</a></nav>'; else
+    if (isSite) r.innerHTML = '<span><b>Concept demo</b> by JP Silva Digital · not Bruder’s live site · bookings are simulated</span><nav aria-label="Demo navigation"><a href="' + base + 'admin/">Owner view</a></nav>'; else
     r.innerHTML = '<span><b>Concept demo</b> by JP Silva Digital · not Bruder’s live site · bookings are simulated</span><nav aria-label="Demo navigation"><a href="../">All concepts</a><a href="../a/"' + (concept === "a" ? ' aria-current="page"' : "") + '>A</a><a href="../b/"' + (concept === "b" ? ' aria-current="page"' : "") + '>B</a><a href="../c/"' + (concept === "c" ? ' aria-current="page"' : "") + '>C</a><a href="../dashboard/">Owner view</a></nav>';
     document.body.insertBefore(r, document.body.firstChild);
     /* reveal on scroll */

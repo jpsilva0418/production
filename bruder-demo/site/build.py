@@ -140,7 +140,7 @@ M="{"+",".join(f'"{f}":"{uri(os.path.join(ROOT,"img",f))}"' for f in sorted(used
 shim='<script>(function(){var M='+M+';function fix(i){var s=i.getAttribute&&i.getAttribute("src");if(s&&s.indexOf("data:")!==0){var f=s.split("/").pop();if(!M[f])f=f.replace("-480","");if(M[f]){i.removeAttribute("srcset");i.src=M[f]}}}function scan(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")fix(n);n.querySelectorAll&&n.querySelectorAll("img").forEach(fix)}new MutationObserver(function(ms){ms.forEach(function(x){x.addedNodes.forEach(scan)})}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",function(){scan(document.body)})})();</script>'
 titles=json.dumps({k:p["title"] for k,p in P.items()})
 out=f'''<!doctype html><html lang="en" data-concept="a" data-site data-base="../" data-root=""><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{P["home"]["title"]}</title><meta name="robots" content="noindex,nofollow"><style>{css}.demo-ribbon nav{{display:none!important}}</style>{shim}</head><body>{body}<script>window.BUNDLE={titles};</script><script>{js}</script><script>{sitejs}</script></body></html>'''
-out=out.replace(' This request now shows in the <a href="\' + base + \'dashboard/">owner view</a>.','')
+out=out.replace(' This request now shows in the <a href="\' + base + \'admin/">owner view</a>.','')
 os.makedirs(os.path.join(ROOT,"previews"),exist_ok=True)
 open(os.path.join(ROOT,"previews","bruder-site-preview.html"),"w").write(out)
 print("preview KB:",len(out)//1024)
