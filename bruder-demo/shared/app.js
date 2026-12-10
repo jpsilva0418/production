@@ -13,7 +13,6 @@
   B.item = function (n) { return B.items().filter(function (i) { return i.n === n; })[0]; };
   B.dishesFor = function (id) { return B.items().filter(function (i) { return i.pair.indexOf(id) > -1; }); };
   B.esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  B.ph = function (t) { return '<span class="ph" title="To confirm with Bruder before launch">confirm: ' + t + "</span>"; };
 
   /* ---------- time ---------- */
   function etNow() {
@@ -30,7 +29,7 @@
   };
   B.hoursRows = function () {
     var today = etNow().dow, order = [1, 2, 3, 4, 5, 6, 0];
-    return order.map(function (i) { var h = D.hours[i]; return '<tr' + (i === today ? ' class="today"' : "") + "><th scope=\"row\">" + h.d + "</th><td>" + (h.closed ? "Closed" : B.t12(h.open) + " – " + B.t12(h.close)) + (h.confirm ? " " + B.ph("Sun close") : "") + "</td></tr>"; }).join("");
+    return order.map(function (i) { var h = D.hours[i]; return '<tr' + (i === today ? ' class="today"' : "") + "><th scope=\"row\">" + h.d + "</th><td>" + (h.closed ? "Closed" : B.t12(h.open) + " – " + B.t12(h.close)) + "</td></tr>"; }).join("");
   };
   /* next calendar date for a weekday, as a Date (local) */
   B.nextDate = function (dow) { var d = new Date(); d.setHours(12, 0, 0, 0); var add = (dow - d.getDay() + 7) % 7; d.setDate(d.getDate() + add); return d; };
@@ -131,7 +130,7 @@
       modal.addEventListener("touchend", function () { if (sy === null) return; card.style.transition = "transform .2s"; card.style.transform = ""; if (dy > 90) B.close(); sy = null; });
     }
     modal.setAttribute("aria-label", f.title);
-    modal.innerHTML = '<div class="bk-card"><span class="bk-grab" aria-hidden="true"></span><button class="bk-x" data-close aria-label="Close">×</button><p class="bk-eyebrow">Bruder Brewery &amp; Kitchen</p><h2>' + B.esc(f.title) + '</h2><p class="bk-sub">' + B.esc(f.sub) + '</p><form novalidate><div class="bk-grid">' + f.body + '</div><p class="bk-err" role="alert" hidden></p><button class="bk-go" type="submit">' + f.cta + '</button><p class="bk-fine">' + (type === "order" ? "Demo flow: nothing is ordered or charged. In the live site this button opens Bruder’s own ordering system with this item ready to add. " + B.ph("ordering link") : "Demo flow: nothing is sent. In the live site this goes straight to the host stand by text and email, or into the booking system Bruder already uses.") + '</p></form></div>';
+    modal.innerHTML = '<div class="bk-card"><span class="bk-grab" aria-hidden="true"></span><button class="bk-x" data-close aria-label="Close">×</button><p class="bk-eyebrow">Bruder Brewery &amp; Kitchen</p><h2>' + B.esc(f.title) + '</h2><p class="bk-sub">' + B.esc(f.sub) + '</p><form novalidate><div class="bk-grid">' + f.body + '</div><p class="bk-err" role="alert" hidden></p><button class="bk-go" type="submit">' + f.cta + '</button><p class="bk-fine">' + (type === "order" ? "Demo flow: nothing is ordered or charged. In the live site this button opens Bruder’s own ordering system with this item ready to add." : "Demo flow: nothing is sent. In the live site this goes straight to the host stand by text and email, or into the booking system Bruder already uses.") + '</p></form></div>';
     var form = B.$("form", modal), sl = B.$("[data-slots]", modal), dateIn = B.$('input[type=date][name=date]', modal);
     function paint() {
       if (!sl) return; var s = slots(dateIn.value);

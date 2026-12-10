@@ -245,11 +245,6 @@
     "Give a night at Bruder": "Regala una noche en Bruder", "Good for beer, food and everything in between. The easiest gift for anyone in Oviedo.": "Sirve para cerveza, comida y todo lo demás. El regalo más fácil para cualquiera en Oviedo.",
     "Buy a gift card online": "Comprar tarjeta de regalo en línea", "Through Bruder’s Toast page · sent by email": "En la página de Bruder en Toast · se envía por correo", "Or pick one up at the bar": "O cómprala en la barra",
 
-    /* confirm tags */
-    "confirm: Sun close": "confirmar: cierre del domingo", "confirm: blog plan": "confirmar: plan del blog", "confirm: count": "confirmar: cantidad", "confirm: founder names": "confirmar: nombres de los fundadores",
-    "confirm: gift card link": "confirmar: enlace de tarjetas de regalo", "confirm: live rating": "confirmar: calificación actual", "confirm: minimum": "confirmar: mínimo",
-    "confirm: permission to quote": "confirmar: permiso para citar", "confirm: price": "confirmar: precio", "confirm: response time": "confirmar: tiempo de respuesta",
-    "confirm: schedule": "confirmar: horario de eventos", "confirm: time": "confirmar: hora", "confirm: ordering link": "confirmar: enlace de pedidos"
   };
   var PARTS = { /* pieces of "a · b · c" lines */
     "Tropical fruit ale": "Ale de frutas tropicales", "Dark ale with Latin American cacao": "Ale oscura con cacao latinoamericano", "Schwarzbier with Colombian coffee": "Schwarzbier con café colombiano",
