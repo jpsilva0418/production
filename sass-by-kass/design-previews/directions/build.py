@@ -60,7 +60,7 @@ BIO = {
  'B3': 'Fair warning: I’m a yapper.',
  'COFFEE': 'Iced decaf oatmilk &middot; 1 pump sugar &middot; 2 pumps almond &middot; 2 pumps coconut ;)',
 }
-for v in '12345':
+for v in '123456':
     t = open(f'{src}/v{v}.html', encoding='utf8').read()
     def rep(m):
         k = m.group(1)

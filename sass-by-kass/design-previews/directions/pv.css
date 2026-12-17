@@ -39,4 +39,4 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pv-toast.on{opacity:1;transform:translate(-50%,0)}
 @media (min-width:900px){.pv-pill{left:auto;right:18px;bottom:16px;transform:none;padding:8px 12px 9px}.pv-pill small{letter-spacing:.14em;font-size:7.5px;margin-bottom:6px}.pv-pill a{min-width:26px;height:24px;padding:0 7px}}
 @media (min-width:900px){body[data-v="5"] .pv-pill{right:auto;left:18px}}
-@media (max-width:899px){.pv-pill a{min-width:27px;padding:0 7px}}
+@media (max-width:899px){.pv-pill a{min-width:25px;padding:0 6px}.pv-pill nav{gap:3px}}
