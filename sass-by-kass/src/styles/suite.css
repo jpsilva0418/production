@@ -1,0 +1,107 @@
+/* ============ THE SUITE (founder-approved direction 5, Dec 2026) ============
+   Quiet bridal-studio look: warm ivory and white grounds, thin serif display type, small widely
+   spaced capital labels, full-width photographs, one black block, and the red of Kass's jacket
+   kept for small accents and the corner inquiry tab. Loaded last and applied on every page
+   (body.st), it re-voices the token roles the older layers use, then adds the shared pieces. */
+body.st{
+  --ivory:#F2EFEB; --linen:#EAE5DF; --paper:#FFFFFF; --blush:#F7F5F2; --powder:#E4DED7;
+  --black:#141112; --ox:#7A1F2B; --ox-lt:#E7A3AD;
+  --leaf:#141112; --leaf-2:#7A1F2B; --leaf-deep:#141112;
+  --moss:#7A1F2B; --sage:#B9AEA6; --sage-band:#EAE5DF;
+  --petal:#EAE5DF; --petal-deep:#B9AEA6;
+  --brass:#5B544E; --gold-lt:#E4DED7;
+  --ink:#17130F; --ink-soft:#4F4843; --ink-2:#5B544E;
+  --rule:#CFC9C2; --rule-light:#DDD7D0; --line:#CFC9C2;
+  --hair:rgba(23,19,15,.14); --hair-strong:rgba(23,19,15,.3);
+  --hairdk:rgba(255,255,255,.2); --hairdk-strong:rgba(255,255,255,.4);
+  --display:'Cormorant','Cormorant Garamond','Times New Roman',serif;
+  --body:'EB Garamond','Times New Roman',serif;
+  --sans:'Montserrat','Helvetica Neue',Arial,sans-serif;
+  --utility:var(--sans);
+  --track:.3em;
+  --g:clamp(22px,5vw,80px);
+  --ed-wrap:min(1240px,calc(100% - 2 * var(--g)));
+  --r-sm:0px; --r:0px; --r-lg:0px;
+  --ease2:cubic-bezier(.2,.7,.2,1);
+  background:var(--ivory);background-image:none;color:var(--ink);
+  font-family:var(--body);font-weight:400;font-size:1.2rem;line-height:1.7;
+}
+body.st h1,body.st h2,body.st h3,body.st h4{font-family:var(--display);font-weight:300;letter-spacing:-.01em;color:var(--ink);font-variation-settings:normal}
+body.st a:focus-visible,body.st button:focus-visible,body.st input:focus-visible,body.st select:focus-visible,body.st textarea:focus-visible,body.st [tabindex]:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
+body.st ::selection{background:var(--ox);color:#fff}
+
+/* ---- shared pieces ---- */
+.s-caps{font:400 .7rem/1 var(--sans);letter-spacing:.34em;text-transform:uppercase}
+.s-lnk{display:inline-flex;align-items:center;gap:16px;min-height:48px;font:400 .7rem/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:inherit;transition:color .3s}
+.s-lnk::before{content:"";width:46px;height:1px;background:currentColor;transition:width .4s var(--ease2)}
+.s-lnk:hover,.s-lnk:focus-visible{color:var(--ox)}
+.s-lnk:hover::before,.s-lnk:focus-visible::before{width:70px}
+.s-lnk .arw{font-size:.85rem;margin-left:-6px}
+.s-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 34px;background:var(--black);color:#fff;border:1px solid var(--black);
+  font:400 .7rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .35s,border-color .35s,color .35s}
+.s-btn:hover,.s-btn:focus-visible{background:var(--ox);border-color:var(--ox);color:#fff}
+.s-btn--line{background:transparent;color:var(--ink)}
+.s-btn--line:hover,.s-btn--line:focus-visible{background:var(--black);border-color:var(--black);color:#fff}
+.s-btn--white{background:#fff;border-color:#fff;color:var(--ink)}
+.s-btn--white:hover,.s-btn--white:focus-visible{background:var(--ox);border-color:var(--ox);color:#fff}
+
+/* ---- the older shared classes, re-voiced so every page speaks the same way ---- */
+body.st .caps,body.st .caps-xs{font-family:var(--sans);font-weight:400;letter-spacing:.3em;color:var(--ink-2)}
+body.st .disp{font-family:var(--display);font-weight:300;letter-spacing:-.01em;font-variation-settings:normal}
+body.st .ital{font-family:var(--display);font-style:italic;font-weight:300;font-variation-settings:normal}
+body.st .btn{border-radius:0;font-family:var(--sans);font-weight:400;font-size:.7rem;letter-spacing:.3em;min-height:56px;padding:0 34px}
+body.st .btn::before{display:none}
+body.st .btn--solid{background:var(--black);border-color:var(--black);color:#fff}
+body.st .btn--solid::after{background:var(--ox)}
+body.st .btn--line{border-color:var(--black);color:var(--ink)}
+body.st .btn--line::after{background:var(--black)}
+body.st .btn--line:hover,body.st .btn--line:focus-visible{color:#fff}
+body.st .tlk{font-family:var(--sans);font-weight:400;letter-spacing:.28em;color:var(--ink)}
+body.st .tlk:hover,body.st .tlk:focus-visible{color:var(--ox)}
+
+/* ---- the corner tab: the one place her jacket red is a fill ---- */
+.s-tab{position:fixed;right:0;bottom:0;z-index:60;background:var(--ox);color:#fff;font:400 .78rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;
+  padding:20px 30px 20px 34px;border-top-left-radius:26px;transition:background .3s,transform .5s var(--ease2),visibility .5s}
+.s-tab:hover,.s-tab:focus-visible{background:var(--black);color:#fff}
+body.menu-open .s-tab{visibility:hidden}
+@media(max-width:720px){
+  .s-tab{bottom:34px;font-size:.62rem;letter-spacing:.24em;padding:15px 18px 15px 22px;border-radius:20px 0 0 20px}
+  html.js .s-tab:not(.on){transform:translateX(105%);visibility:hidden}
+}
+@media print{.s-tab{display:none}}
+
+/* ---- small fixed furniture ---- */
+body.st #toTop{right:18px;bottom:78px;width:44px;height:44px;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+body.st #toTop:hover{background:var(--black);border-color:var(--black);color:#fff}
+@media(max-width:720px){body.st #toTop{right:12px;bottom:96px}}
+body.st .demo-flag{background:rgba(20,17,18,.86);color:#fff;font:400 8.5px/1.5 var(--sans);letter-spacing:.22em;padding:5px 12px;border-radius:20px;bottom:7px;z-index:95}
+
+/* ---- reveal used by the Suite pages ---- */
+html.js .s-rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease2),transform .9s var(--ease2);transition-delay:var(--d,0s)}
+html.js .s-rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html.js .s-rv{opacity:1;transform:none;transition:none}}
+
+/* ===== shared closing: a label, one line, the next step ===== */
+.s-end{background:#fff;padding:clamp(64px,9vw,120px) var(--g);text-align:center}
+.s-end-in{max-width:680px;margin:0 auto}
+.s-end .s-caps{color:var(--ink-2);margin:0}
+.s-end h2{font:300 clamp(2.4rem,4.4vw,3.8rem)/1.08 var(--display);margin:18px 0 16px}
+.s-end h2 em{font-style:italic}
+.s-end p:not(.s-caps){color:var(--ink-2);max-width:40ch;margin:0 auto 30px}
+.s-end-act{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+@media(max-width:520px){.s-end-act .s-btn{width:100%}}
+
+/* ===== the inquiry form, in the Suite voice ===== */
+body.st .cf-step legend{font:300 clamp(1.7rem,3.4vw,2.3rem)/1.15 var(--display)}
+body.st .cf-card span,body.st .cf-field input,body.st .cf-field textarea,body.st .cf-field select{font-family:var(--body);font-size:1.1rem}
+body.st .cf-card:has(input:checked) span{font-weight:500}
+body.st .cf-card:has(input:checked)::after{background:var(--ox)}
+body.st .cf-card:has(input:focus-visible),body.st .cf-field input:focus-visible,body.st .cf-field textarea:focus-visible{outline:2px solid var(--ox);outline-offset:2px}
+body.st .cf-prog .bar{height:2px;border-radius:0}
+body.st .cf-check{font-family:var(--body);font-size:1.05rem}
+body.st .cf-rev-group{background:var(--ivory)}
+body.st .cf-rev-head h3{font:400 1.3rem/1.2 var(--display)}
+body.st .cf-rev-group dl div,body.st .cf-consent,body.st .cf-hint{font-size:1.02rem}
+body.st .cf-thanks h2{font:300 clamp(1.9rem,3.6vw,2.5rem)/1.15 var(--display)}
+body.st .cf-test-strip{background:var(--ivory);color:var(--ink);border:1px solid var(--line);font-size:.98rem}
+body.st .cf-field>label.cf-check{font-family:var(--body);font-size:1.05rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink)}

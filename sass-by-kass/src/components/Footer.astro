@@ -1,88 +1,47 @@
 ---
-/** Footer.
- *  `editorial` (Rev 05 handoff): one compact navy band — small logo, the useful links (Reviews,
- *  Bridal inquiry), Instagram, and her text/email contacts. No repeated bio, no full menu.
- *  Otherwise the previous compact branded footer (pages not yet moved to the editorial look).
- *  Only supplied facts — no address or hours (none supplied). */
+/** Footer, the Suite direction: white, centred — her logo (black letters, red script), the
+ *  useful links, her coffee order (from her own "Meet your hairstylist" post) and one fine line
+ *  of small print. Only supplied facts: no address or hours (none supplied). */
 import Logo from './Logo.astro';
 import Arrow from './Arrow.astro';
-import { SITE, TEL, SMS, ext } from '../consts';
-import { FOOTER } from '../lib/content';
-interface Props { editorial?: boolean }
-const { editorial = false } = Astro.props;
+import { SITE, SMS, ext } from '../consts';
+import { COFFEE } from '../lib/content';
 const year = new Date().getUTCFullYear();
 ---
-{editorial ? (
-  <footer class="foot foot--ed">
-    <div class="fe-in">
-      <a class="fe-logo" href="/" aria-label={`${SITE.name} — home`}><Logo tone="dark" label={`${SITE.name} — ${SITE.tagline}`} /></a>
-      <nav class="fe-links" aria-label="Footer">
-        <a href={SITE.links.reviews}>Reviews</a>
-        <a href={SITE.bridal}>Bridal inquiry</a>
-        <a href={SITE.instagram.url} {...ext(SITE.instagram.url)}>Instagram <Arrow dir="out" class="fe-out" /></a>
-        <a href={SMS}>Text {SITE.phone}</a>
-        <a href={`mailto:${SITE.email}`}>Email</a>
-      </nav>
-    </div>
-    <p class="fe-bar">&copy; {year} {SITE.name} &middot; {SITE.tagline} &middot; {SITE.area.label}</p>
-  </footer>
-) : (
-  <footer class="foot foot--compact">
-    <div class="foot-in">
-      <div class="fc-grid">
-        <div class="fc-brand">
-          <a href="/" aria-label={`${SITE.name} — home`}><Logo tone="dark" class="foot-logo" label={`${SITE.name} — ${SITE.tagline}`} /></a>
-          <p>{FOOTER.line}</p>
-        </div>
-        <nav class="fc-col" aria-label="Footer">
-          <a href="/">Home</a>
-          {SITE.nav.map((n) => <a href={n.href} {...ext(n.href)}>{n.label}</a>)}
-          <a href={SITE.bridal}>Bridal inquiry</a>
-        </nav>
-        <div class="fc-col">
-          <a href={SITE.instagram.url} {...ext(SITE.instagram.url)}>Instagram {SITE.instagram.handle}</a>
-          <a href={SMS}>Text {SITE.phone}</a>
-          <a href={`mailto:${SITE.email}`} style="overflow-wrap:anywhere">{SITE.email}</a>
-        </div>
-      </div>
-      <div class="foot-bar">
-        <span>&copy; {year} {SITE.name}</span>
-        <span>{SITE.tagline} &middot; {SITE.area.label}</span>
-        <span><a href={TEL}>Call {SITE.phone}</a></span>
-      </div>
-    </div>
-  </footer>
-)}
+<footer class="sf">
+  <a class="sf-logo" href="/" aria-label={`${SITE.name} — home`}><Logo tone="ink" label={`${SITE.name} — ${SITE.tagline}`} /></a>
+  <nav class="sf-links" aria-label="Footer">
+    <a href={SITE.bridal}>Bridal inquiry</a>
+    <a href={SITE.links.bridalPage}>Bridal services</a>
+    <a href={SITE.links.portfolio}>Portfolio</a>
+    <a href={SITE.links.reviews}>Reviews</a>
+    <a href={SITE.booking} {...ext(SITE.booking)}>In-salon booking<Arrow dir="out" class="sf-out" /></a>
+  </nav>
+  <nav class="sf-links sf-links--2" aria-label="Contact">
+    <a href={SITE.instagram.url} {...ext(SITE.instagram.url)}>Instagram<Arrow dir="out" class="sf-out" /></a>
+    <a href={SMS}>Text {SITE.phone}</a>
+    <a href={`mailto:${SITE.email}`}>Email</a>
+  </nav>
+  <p class="sf-coffee"><b>Her coffee order</b><span>{COFFEE}</span></p>
+  <p class="sf-c">&copy; {year} {SITE.name} &middot; {SITE.tagline} &middot; {SITE.area.label}</p>
+</footer>
 <style>
-  .foot--compact .foot-in{padding-top:clamp(44px,5vw,64px)}
-  .fc-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr);gap:clamp(1.6rem,4vw,4rem);align-items:start;margin-bottom:clamp(1.8rem,3vw,2.6rem)}
-  .fc-brand :global(.foot-logo){display:block;width:min(200px,60%);height:auto;margin-bottom:1rem}
-  .fc-brand p{margin:0;font-family:var(--display);font-style:italic;font-size:1rem;line-height:1.55;max-width:26em;color:color-mix(in srgb,var(--ivory) 78%,transparent)}
-  .fc-col{display:grid;gap:.15rem}
-  .fc-col a{display:inline-flex;align-items:center;min-height:36px;font-family:var(--utility);font-size:.88rem;color:color-mix(in srgb,var(--ivory) 86%,transparent);transition:color .3s}
-  .fc-col a:hover,.fc-col a:focus-visible{color:var(--gold-lt)}
-  @media(max-width:819px){
-    .fc-grid{grid-template-columns:1fr 1fr}
-    .fc-brand{grid-column:1/-1}
-  }
-
-  /* ---- editorial footer (Rev 05.4): deep navy, centred, spaced capitals ---- */
-  .foot--ed{background:var(--leaf-deep);color:#fff;padding:60px 0 30px;border-top:0;text-align:center}
-  .fe-in{width:var(--ed-wrap);margin-inline:auto;display:flex;flex-direction:column;align-items:center;gap:30px}
-  .fe-logo{display:block;line-height:0}
-  .fe-logo :global(img){width:150px;height:auto}
-  .fe-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 34px}
-  .fe-links a{display:inline-flex;align-items:center;gap:.4em;min-height:40px;font-family:var(--utility);font-weight:500;font-size:.6875rem;letter-spacing:var(--track);text-transform:uppercase;color:rgba(255,255,255,.88);transition:color .3s}
-  .fe-links a:hover,.fe-links a:focus-visible{color:var(--sage)}
-  .fe-links :global(.fe-out){width:.8em;height:.8em}
-  .foot--ed a:focus-visible{outline-color:var(--sage)}
-  .fe-bar{width:var(--ed-wrap);margin:38px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-family:var(--utility);font-weight:400;font-size:.625rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-  @media(max-width:699px){
-    .foot--ed{padding:44px 0 26px}
-    .fe-in{gap:20px}
-    .fe-logo :global(img){width:124px}
-    .fe-links{gap:0 20px;max-width:330px}
-    .fe-links a{font-size:.625rem;letter-spacing:.16em;min-height:38px}
-    .fe-bar{margin-top:26px;font-size:.5625rem;letter-spacing:.14em;line-height:1.9}
+  .sf{background:#fff;padding:clamp(54px,7vw,88px) var(--g) 96px;text-align:center}
+  .sf-logo{display:block;line-height:0;width:170px;margin:0 auto 28px}
+  .sf-logo :global(img){width:100%;height:auto}
+  .sf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 34px}
+  .sf-links--2{margin-top:2px}
+  .sf-links a{display:inline-flex;align-items:center;min-height:40px;font:400 .66rem/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--ink);transition:color .3s}
+  .sf-links--2 a{color:var(--ink-2)}
+  .sf-links a:hover,.sf-links a:focus-visible{color:var(--ox)}
+  .sf-links :global(.sf-out){width:.9em;height:.9em;margin-left:.5em}
+  .sf-coffee{margin:30px auto 0;padding-top:28px;border-top:1px solid var(--line);max-width:620px}
+  .sf-coffee b{display:block;font:400 .6rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ink-2);margin-bottom:12px}
+  .sf-coffee span{font:italic 400 1.2rem/1.4 var(--body);color:var(--ink)}
+  .sf-c{font:400 .58rem/1.7 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2);margin-top:28px}
+  @media(max-width:720px){
+    .sf{padding-bottom:110px}
+    .sf-links{gap:0 22px;max-width:340px;margin-inline:auto}
+    .sf-links a{font-size:.6rem;letter-spacing:.22em;min-height:38px}
   }
 </style>

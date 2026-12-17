@@ -29,36 +29,32 @@ const jsonLd = [
   image="/media/reel-bride.jpg"
   jsonLd={jsonLd}>
 
-  <section class="cov br-cov">
-    <div class="cov-c">
-      <p class="cov-kick fade">Bridal Services &middot; {SITE.area.label}</p>
-      <h1 class="disp rv">Wedding hair, <span class="ital">made to last the whole day.</span></h1>
-      <p class="cov-sub rv" style="--d:.08s">For the bride and everyone getting ready with her — polished, timeless styles from the first look to the last dance.</p>
-      <div class="cov-cta fade" style="--d:.16s">
-        <a class="btn btn--solid" href={SITE.bridal}>Bridal inquiry</a>
-        <a class="tlk" href="#portfolio">See the bridal work</a>
-      </div>
+  <section class="bh" aria-labelledby="bhH">
+    <figure class="bh-ph"><Plate id="bride-veil" alt="A bride with a low, soft updo and a veil in the wind" sizes="(max-width:720px) 100vw, 46vw" widths={[480, 800, 1200]} loading="eager" fetchpriority="high" /></figure>
+    <div class="bh-cp">
+      <p class="s-caps bh-k">Bridal Services &middot; {SITE.area.label}</p>
+      <h1 id="bhH">Wedding hair, <em>made to last the whole day.</em></h1>
+      <p class="bh-sub">For the bride and everyone getting ready with her — polished, timeless styles from the first look to the last dance.</p>
+      <nav class="bh-links" aria-label="Next steps">
+        <a class="s-lnk" href={SITE.bridal}>Bridal Inquiry</a>
+        <a class="s-lnk" href="#portfolio">See the bridal work</a>
+      </nav>
     </div>
   </section>
 
   {bridal.map((s) => (
-    <section class="sec br-svc-sec" id={s.id} aria-labelledby={`${s.id}-h`}>
-      <div class="wrap br-svc">
-        <figure class="br-fig">
-          <div class="ph ph--framed rv-im br-ph"><Plate id={s.data.plate} alt="A bride with a low, soft updo and a veil in the wind" class="lv" sizes="(max-width:899px) 90vw, 46vw" /><i class="grain" aria-hidden="true"></i></div>
-          {s.data.film && <div class="br-film fade" style="--d:.2s"><Film film={MEDIA[s.data.film]} label="Reel" /></div>}
-        </figure>
-        <div class="br-copy">
-          <p class="caps-xs rv">What’s included</p>
-          <h2 class="rv" id={`${s.id}-h`} style="--d:.06s">{s.data.title}</h2>
-          <p class="br-sum rv" style="--d:.1s">{s.data.summary}</p>
-          {s.data.points.length > 0 && <ul class="br-inc rv" style="--d:.14s">{s.data.points.map((p) => <li>{p}</li>)}</ul>}
-          <div class="br-act fade" style="--d:.2s">
-            <a class="btn btn--solid" href={SITE.bridal}>Bridal inquiry</a>
-            <a class="tlk" href={SMS}>Text with a question</a>
-          </div>
+    <section class="bi2" id={s.id} aria-labelledby={`${s.id}-h`}>
+      <div class="bi2-cp s-rv">
+        <p class="s-caps">What’s included</p>
+        <h2 id={`${s.id}-h`}>{s.data.title}</h2>
+        <p class="bi2-sum">{s.data.summary}</p>
+        {s.data.points.length > 0 && <ol class="bi2-inc">{s.data.points.map((p, i) => <li><i>{['one', 'two', 'three', 'four', 'five'][i] ?? i + 1}</i><span>{p}</span></li>)}</ol>}
+        <div class="bi2-act">
+          <a class="s-btn s-btn--white" href={SITE.bridal}>Bridal inquiry</a>
+          <a class="s-lnk" href={SMS}>Text with a question</a>
         </div>
       </div>
+      {s.data.film && <div class="bi2-film"><Film film={MEDIA[s.data.film]} label="Reel" /></div>}
     </section>
   ))}
 
@@ -66,39 +62,69 @@ const jsonLd = [
 
   <MakeupRecs />
 
-  <section class="sec br-end">
-    <div class="wrap">
-      <div class="note-card rv">
-        <span class="caps">{READY.heading}</span>
-        <p class="note-copy">Tell Kass about the day in a short inquiry. She replies by email with availability, your contract and deposit details.</p>
-        <span class="note-rule" aria-hidden="true"></span>
-        <div class="note-act">
-          <a class="btn btn--solid" href={SITE.bridal}>Bridal inquiry</a>
-        </div>
-      </div>
+  <section class="be" aria-labelledby="beH">
+    <div class="be-in s-rv">
+      <p class="s-caps">Bridal inquiry</p>
+      <h2 id="beH">{READY.heading}</h2>
+      <p>Tell Kass about the day in a short inquiry. She replies by email with availability, your contract and deposit details.</p>
+      <a class="s-btn" href={SITE.bridal}>Bridal inquiry</a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .br-cov{padding-bottom:clamp(1.6rem,4vh,2.6rem)}
-  .br-cov h1{font-size:clamp(2.5rem,6vw,5rem);margin-bottom:clamp(1rem,2vh,1.4rem)}
-  .br-svc-sec{padding-top:clamp(2rem,4vw,3.4rem);padding-bottom:clamp(1rem,3vw,2.4rem)}
-  .br-svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(2.4rem,6vw,6rem);align-items:center;scroll-margin-top:90px}
-  .br-fig{margin:0;position:relative;padding-right:18%;padding-bottom:10%}
-  .br-ph{aspect-ratio:4/4.6}
-  .br-ph :global(img){object-position:50% 22%}
-  .br-film{position:absolute;right:0;bottom:0;width:38%;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-lg);outline:6px solid var(--ivory)}
-  .br-copy .caps-xs{display:block;margin-bottom:1.1rem}
-  .br-copy h2{font-size:clamp(2rem,3.4vw,3.2rem);line-height:1.08;margin:0 0 1.1rem}
-  .br-sum{max-width:30em;margin:0 0 1.3rem}
-  .br-inc{list-style:none;margin:0 0 clamp(1.4rem,2.6vw,2rem);padding:0;display:grid;gap:.45rem;max-width:30em}
-  .br-inc li{position:relative;padding-left:1.5rem;font-size:.95rem;color:var(--ink)}
-  .br-inc li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1px;background:var(--brass)}
-  .br-act{display:flex;align-items:center;gap:1.8rem;flex-wrap:wrap}
-  @media(max-width:899px){
-    .br-svc{grid-template-columns:1fr;row-gap:1.8rem}
-    .br-fig{width:min(520px,100%)}
-    .br-ph{aspect-ratio:4/4}
+  /* ===== hero: one wedding photograph, the page's promise, the next step ===== */
+  .bh{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:min(calc(100svh - 84px),760px)}
+  .bh-ph{position:relative;overflow:hidden;min-height:480px;margin:0;background:var(--linen)}
+  .bh-ph :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+  .bh-cp{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(34px,4vw,60px) var(--g)}
+  .bh-k{color:var(--ink-2);margin:0}
+  .bh h1{font:300 clamp(2.7rem,4.6vw,4.4rem)/1.05 var(--display);margin:22px 0 20px;max-width:13ch}
+  .bh h1 em{font-style:italic}
+  .bh-sub{max-width:34ch;color:var(--ink-2)}
+  .bh-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px clamp(22px,3vw,44px);margin-top:26px;padding-top:22px;border-top:1px solid var(--line);width:min(100%,560px)}
+
+  /* ===== what is included: the page's one black block, with her reel beside it ===== */
+  .bi2{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);background:var(--black);color:#fff;scroll-margin-top:84px}
+  .bi2-cp{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(48px,7vw,110px) var(--g)}
+  .bi2-cp .s-caps{opacity:.7;margin:0}
+  .bi2 h2{font:300 clamp(2.3rem,3.8vw,3.4rem)/1.1 var(--display);color:#fff;margin:22px 0 18px}
+  .bi2-sum{max-width:40ch;color:rgba(255,255,255,.84)}
+  .bi2-inc{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0;width:min(100%,520px)}
+  .bi2-inc li{display:grid;grid-template-columns:4.2rem 1fr;align-items:baseline;padding:14px 0;border-top:1px solid rgba(255,255,255,.2)}
+  .bi2-inc li:last-child{border-bottom:1px solid rgba(255,255,255,.2)}
+  .bi2-inc i{font:italic 300 1.25rem/1 var(--display);color:var(--ox-lt)}
+  .bi2-inc span{font:300 1.45rem/1.25 var(--display)}
+  .bi2-act{display:flex;align-items:center;gap:14px 30px;flex-wrap:wrap;margin-top:32px}
+  .bi2-act .s-lnk{color:#fff}
+  .bi2-act .s-lnk:hover,.bi2-act .s-lnk:focus-visible{color:var(--ox-lt)}
+  .bi2 a:focus-visible{outline-color:#fff}
+  .bi2-film{position:relative;min-height:560px}
+  .bi2-film :global(.film){position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+
+  /* ===== closing ===== */
+  .be{background:#fff;padding:clamp(64px,9vw,120px) var(--g);text-align:center}
+  .be-in{max-width:640px;margin:0 auto}
+  .be .s-caps{color:var(--ink-2);margin:0}
+  .be h2{font:300 clamp(2.4rem,4.4vw,3.8rem)/1.08 var(--display);margin:18px 0 16px}
+  .be p:not(.s-caps){color:var(--ink-2);max-width:40ch;margin:0 auto 30px}
+
+  @media(max-width:860px){
+    .bi2{grid-template-columns:1fr}
+    .bi2-film{min-height:0;aspect-ratio:4/5}
+  }
+  @media(max-width:720px){
+    .bh{grid-template-columns:1fr;min-height:0}
+    .bh-ph{min-height:0;aspect-ratio:5/4.6}
+    .bh-ph :global(img){object-position:50% 18%}
+    .bh-cp{padding:34px var(--g) 30px}
+    .bh-k{font-size:.58rem;letter-spacing:.26em}
+    .bh h1{font-size:clamp(2.3rem,10.6vw,2.9rem);margin:16px 0 14px}
+    .bh-links{margin-top:20px;padding-top:12px;gap:0 22px}
+    .bh-links .s-lnk{gap:10px;font-size:.58rem;letter-spacing:.24em}
+    .bh-links .s-lnk::before{width:26px}
+    .bi2-inc li{grid-template-columns:3.4rem 1fr}
+    .bi2-inc span{font-size:1.3rem}
+    .bi2-act .s-btn{width:100%}
   }
 </style>

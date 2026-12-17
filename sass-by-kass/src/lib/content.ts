@@ -18,20 +18,24 @@ export const HERO = {
   cue: 'Meet Kass',
 } as const;
 
+/** HOME introduction, the Suite direction (founder-approved, Dec 2026). Every fact is from her own
+ *  "Meet your hairstylist" post; the sentences around them are a draft until Kass sends her own
+ *  About Me — replace the text here and nothing else changes. */
 export const INTRO = {
   eyebrow: 'About Kass',
-  /** Rev 05 home kicker (handoff mockup), confirmed facts only: her tagline + the state on record. */
-  kicker: 'Bridal & hair artistry · Massachusetts',
+  kicker: 'Meet your hairstylist',
   heading: ['Hi, I’m', 'Kass.'],
-  lead: 'I’m Kassandra — Kass to everyone who sits in my chair — a Massachusetts hair artist who lives for wedding mornings.',
+  lead: 'A Massachusetts hairstylist, a follower of Christ, a wife and a mama.',
   sentences: [
-    'Bridal is my heart: polished, timeless hair that still looks perfect at the last dance, for the bride and everyone getting ready with her.',
-    'In the salon I do hand-tied extensions and dimensional color — hair that looks expensive and grows out softly.',
-    'Fair warning: I’m a talker. Come for the hair, stay for the chat.',
+    'Behind the chair I specialize in lived-in color, hand-tied extensions and bridal hair. Away from it you’ll find me at hot pilates, on a beach for a good sunset, or watching Bravo with pizza and something sweet.',
+    'Fair warning: I’m a yapper.',
   ],
   values: ['Bridal', 'Extensions', 'Color'],
   caption: 'Kassandra · Sass by Kass',
 } as const;
+
+/** Her coffee order, exactly as on her "Meet your hairstylist" post (shown in the footer). */
+export const COFFEE = 'Iced decaf oatmilk · 1 pump sugar · 2 pumps almond · 2 pumps coconut ;)';
 
 /** The two destinations — the homepage's primary choice, directly under her introduction. */
 export const PATHS = [

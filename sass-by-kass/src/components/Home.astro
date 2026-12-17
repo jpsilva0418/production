@@ -1,188 +1,197 @@
 ---
-/** HOME — Rev 05, light editorial direction (Dec 2026 handoff; PDF pp. 4–5 are the visual target).
- *  Kass's words are the brief: "my picture and then a bio of me… then just two links under it" —
- *  "bridal services… and then in salon services" (Nov 24) — "my photo to the left and then the
- *  about me to the right of it" (Dec 1).
- *  Order is locked: portrait LEFT + her whole About Me RIGHT → exactly two equal service links under
- *  the entire intro (Bridal Services → /bridal on-site; In-Salon Services → her GlossGenius page,
- *  direct) → one short gallery strip (WorkCarousel variant="strip") → compact footer (layout).
- *  Photo-left / bio-right holds on phones down to 375px; below that it stacks. The bio is never
- *  clipped or shrunk below 14px — a longer final bio simply makes the page a little taller.
- *  BIOGRAPHY: temporary text until Kass sends hers — replace INTRO in src/lib/content.ts. */
+/** HOME — the Suite direction (founder-approved direction 5, Dec 2026).
+ *  Kass's words are still the brief: "my picture and then a bio of me… then just two links under
+ *  it" — "bridal services… and then in salon services" (Nov 24) — "my photo to the left and then
+ *  the about me to the right of it" (Dec 1).
+ *  Order: her photograph LEFT, her About Me RIGHT, exactly two service links under it (Bridal
+ *  Services → /bridal on-site; In-Salon Services → her GlossGenius page) → one review in large
+ *  print → a wedding photograph beside the one black block → the four portfolio groups as photo
+ *  cards → three wedding-day photographs edge to edge → a second review. Photo-left / words-right
+ *  holds on phones. BIOGRAPHY: a draft from her own post until Kass sends hers (INTRO in
+ *  src/lib/content.ts). Reviews are word for word (HOME_QUOTES, checked at build time). */
 import Plate from './Plate.astro';
-import WorkCarousel from './WorkCarousel.astro';
 import Arrow from './Arrow.astro';
-import { SITE, ext, INTRO, MEDIA, PATHS, HOME_QUOTES } from '../lib/content';
+import { SITE, ext, INTRO, MEDIA, PATHS, HOME_QUOTES, PORTFOLIO } from '../lib/content';
+const [q1, , q3] = HOME_QUOTES;
+const CARDS = [
+  { id: 'bridal', plate: 'bride-veil', alt: 'A bride with a low, soft updo and a veil in the wind' },
+  { id: 'getting-ready', plate: 'bride-mother', alt: 'A bride and her mother getting ready, soft updos' },
+  { id: 'occasions', plate: 'boat', alt: 'A couple on a boat; her hair in a soft half-up style' },
+  { id: 'salon', plate: 'glam-blonde', alt: 'Bright blonde glam waves with a deep side part' },
+].map((c) => ({ ...c, title: PORTFOLIO.find((g) => g.id === c.id)!.title }));
+const body = INTRO.sentences.slice(0, -1).join(' ');
+const last = INTRO.sentences[INTRO.sentences.length - 1];
 ---
-<section class="hm" aria-labelledby="hmH1">
-  <div class="hm-in">
-    <div class="hm-grid">
-      <figure class="hm-fig">
-        <div class="hm-portrait"><Plate id={MEDIA.plates.portrait} alt="Kassandra Ortiz of Sass by Kass, a Massachusetts bridal hair stylist, in a black blazer" sizes="(max-width:374px) 220px, (max-width:899px) 34vw, 390px" widths={[280, 420, 780]} loading="eager" fetchpriority="high" /></div>
-      </figure>
-      <div class="hm-copy">
-        <p class="hm-k">{INTRO.kicker}</p>
-        <h1 class="hm-h" id="hmH1">{INTRO.heading[0]} {INTRO.heading[1]}<span class="sr-only"> — {SITE.name}, bridal &amp; hair artist in {SITE.area.label}</span></h1>
-        <p class="hm-lead">{INTRO.lead}</p>
-        {INTRO.sentences.map((s, i) => <p class:list={['hm-s', { 'hm-s--last': i === INTRO.sentences.length - 1 }]}>{s}</p>)}
-      </div>
+<section class="hr" aria-labelledby="hrH">
+  <figure class="hr-ph"><Plate id={MEDIA.plates.portrait} alt="Kassandra of Sass by Kass, a Massachusetts hairstylist, in a black blazer" sizes="(max-width:720px) 46vw, 46vw" widths={[420, 720, 941]} loading="eager" fetchpriority="high" /></figure>
+  <div class="hr-cp">
+    <div class="hr-head">
+      <p class="hr-k s-caps">{INTRO.kicker}</p>
+      <h1 id="hrH">{INTRO.heading[0]} <em>{INTRO.heading[1]}</em><span class="sr-only"> — {SITE.name}, bridal &amp; hair artist in {SITE.area.label}</span></h1>
+      <p class="hr-lead">{INTRO.lead}</p>
     </div>
-    <nav class="hm-links" aria-label="Services">
-      {PATHS.map((p) => {
-        const out = p.href.startsWith('http');
-        return (
-          <a class:list={['hm-path', `hm-path--${p.key}`]} href={p.href} {...ext(p.href)}>
-            <span>{p.title}</span>
-            <Arrow dir={out ? 'out' : 'right'} class="hm-path-i" />
-            {out && <span class="sr-only"> — book on GlossGenius</span>}
-          </a>
-        );
-      })}
-    </nav>
+    <div class="hr-rest">
+      <p class="hr-body">{body}<i>{last}</i></p>
+      <nav class="hr-links" aria-label="Services">
+        {PATHS.map((p) => {
+          const out = p.href.startsWith('http');
+          return <a class="s-lnk" href={p.href} {...ext(p.href)}>{p.title}{out && <><Arrow dir="out" /><span class="sr-only"> — book on GlossGenius</span></>}</a>;
+        })}
+      </nav>
+    </div>
   </div>
 </section>
-<WorkCarousel variant="strip" />
 
-<!-- kind words: one exact sentence from each of her four reviews, shown one at a time -->
-<section class="hq" aria-labelledby="hqH">
-  <div class="hq-in">
-    <h2 class="hq-k" id="hqH">Kind words</h2>
-    <div class="hq-stage" id="hqStage">
-      {HOME_QUOTES.map((q, i) => (
-        <figure class:list={['hq-slide', { 'is-on': i === 0 }]} id={`hq${i}`} aria-hidden={i === 0 ? undefined : 'true'}>
-          <span class="hq-m" aria-hidden="true">“</span>
-          <blockquote class="hq-q"><p>{q.quote}</p></blockquote>
-          <figcaption class="hq-c">From “{q.from}”</figcaption>
-        </figure>
+<section class="qt" aria-label="A review">
+  <figure class="qt-in s-rv">
+    <blockquote><p>&ldquo;&thinsp;{q1.quote}&thinsp;&rdquo;</p></blockquote>
+    <figcaption>&mdash; From &ldquo;{q1.from}&rdquo;</figcaption>
+  </figure>
+</section>
+
+<section class="sp" aria-labelledby="spH">
+  <div class="sp-im"><Plate id="autumn-lookback" alt="A bride in a beaded gown looking back, polished waves" sizes="(max-width:720px) 100vw, 50vw" widths={[480, 800, 1200]} /></div>
+  <div class="sp-bk s-rv">
+    <p class="s-caps">Bridal</p>
+    <h2 id="spH">Wedding hair, built to last.</h2>
+    <p>Polished, timeless and built to last from the first look to the last dance. For the bride, her mother and her party, everyone camera-ready on time.</p>
+    <a class="s-lnk" href={SITE.links.bridalPage}>Bridal Services</a>
+  </div>
+</section>
+
+<section class="wk" aria-labelledby="wkH">
+  <div class="wk-in">
+    <div class="s-rv">
+      <h2 id="wkH">The work, from the chair to the last dance</h2>
+      <p class="wk-sub">Wedding mornings, nights out and everyday color. Tap any one to see more.</p>
+    </div>
+    <div class="wk-cards">
+      {CARDS.map((c, i) => (
+        <a class="wk-cd s-rv" href={`${SITE.links.portfolio}#${c.id}`} style={`--d:${(i * 0.08).toFixed(2)}s`}>
+          <Plate id={c.plate} alt={c.alt} sizes="(max-width:860px) 46vw, 24vw" widths={[360, 480, 800]} />
+          <span><b>{c.title}</b><small>Portfolio</small></span>
+        </a>
       ))}
     </div>
-    <div class="hq-nav" role="group" aria-label="Choose a quote">
-      {HOME_QUOTES.map((_, i) => <button type="button" class="hq-dot" data-i={i} aria-controls={`hq${i}`} aria-current={i === 0 ? 'true' : undefined} aria-label={`Quote ${i + 1} of ${HOME_QUOTES.length}`}>{String(i + 1).padStart(2, '0')}</button>)}
-    </div>
-    <a class="hq-more" href={SITE.links.reviews}>Read all four reviews <Arrow /></a>
+    <a class="s-lnk" href={SITE.links.portfolio}>View portfolio</a>
   </div>
 </section>
 
-<script>
-  /* one quote at a time, a slow crossfade every 7s; stops while hovered or focused, when the tab
-     is hidden, and never runs under reduced motion. The numbers let anyone pick a quote. */
-  const stage = document.getElementById('hqStage');
-  if (stage) {
-    const slides = Array.from(stage.querySelectorAll<HTMLElement>('.hq-slide'));
-    const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('.hq-dot'));
-    const box = stage.closest('.hq') as HTMLElement;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let at = 0, held = false;
-    const show = (n: number) => {
-      at = (n + slides.length) % slides.length;
-      slides.forEach((s, i) => { s.classList.toggle('is-on', i === at); if (i === at) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
-      dots.forEach((d, i) => { if (i === at) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
-    };
-    dots.forEach((d) => d.addEventListener('click', () => { show(+d.dataset.i!); last = performance.now(); }));
-    box.addEventListener('pointerenter', (e) => { if ((e as PointerEvent).pointerType === 'mouse') held = true; });
-    box.addEventListener('pointerleave', () => { held = false; });
-    box.addEventListener('focusin', () => { held = true; });
-    box.addEventListener('focusout', () => { held = false; });
-    let last = performance.now();
-    if (!reduced) setInterval(() => {
-      const now = performance.now();
-      if (held || document.hidden) { last = now; return; }
-      if (now - last >= 7000) { show(at + 1); last = now; }
-    }, 500);
-  }
-</script>
+<div class="wd" role="group" aria-label="More from wedding days">
+  <div class="wd-a"><Plate id="prosecco" alt="A bride and bridesmaids getting ready, slicked ponytails and buns" sizes="(max-width:720px) 50vw, 34vw" widths={[360, 480, 800]} /></div>
+  <div class="wd-b"><Plate id="first-dance" alt="The first dance under a white tent" sizes="(max-width:720px) 50vw, 34vw" widths={[360, 480, 800]} /></div>
+  <div class="wd-c"><Plate id="bridesmaids" alt="A bride and six bridesmaids in pale yellow" sizes="34vw" widths={[360, 480, 800]} /></div>
+</div>
+
+<section class="qt" aria-label="A review">
+  <figure class="qt-in s-rv">
+    <blockquote><p>&ldquo;&thinsp;{q3.quote}&thinsp;&rdquo;</p></blockquote>
+    <figcaption>&mdash; From &ldquo;{q3.from}&rdquo;</figcaption>
+    <a class="s-lnk" href={SITE.links.reviews}>Read the reviews</a>
+  </figure>
+</section>
 
 <style>
-  /* ===== Rev 05.4 quiet luxury. Intro: portrait LEFT · About Me RIGHT, on a soft beige ground ===== */
-  .hm{background:var(--linen);padding:84px 0 76px}
-  .hm-in{width:var(--ed-wrap);max-width:1040px;margin-inline:auto}
-  .hm-grid{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);column-gap:clamp(44px,7vw,96px);align-items:center}
-  .hm-fig{margin:0;position:relative;padding:14px 0 0 14px}
-  /* one fine powder-blue frame, offset — the only ornament */
-  .hm-fig::before{content:"";position:absolute;left:0;top:0;right:14px;bottom:14px;border:1px solid var(--sage)}
-  .hm-portrait{position:relative;aspect-ratio:390/470;overflow:hidden;background:var(--rule-light)}
-  .hm-portrait :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-  .hm-k{display:flex;align-items:center;gap:14px;font-family:var(--utility);font-weight:500;font-size:.6875rem;line-height:1.5;letter-spacing:var(--track);text-transform:uppercase;color:var(--brass);margin:0 0 22px}
-  .hm-k::before{content:"";flex:none;width:36px;height:1px;background:var(--sage)}
-  .hm-h{font-family:var(--display);font-weight:400;font-size:clamp(3.4rem,5vw,4.75rem);line-height:1;letter-spacing:-.02em;color:var(--ink);margin:0 0 24px}
-  .hm-lead{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,1.8vw,1.55rem);line-height:1.4;letter-spacing:-.005em;color:var(--ink);margin:0 0 22px;max-width:30em}
-  .hm-s{font-family:var(--utility);font-weight:300;font-size:1rem;line-height:1.85;color:var(--ink-soft);margin:0 0 12px;max-width:46ch}
-  .hm-s--last{margin:22px 0 0;font-family:var(--display);font-size:1.15rem;line-height:1.45;color:var(--leaf)}
-
-  /* ===== the two links: quiet, spaced capitals ===== */
-  .hm-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:52px}
-  .hm-path{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 26px;border:1px solid var(--leaf);
-    font-family:var(--utility);font-weight:500;font-size:.75rem;line-height:1.2;letter-spacing:var(--track);text-transform:uppercase;transition:background .4s,color .4s,border-color .4s}
-  .hm-path--bridal{background:var(--leaf);color:#fff}
-  .hm-path--salon{background:transparent;color:var(--leaf)}
-  .hm-path--bridal:hover,.hm-path--bridal:focus-visible{background:var(--leaf-deep);border-color:var(--leaf-deep)}
-  .hm-path--salon:hover,.hm-path--salon:focus-visible{background:var(--leaf);color:#fff}
-  .hm-path :global(.hm-path-i){width:16px;height:16px;transition:transform .4s}
-  .hm-path--bridal:hover :global(.hm-path-i){transform:translateX(4px)}
-  .hm-path--salon:hover :global(.hm-path-i){transform:translate(2px,-2px)}
-
-  /* ===== kind words: one quote at a time, centred, lots of air ===== */
-  .hq{background:var(--ivory);padding:104px 0 96px;text-align:center;border-top:1px solid var(--rule-light)}
-  .hq-in{width:var(--ed-wrap);max-width:880px;margin-inline:auto}
-  .hq-k{display:flex;align-items:center;justify-content:center;gap:18px;font-family:var(--utility);font-weight:500;font-size:.6875rem;line-height:1.5;letter-spacing:var(--track);text-transform:uppercase;color:var(--brass);margin:0}
-  .hq-k::before,.hq-k::after{content:"";width:44px;height:1px;background:var(--sage)}
-  .hq-stage{display:grid;margin-top:34px}
-  .hq-slide{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 0s linear 1s}
-  .hq-slide.is-on{opacity:1;visibility:visible;transition:opacity 1s ease .15s,visibility 0s}
-  .hq-m{display:block;font-family:var(--display);font-size:4.6rem;line-height:1;height:44px;color:var(--sage)}
-  .hq-q{margin:0}
-  .hq-q p{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,3.3vw,2.65rem);line-height:1.24;letter-spacing:-.015em;color:var(--ink);margin:0 auto;max-width:24ch;text-wrap:balance}
-  .hq-c{margin-top:26px;font-family:var(--utility);font-weight:500;font-size:.6875rem;letter-spacing:var(--track);text-transform:uppercase;color:var(--brass)}
-  .hq-nav{display:flex;justify-content:center;gap:4px;margin-top:34px}
-  .hq-dot{position:relative;width:44px;height:44px;border:0;background:none;cursor:pointer;font-family:var(--utility);font-weight:400;font-size:.6875rem;letter-spacing:.12em;color:#9AA2B0;transition:color .3s}
-  .hq-dot::after{content:"";position:absolute;left:50%;bottom:9px;width:0;height:1px;background:var(--ink);transform:translateX(-50%);transition:width .4s}
-  .hq-dot[aria-current="true"]{color:var(--ink)}
-  .hq-dot[aria-current="true"]::after{width:18px}
-  .hq-dot:hover{color:var(--ink)}
-  .hq-more{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 0 6px;border-bottom:1px solid var(--ink);font-family:var(--utility);font-weight:500;font-size:.6875rem;letter-spacing:var(--track);text-transform:uppercase;color:var(--ink)}
-  .hq-more:hover{color:var(--leaf);border-color:var(--leaf)}
-  /* without JavaScript every quote is simply listed */
-  :global(html:not(.js)) .hq-slide{grid-area:auto;opacity:1;visibility:visible;margin-bottom:36px}
-  :global(html:not(.js)) .hq-nav{display:none}
-
-  /* ===== tablet ===== */
-  @media(max-width:899px){
-    .hm{padding:52px 0 48px}
-    .hm-grid{grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);column-gap:32px;align-items:start}
+  /* ===== hero: her picture, her words, the two links ===== */
+  .hr{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:min(calc(100svh - 84px),800px)}
+  .hr-ph{position:relative;overflow:hidden;min-height:520px;margin:0;background:#DAD5CE}
+  .hr-ph :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+  .hr-cp{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(30px,4vw,60px) var(--g)}
+  .hr-head,.hr-rest{display:flex;flex-direction:column;align-items:center;width:100%}
+  .hr-k{color:var(--ink-2);margin:0}
+  .hr h1{font:300 clamp(3.4rem,5.6vw,5.2rem)/1.02 var(--display);letter-spacing:-.01em;margin:22px 0 20px}
+  .hr h1 em{font-style:italic}
+  .hr-lead{font:300 clamp(1.5rem,2.2vw,1.95rem)/1.26 var(--display);max-width:22ch;text-wrap:balance;color:var(--ink)}
+  .hr-body{max-width:36ch;color:var(--ink-2);margin-top:18px}
+  .hr-body i{display:block;color:var(--ox);margin-top:.35em}
+  .hr-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px clamp(22px,3vw,44px);margin-top:26px;padding-top:22px;border-top:1px solid var(--line);width:min(100%,560px)}
+  @media(prefers-reduced-motion:no-preference){
+    :global(html.js) .hr-ph :global(img){animation:hrFade 1.3s var(--ease2) both}
+    :global(html.js) .hr-head>*,:global(html.js) .hr-rest>*{animation:hrUp 1s var(--ease2) both}
+    :global(html.js) .hr-head>:nth-child(1){animation-delay:.2s}
+    :global(html.js) .hr-head>:nth-child(2){animation-delay:.32s}
+    :global(html.js) .hr-head>:nth-child(3){animation-delay:.44s}
+    :global(html.js) .hr-rest>:nth-child(1){animation-delay:.56s}
+    :global(html.js) .hr-rest>:nth-child(2){animation-delay:.68s}
   }
+  @keyframes hrFade{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+  @keyframes hrUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
-  /* ===== phones: photo left · bio right ===== */
-  @media(max-width:699px){
-    .hm{padding:30px 0 34px}
-    .hm-grid{grid-template-columns:clamp(118px,34vw,140px) minmax(0,1fr);column-gap:16px}
-    .hm-fig{padding:6px 0 0 6px;margin-top:2px}
-    .hm-fig::before{right:6px;bottom:6px}
-    .hm-portrait{aspect-ratio:2.85/4.6}
-    .hm-k{gap:8px;font-size:.5625rem;letter-spacing:.18em;margin-bottom:10px}
-    .hm-k::before{width:16px}
-    .hm-h{font-size:clamp(2.1rem,9.4vw,2.6rem);margin-bottom:10px}
-    .hm-lead{font-size:1.08rem;line-height:1.36;margin-bottom:12px}
-    .hm-s{font-weight:400;font-size:.8125rem;line-height:1.68;margin-bottom:8px}
-    .hm-s--last{margin-top:12px;font-size:.98rem}
-    .hm-links{gap:10px;margin-top:28px}
-    .hm-path{min-height:50px;padding:0 13px;gap:6px;font-size:.59rem;letter-spacing:.14em;white-space:nowrap}
-    .hm-path :global(.hm-path-i){width:13px;height:13px}
-    .hq{padding:64px 0 60px}
-    .hq-k{gap:12px}
-    .hq-k::before,.hq-k::after{width:28px}
-    .hq-stage{margin-top:22px}
-    .hq-m{font-size:3.6rem;height:34px}
-    .hq-q p{font-size:clamp(1.45rem,6.4vw,1.75rem);max-width:20ch}
-    .hq-c{margin-top:18px;font-size:.625rem;letter-spacing:.18em}
-    .hq-nav{margin-top:22px}
-    .hq-more{font-size:.625rem;letter-spacing:.18em;margin-top:14px}
+  /* ===== a review, on its own ===== */
+  .qt{padding:clamp(64px,9vw,128px) var(--g);text-align:center}
+  .qt-in{max-width:880px;margin:0 auto}
+  .qt blockquote{margin:0}
+  .qt blockquote p{font:300 clamp(1.9rem,3.7vw,3.2rem)/1.22 var(--display);text-wrap:balance;color:var(--ink)}
+  .qt figcaption{font:italic 400 1.3rem/1.3 var(--body);margin-top:clamp(26px,3.4vw,44px);color:var(--ink)}
+  .qt .s-lnk{margin-top:26px}
+
+  /* ===== photograph + the one black block ===== */
+  .sp{display:grid;grid-template-columns:1fr 1fr}
+  .sp-im{position:relative;overflow:hidden;min-height:clamp(420px,52vw,760px)}
+  .sp-im :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .sp-bk{background:var(--black);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(44px,7vw,110px) var(--g)}
+  .sp-bk .s-caps{opacity:.7;margin:0}
+  .sp-bk h2{font:300 clamp(2.2rem,3.8vw,3.4rem)/1.1 var(--display);color:#fff;margin:22px 0;max-width:16ch}
+  .sp-bk p:not(.s-caps){max-width:38ch;color:rgba(255,255,255,.84)}
+  .sp-bk .s-lnk{margin-top:26px;color:#fff}
+  .sp-bk .s-lnk:hover,.sp-bk .s-lnk:focus-visible{color:var(--ox-lt)}
+  .sp-bk a:focus-visible{outline-color:#fff}
+
+  /* ===== the work, as cards ===== */
+  .wk{background:#fff;padding:clamp(60px,8vw,112px) var(--g)}
+  .wk-in{max-width:1320px;margin:0 auto}
+  .wk h2{font:300 clamp(2.2rem,4vw,3.5rem)/1.1 var(--display);max-width:20ch}
+  .wk-sub{color:var(--ink-2);max-width:44ch;margin-top:16px}
+  .wk-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);margin-top:clamp(30px,4vw,52px)}
+  .wk-cd{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;color:#fff;background:var(--ivory)}
+  .wk-cd :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease2)}
+  .wk-cd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,18,0) 46%,rgba(20,17,18,.72) 100%)}
+  .wk-cd:hover :global(img),.wk-cd:focus-visible :global(img){transform:scale(1.05)}
+  .wk-cd span{position:absolute;left:clamp(14px,1.6vw,24px);right:14px;bottom:clamp(14px,1.6vw,22px);z-index:1}
+  .wk-cd b{display:block;font:400 clamp(1.5rem,2.2vw,2rem)/1.05 var(--display)}
+  .wk-cd small{display:block;font:400 .66rem/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-top:9px;opacity:.9}
+  .wk .s-lnk{margin-top:30px}
+
+  /* ===== three photographs, edge to edge ===== */
+  .wd{display:grid;grid-template-columns:repeat(3,1fr)}
+  .wd div{position:relative;aspect-ratio:4/5;overflow:hidden}
+  .wd :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+  @media(min-width:861px) and (max-height:820px){
+    .hr{min-height:calc(100svh - 68px)}
+    .hr-ph{min-height:440px}
+    .hr h1{font-size:3.6rem;margin:14px 0}
+    .hr-lead{font-size:1.45rem}
+    .hr-body{font-size:1.08rem;margin-top:12px}
+    .hr-links{margin-top:16px;padding-top:14px}
   }
-  /* below 375px: stack — portrait centred, bio full width, links stay side by side */
-  @media(max-width:374px){
-    .hm-grid{grid-template-columns:minmax(0,1fr);row-gap:20px}
-    .hm-fig{width:min(220px,70%);margin:0 auto}
-    .hm-portrait{aspect-ratio:4/4.6}
-    .hm-s{font-size:.875rem}
-    .hm-path{font-size:.55rem;letter-spacing:.1em;padding:0 10px}
+  @media(max-width:860px){
+    .wk-cards{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:720px){
+    .hr{grid-template-columns:44% minmax(0,1fr);grid-template-areas:"ph head" "rest rest";min-height:0;font-size:1.1rem}
+    .hr-ph{grid-area:ph;min-height:0;aspect-ratio:10/15.4}
+    /* on phones the panel is small, so the photograph is drawn larger and shows her from the hair down to the hem */
+    .hr-ph :global(img){inset:auto;left:-29%;top:-5%;width:158%;max-width:none;height:auto;object-fit:fill}
+    .hr-cp{display:contents}
+    .hr-head{grid-area:head;align-self:center;padding:10px var(--g) 10px 18px;width:auto}
+    .hr-rest{grid-area:rest;padding:22px var(--g) 8px;text-align:center;width:auto}
+    .hr-k{font-size:.56rem;letter-spacing:.24em;line-height:1.5}
+    .hr h1{font-size:clamp(2.5rem,12.4vw,3.3rem);margin:12px 0}
+    .hr-lead{font-size:clamp(1.14rem,5.2vw,1.4rem);max-width:none;text-wrap:pretty}
+    .hr-body{max-width:none;margin:0 auto;line-height:1.62}
+    .hr-links{margin:20px auto 0;padding-top:12px;gap:0 22px}
+    .hr-links .s-lnk{gap:10px;font-size:.56rem;letter-spacing:.24em}
+    .hr-links .s-lnk::before{width:26px}
+    .sp{grid-template-columns:1fr}
+    .sp-im{min-height:0;aspect-ratio:1/1}
+    .wd{grid-template-columns:1fr 1fr}
+    .wd-c{display:none}
+  }
+  @media(max-width:360px){
+    .hr-links{gap:0 18px}
+    .hr-links .s-lnk::before{display:none}
+    .hr-links .s-lnk{letter-spacing:.14em}
+    .hr-rest{padding-top:16px}
   }
 </style>

@@ -1,23 +1,25 @@
 ---
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/fraunces/wght-italic.css';
-import '@fontsource-variable/figtree';
-/* Rev 05 light editorial direction (body.ed), founder's type direction (Dec 2026): a tight,
-   high-contrast editorial display serif (Gilda Display) + a geometric sans for text and spaced capital labels (Jost), Rev 05.4 */
-import '@fontsource/gilda-display/latin-400.css';
-import '@fontsource/jost/latin-300.css';
-import '@fontsource/jost/latin-400.css';
-import '@fontsource/jost/latin-500.css';
+/* The Suite (founder-approved direction, Dec 2026): Cormorant for display, EB Garamond for text,
+   Montserrat for the small spaced capital labels. Self-hosted through @fontsource. */
+import '@fontsource/cormorant/latin-300.css';
+import '@fontsource/cormorant/latin-300-italic.css';
+import '@fontsource/cormorant/latin-400.css';
+import '@fontsource/cormorant/latin-400-italic.css';
+import '@fontsource/eb-garamond/latin-400.css';
+import '@fontsource/eb-garamond/latin-400-italic.css';
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-500.css';
 import '../styles/tokens.css';
 import '../styles/palettes.css';
 import '../styles/system.css';
 import '../styles/editorial.css';
+import '../styles/suite.css';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ScrollToTop from '../components/ScrollToTop.astro';
 import PaletteBar from '../components/PaletteBar.astro';
-import Intro from '../components/Intro.astro';
+import { SITE } from '../consts';
 import { businessJsonLd } from '../lib/seo';
 import type { SeoInput } from '../lib/seo';
 import { DEFAULT_PALETTE, LOCKED_PALETTE, type PaletteId } from '../lib/palette';
@@ -35,7 +37,9 @@ interface Props extends SeoInput {
   /** Rev 05 light editorial direction: body.ed tokens, sticky plaster header, compact navy footer. */
   editorial?: boolean;
 }
-const { jsonLd, headerLight = false, headerPrologue = false, palette, bodyClass, preload = [], intro = false, editorial = false, ...seo } = Astro.props;
+/* Every page is in the Suite direction now; the older `editorial`, `intro`, `headerLight` and
+ * `headerPrologue` props are accepted and ignored so existing pages keep compiling. */
+const { jsonLd, palette, bodyClass, preload = [], intro: _i, editorial: _e, headerLight: _l, headerPrologue: _p, ...seo } = Astro.props;
 const ld = jsonLd ?? businessJsonLd();
 /* file-format builds report /bridal.html and /index.html; normalise to /bridal and / */
 const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
@@ -51,25 +55,17 @@ const paletteScript = locked ? '' : palette
 <html lang="en">
   <head>
     <BaseHead {...seo} />
-    {preload.length ? preload.map((href) => <link rel="preload" as="image" href={href} fetchpriority="high" />) : <link rel="preload" as="image" href="/brand/sbk-logo-light-sm.webp" type="image/webp" fetchpriority="high" />}
+    {preload.map((href) => <link rel="preload" as="image" href={href} fetchpriority="high" />)}
     <script is:inline>document.documentElement.classList.add('js')</script>
-    {intro && <script is:inline>
-      /* Entrance gate: runs before the body is parsed, so the first paint is already the entrance's
-         opening frame. Once per session, never under reduced motion. Failsafe: if the entrance has not
-         started within 2.5 s, the class is removed and the page shows normally. */
-      (function(){try{var d=document.documentElement;if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
-        if(sessionStorage.getItem('sbk-intro-v5'))return;sessionStorage.setItem('sbk-intro-v5','1');d.classList.add('sbk-intro');
-        setTimeout(function(){if(!d.classList.contains('sbk-intro-run'))d.classList.remove('sbk-intro');},2500);}catch(e){}})();
-    </script>}
     <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
-  <body class:list={[`pal-${initial}`, { ed: editorial }, bodyClass]}>
+  <body class:list={[`pal-${initial}`, 'ed', 'st', bodyClass]}>
     {paletteScript && <script is:inline set:html={paletteScript} />}
-    {intro && <Intro editorial={editorial} />}
     <a href="#main" class="skip-link">Skip to content</a>
-    <Header light={headerLight} prologue={headerPrologue} current={current} editorial={editorial} />
+    <Header current={current} />
     <main id="main"><slot /></main>
-    <Footer editorial={editorial} />
+    <Footer />
+    {current !== SITE.bridal && <a class="s-tab" id="sTab" href={SITE.bridal}>Bridal Inquiry</a>}
     <ScrollToTop />
     <PaletteBar />
     <!-- Informational demo badge: this is a design demo, never the live site. -->
@@ -139,6 +135,15 @@ const paletteScript = locked ? '' : palette
         frame();
       }
 
+      /* ---- corner inquiry tab: on phones it slides in once the visitor is past the introduction ---- */
+      const tab = document.getElementById('sTab');
+      if (tab) {
+        let tabTick = false;
+        const setTab = () => { tabTick = false; tab.classList.toggle('on', scrollY > innerHeight * 0.55); };
+        addEventListener('scroll', () => { if (!tabTick) { tabTick = true; requestAnimationFrame(setTab); } }, { passive: true });
+        setTab();
+      }
+
       /* ---- stagger helper ---- */
       document.querySelectorAll('[data-stag]').forEach((s) => {
         const step = parseFloat(s.getAttribute('data-stag') ?? '') || 0.08;
@@ -146,7 +151,7 @@ const paletteScript = locked ? '' : palette
       });
 
       /* ---- reveals ---- */
-      const toReveal = document.querySelectorAll('.rv,.rv-im,.fade,.sheen');
+      const toReveal = document.querySelectorAll('.rv,.rv-im,.fade,.sheen,.s-rv');
       if (reduced || !('IntersectionObserver' in window)) {
         toReveal.forEach((el) => el.classList.add('in'));
       } else {

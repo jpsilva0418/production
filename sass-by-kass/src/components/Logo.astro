@@ -7,13 +7,18 @@
  *               re-inked navy #243B59 and the script knocked out in plaster where it crosses
  *               them (sbk-logo-navy*.webp, derived from sbk-logo-light.webp; no letterform
  *               changes). `md` falls back to `sm` for this tone.
+ *   · `ink`   — the Suite direction (Dec 2026): the same artwork with the letters re-inked black
+ *               and the script in the red of her jacket (sbk-logo-ink*.webp; colour only, no
+ *               letterform changes).
  *  Every placement goes through this one component, so her original SVG/PNG export is a
  *  one-file swap when it arrives. */
-interface Props { tone?: 'dark' | 'light' | 'navy'; size?: 'sm' | 'md' | 'lg'; class?: string; eager?: boolean; label?: string }
+interface Props { tone?: 'dark' | 'light' | 'navy' | 'ink'; size?: 'sm' | 'md' | 'lg'; class?: string; eager?: boolean; label?: string }
 const { tone = 'dark', size = 'sm', class: cls, eager = false, label } = Astro.props;
-const file = tone === 'navy'
+const file = tone === 'ink'
+  ? `/brand/sbk-logo-ink${size === 'lg' ? '' : '-sm'}.webp`
+  : tone === 'navy'
   ? `/brand/sbk-logo-navy${size === 'lg' ? '' : '-sm'}.webp`
   : `/brand/sbk-logo${tone === 'light' ? '-light' : ''}${size === 'lg' ? '' : `-${size}`}.webp`;
-const [w, h] = size === 'sm' ? [587, 240] : size === 'md' ? [640, 262] : [1106, 452];
+const [w, h] = size === 'sm' || (tone === 'ink' && size === 'md') ? [587, 240] : size === 'md' ? [640, 262] : [1106, 452];
 ---
 <img class:list={['sbk', cls]} src={file} width={w} height={h} alt={label ?? ''} aria-hidden={label ? undefined : 'true'} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
