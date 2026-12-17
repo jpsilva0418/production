@@ -1,87 +1,184 @@
 ---
-/** PORTFOLIO — bridal first. Four groups (Bridal · Getting ready · Occasions · In the salon), each an editorial
- *  masonry of her photographs and clips at their natural proportions: no two tiles need
- *  the same shape. Clips are lazy, muted and poster-first (Film.astro). A sticky
- *  sub-navigation keeps the groups one tap away on a phone. */
+/** PORTFOLIO (Rev 05.4, quiet luxury) — bridal first. Four groups (Bridal · Getting ready ·
+ *  Occasions · In the salon). Each group is laid out in composed rows so nothing leaves a gap:
+ *  two large portraits, three across, or one large square beside two small ones. Every tile is
+ *  cropped to its row's shape; the first in each group has a soft arched top. Clips stay lazy,
+ *  muted and poster-first (Film.astro). Adding a photo to a group in content.ts re-flows it. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkTile from '../components/WorkTile.astro';
-import { SITE, PORTFOLIO, ext } from '../lib/content';
+import Arrow from '../components/Arrow.astro';
+import { SITE, PORTFOLIO, ext, type WorkItem } from '../lib/content';
 import { businessJsonLd, breadcrumbJsonLd } from '../lib/seo';
 const jsonLd = [businessJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfolio' }])];
 const count = PORTFOLIO.reduce((n, g) => n + g.items.length, 0);
+
+type Row = 'one' | 'duo' | 'trio' | 'mosaic';
+/** Split n tiles into rows that always fill edge to edge. `flip` alternates the rhythm. */
+function rowsFor(n: number, flip: boolean): Row[] {
+  if (n <= 0) return [];
+  if (n === 1) return ['one'];
+  if (n === 2) return ['duo'];
+  if (n === 3) return ['mosaic'];
+  if (n === 4) return ['duo', 'duo'];
+  const rows: Row[] = [];
+  let left = n;
+  if (left % 3 === 1) { rows.push('duo', 'duo'); left -= 4; }
+  else if (left % 3 === 2) { rows.push('duo'); left -= 2; }
+  while (left > 0) { rows.push('trio'); left -= 3; }
+  return flip ? rows.reverse() : rows;
+}
+const SIZE: Record<Row, number> = { one: 1, duo: 2, trio: 3, mosaic: 3 };
+const SIZES: Record<Row, string> = {
+  one: '(max-width:699px) 92vw, 1160px', duo: '(max-width:699px) 46vw, 580px',
+  trio: '(max-width:699px) 46vw, 390px', mosaic: '(max-width:699px) 92vw, 770px',
+};
+const groups = PORTFOLIO.map((g, gi) => {
+  let at = 0;
+  const rows = rowsFor(g.items.length, gi % 2 === 1).map((type) => {
+    const items: WorkItem[] = g.items.slice(at, at + SIZE[type]); at += SIZE[type];
+    return { type, items };
+  });
+  return { ...g, rows };
+});
 ---
 <BaseLayout
   title="Portfolio — Bridal Hair, Wedding Mornings & Salon Work"
   description={`Kass’s bridal portfolio — brides, bridal parties and wedding mornings — plus her in-salon color and extensions, on real clients in real light. ${SITE.name}, ${SITE.area.label}.`}
   path="/portfolio"
+  editorial
   jsonLd={jsonLd}>
 
-  <section class="cov ghostwrap">
-    <span class="ghost-w" aria-hidden="true">brides</span>
-    <div class="cov-c">
-      <p class="cov-kick fade">Portfolio</p>
-      <h1 class="disp rv">Real brides, <span class="ital">real light.</span></h1>
-      <p class="cov-sub rv" style="--d:.08s">Weddings first, then the salon — {count} favorites, photographs and clips. Tap a group to jump to it.</p>
-      <div class="cov-cta fade" style="--d:.16s">
-        <a class="btn btn--solid" href={SITE.bridal} {...ext(SITE.bridal)}>Bridal inquiry</a>
-        <a class="tlk" href={SITE.booking} {...ext(SITE.booking)}>Book in-salon</a>
-      </div>
+  <section class="pfh" aria-labelledby="pfH">
+    <div class="pfh-in">
+      <p class="pf-k">Portfolio</p>
+      <h1 class="pfh-h" id="pfH">Real brides, real&nbsp;light.</h1>
+      <p class="pfh-p">Weddings first, then the salon. {count} favorites, photographs and clips.</p>
+      <nav class="pf-nav" aria-label="Portfolio groups">
+        {PORTFOLIO.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+      </nav>
     </div>
   </section>
 
-  <nav class="wk-nav" aria-label="Portfolio groups"><div class="wrap wk-nav-in">{PORTFOLIO.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}</div></nav>
-
-  {PORTFOLIO.map((g, gi) => (
-    <section class:list={['sec wk-sec', { 'sec--linen': gi % 2 === 1 }]} id={g.id} aria-labelledby={`wk-${g.id}`}>
-      <div class="wrap">
-        <header class="wk-h">
-          <p class="caps rv">{String(gi + 1).padStart(2, '0')} &middot; {g.title}</p>
-          <h2 class="disp rv" id={`wk-${g.id}`} style="--d:.06s">{g.title}<span class="ital">.</span></h2>
-          <p class="wk-line fade" style="--d:.1s">{g.line}</p>
+  {groups.map((g, gi) => (
+    <section class:list={['pf-sec', { 'pf-sec--alt': gi % 2 === 1 }]} id={g.id} aria-labelledby={`pf-${g.id}`}>
+      <div class="pf-in">
+        <header class="pf-head">
+          <p class="pf-k">{String(gi + 1).padStart(2, '0')}</p>
+          <h2 class="pf-h" id={`pf-${g.id}`}>{g.title}</h2>
+          <p class="pf-line">{g.line}</p>
         </header>
-        <div class="wk-grid">
-          {g.items.map((item) => <WorkTile item={item} sizes="(max-width:599px) 46vw, (max-width:1023px) 31vw, 400px" widths={[480, 800, 1200]} label={item.kind === 'film' ? 'Reel' : undefined} />)}
-        </div>
+        {g.rows.map((row, ri) => (
+          <div class:list={['pf-row', `pf-row--${row.type}`]}>
+            {row.items.map((item, ii) => (
+              <div class:list={['pf-t', { 'pf-arch': ri === 0 && ii === 0 }]}>
+                <WorkTile item={item} sizes={SIZES[row.type]} widths={[480, 800, 1200]} label={item.kind === 'film' ? 'Reel' : undefined} />
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
     </section>
   ))}
 
-  <section class="sec sec--tight">
-    <div class="wrap">
-      <div class="note-card rv">
-        <span class="caps">Like what you see?</span>
-        <p class="note-copy">Getting married? Start a bridal inquiry. Booking for yourself? Choose a salon time.</p>
-        <span class="note-rule" aria-hidden="true"></span>
-        <div class="note-act">
-          <a class="btn btn--solid" href={SITE.bridal} {...ext(SITE.bridal)}>Bridal inquiry</a>
-          <a class="tlk" href={SITE.booking} {...ext(SITE.booking)}>Book in-salon</a>
-        </div>
+  <section class="pfc" aria-labelledby="pfcH">
+    <div class="pfc-in">
+      <p class="pf-k">Like what you see?</p>
+      <h2 class="pfc-h" id="pfcH">Let’s plan your hair.</h2>
+      <p class="pfc-p">Getting married? Start a bridal inquiry. Booking for yourself? Choose a salon time.</p>
+      <div class="pfc-links">
+        <a class="pfc-a pfc-a--fill" href={SITE.bridal} {...ext(SITE.bridal)}><span>Bridal inquiry</span><Arrow class="pfc-i" /></a>
+        <a class="pfc-a pfc-a--line" href={SITE.booking} {...ext(SITE.booking)}><span>Book in-salon</span><Arrow dir="out" class="pfc-i" /><span class="sr-only"> — on GlossGenius</span></a>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .wk-nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--ivory) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-  .wk-nav-in{display:flex;gap:clamp(1.2rem,3vw,2.6rem);overflow-x:auto;scrollbar-width:none}
-  .wk-nav-in::-webkit-scrollbar{display:none}
-  .wk-nav a{display:inline-flex;align-items:center;min-height:52px;font-family:var(--utility);font-weight:600;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);white-space:nowrap;position:relative}
-  .wk-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--leaf);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
-  .wk-nav a:hover::after,.wk-nav a:focus-visible::after{transform:scaleX(1)}
-  .wk-sec{scroll-margin-top:52px}
-  .wk-h{display:grid;grid-template-columns:1fr auto;gap:.4rem 3rem;align-items:end;margin-bottom:clamp(1.6rem,3vw,2.6rem)}
-  .wk-h .caps{grid-column:1/-1;display:block}
-  .wk-h .disp{font-size:clamp(2.2rem,4.4vw,4rem);font-weight:300}
-  .wk-line{max-width:28em;font-family:var(--display);font-style:italic;font-size:1.06rem;color:var(--ink-soft);font-variation-settings:'opsz' 48,'SOFT' 60}
-  @media(max-width:699px){.wk-h{grid-template-columns:1fr}}
-  /* masonry: natural proportions, no two tiles the same shape */
-  .wk-grid{columns:3;column-gap:clamp(10px,1.6vw,20px)}
-  .wk-grid :global(.tile){break-inside:avoid;margin-bottom:clamp(10px,1.6vw,20px)}
-  .wk-grid :global(.tile-ph){aspect-ratio:4/5}
-  .wk-grid :global(.tile--wide .tile-ph){aspect-ratio:4/3}
-  .wk-grid :global(.tile--big .tile-ph){aspect-ratio:3/4}
-  .wk-grid :global(.tile .ph img){object-position:50% 25%}
-  @media(max-width:1023px){.wk-grid{columns:2}}
-  @media(max-width:599px){.wk-grid{column-gap:10px}.wk-grid :global(.tile){margin-bottom:10px}.wk-grid :global(.film-lbl){left:10px;bottom:9px;font-size:.5rem}}
-  .note-act{display:flex;justify-content:center;align-items:center;gap:2rem;flex-wrap:wrap}
+  /* shared label: spaced capitals between two fine powder-blue lines */
+  .pf-k{display:flex;align-items:center;justify-content:center;gap:16px;font-family:var(--utility);font-weight:500;font-size:.6875rem;line-height:1.5;letter-spacing:var(--track);text-transform:uppercase;color:var(--brass);margin:0 0 16px}
+  .pf-k::before,.pf-k::after{content:"";width:40px;height:1px;background:var(--sage)}
+
+  /* ===== intro ===== */
+  .pfh{background:var(--linen);padding:80px 0 56px;text-align:center}
+  .pfh-in{width:var(--ed-wrap);max-width:860px;margin-inline:auto}
+  .pfh-h{font-family:var(--display);font-weight:400;font-size:clamp(2.9rem,5.4vw,4.6rem);line-height:1.02;letter-spacing:-.02em;color:var(--ink);margin:0 0 18px}
+  .pfh-p{font-family:var(--utility);font-weight:300;font-size:1rem;line-height:1.75;color:var(--ink-soft);margin:0}
+  .pf-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px;margin-top:34px;padding-top:22px;border-top:1px solid var(--rule)}
+  .pf-nav a{display:inline-flex;align-items:center;min-height:40px;font-family:var(--utility);font-weight:500;font-size:.6875rem;letter-spacing:var(--track);text-transform:uppercase;color:var(--ink);position:relative}
+  .pf-nav a::after{content:"";position:absolute;left:50%;bottom:6px;width:0;height:1px;background:var(--ink);transform:translateX(-50%);transition:width .4s}
+  .pf-nav a:hover::after,.pf-nav a:focus-visible::after{width:100%}
+
+  /* ===== groups ===== */
+  .pf-sec{background:var(--blush);padding:88px 0 92px;scroll-margin-top:72px}
+  .pf-sec--alt{background:var(--ivory)}
+  .pf-in{width:var(--ed-wrap);margin-inline:auto}
+  .pf-head{text-align:center;max-width:620px;margin:0 auto 44px}
+  .pf-head .pf-k{margin-bottom:12px}
+  .pf-h{font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,3.8vw,3.3rem);line-height:1.05;letter-spacing:-.015em;color:var(--ink);margin:0 0 14px}
+  .pf-line{font-family:var(--utility);font-weight:300;font-size:1rem;line-height:1.75;color:var(--ink-soft);margin:0}
+
+  /* rows: every tile in a row shares one shape, so rows always meet edge to edge */
+  .pf-row{--g:clamp(10px,1.6vw,20px);display:grid;gap:var(--g);margin-bottom:var(--g)}
+  .pf-row:last-child{margin-bottom:0}
+  .pf-row--one{grid-template-columns:1fr}
+  .pf-row--duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pf-row--trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pf-row--mosaic{grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto auto}
+  .pf-row--mosaic .pf-t:first-child{grid-row:1 / span 2}
+  .pf-t{position:relative;min-width:0;--ar:4/5}
+  .pf-row--one .pf-t{--ar:3/2}
+  .pf-row--mosaic .pf-t{--ar:1/1}
+  .pf-row--mosaic .pf-t:first-child{--ar:auto}
+  .pf-t :global(.tile-ph),.pf-t :global(.film){aspect-ratio:var(--ar);width:100%;border-radius:0}
+  /* the mosaic's large tile fills the height of the two squares beside it */
+  .pf-row--mosaic .pf-t:first-child :global(.tile){position:absolute;inset:0;height:100%}
+  .pf-row--mosaic .pf-t:first-child :global(.tile-ph),.pf-row--mosaic .pf-t:first-child :global(.film){aspect-ratio:auto;height:100%}
+  .pf-t :global(.tile-ph img){width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .pf-t :global(.film-lbl){left:14px;bottom:12px}
+  /* the one ornament: a soft arched top on the first photo of each group */
+  .pf-arch :global(.tile-ph),.pf-arch :global(.film){border-radius:999px 999px 0 0 / 34% 34% 0 0}
+  .pf-row--mosaic .pf-arch :global(.tile-ph),.pf-row--mosaic .pf-arch :global(.film){border-radius:999px 999px 0 0 / 26% 26% 0 0}
+
+  /* ===== closing ===== */
+  .pfc{background:var(--linen);padding:84px 0 88px;text-align:center}
+  .pfc-in{width:var(--ed-wrap);max-width:720px;margin-inline:auto}
+  .pfc-h{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,3.6vw,3rem);line-height:1.05;letter-spacing:-.015em;color:var(--ink);margin:0 0 14px}
+  .pfc-p{font-family:var(--utility);font-weight:300;font-size:1rem;line-height:1.75;color:var(--ink-soft);margin:0 0 32px}
+  .pfc-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:620px;margin:0 auto}
+  .pfc-a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 24px;border:1px solid var(--leaf);
+    font-family:var(--utility);font-weight:500;font-size:.75rem;letter-spacing:var(--track);text-transform:uppercase;white-space:nowrap;transition:background .4s,color .4s,border-color .4s}
+  .pfc-a--fill{background:var(--leaf);color:#fff}
+  .pfc-a--fill:hover,.pfc-a--fill:focus-visible{background:var(--leaf-deep);border-color:var(--leaf-deep)}
+  .pfc-a--line{color:var(--leaf)}
+  .pfc-a--line:hover,.pfc-a--line:focus-visible{background:var(--leaf);color:#fff}
+  .pfc-a :global(.pfc-i){width:15px;height:15px}
+
+  /* ===== phones ===== */
+  @media(max-width:699px){
+    .pf-k{gap:10px;font-size:.5625rem;letter-spacing:.2em}
+    .pf-k::before,.pf-k::after{width:24px}
+    .pfh{padding:40px 0 30px}
+    .pfh-h{font-size:clamp(2.3rem,10vw,2.8rem);margin-bottom:12px}
+    .pfh-p{font-size:.875rem}
+    .pf-nav{gap:0 18px;margin-top:22px;padding-top:12px}
+    .pf-nav a{font-size:.5625rem;letter-spacing:.16em;min-height:38px}
+    .pf-sec{padding:52px 0 56px;scroll-margin-top:60px}
+    .pf-head{margin-bottom:26px}
+    .pf-h{font-size:2.2rem;margin-bottom:8px}
+    .pf-line{font-size:.875rem;line-height:1.65}
+    .pf-row{--g:8px}
+    /* three across becomes one large on top, two below; the mosaic becomes one square + two */
+    .pf-row--trio,.pf-row--mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+    .pf-row--trio .pf-t:first-child,.pf-row--mosaic .pf-t:first-child{grid-column:1 / -1;grid-row:auto}
+    .pf-row--mosaic .pf-t:first-child{--ar:1/1}
+    .pf-row--mosaic .pf-t:first-child :global(.tile){position:relative;inset:auto;height:auto}
+    .pf-row--mosaic .pf-t:first-child :global(.tile-ph),.pf-row--mosaic .pf-t:first-child :global(.film){aspect-ratio:1/1;height:auto}
+    .pf-t :global(.film-lbl){left:10px;bottom:9px;font-size:.5rem}
+    .pfc{padding:52px 0 56px}
+    .pfc-h{font-size:2rem}
+    .pfc-p{font-size:.875rem;margin-bottom:22px}
+    .pfc-links{gap:9px}
+    .pfc-a{min-height:50px;padding:0 13px;font-size:.6rem;letter-spacing:.14em}
+  }
+  @media(max-width:359px){.pfc-links{grid-template-columns:1fr}}
 </style>
