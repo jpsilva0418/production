@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" class="nojs">
+<head>
+{{HEAD}}
+<title>Sass by Kass · Direction 3 · The Atelier</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--white:#fff;--stone:#F1EEEA;--stone-2:#E3DED8;--ink:#141011;--ink-2:#4D4648;--ox:#7A1F2B;--line:#DDD6D0;--g:clamp(22px,5vw,76px);--fr:12px;
+--display:'Bodoni Moda','Didot','Times New Roman',serif;--sans:'Jost','Helvetica Neue',Arial,sans-serif}
+body{background:var(--white);color:var(--ink);font:300 1rem/1.7 var(--sans)}
+.frame{position:fixed;inset:var(--fr);border:1px solid var(--ink);pointer-events:none;z-index:60}
+.caps{font:500 .66rem/1 var(--sans);letter-spacing:.26em;text-transform:uppercase}
+.no{display:flex;align-items:center;gap:14px;color:var(--ink-2)}
+.no b{font:italic 400 1.05rem/1 var(--display);letter-spacing:.02em;text-transform:none;color:var(--ox);white-space:nowrap}
+.no::after{content:"";width:44px;height:1px;background:var(--ink);order:1}
+.no span{order:2}
+
+/* header */
+.hd{display:flex;align-items:center;justify-content:space-between;max-width:1360px;margin:0 auto;padding:calc(var(--fr) + 16px) var(--g) 14px}
+.hd-logo img{height:54px;width:auto}
+.hd-nav{display:flex;gap:clamp(18px,2.8vw,42px);align-items:center}
+.hd-nav a{font:500 .66rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:12px 0;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+.hd-nav a:hover{border-color:var(--ox);color:var(--ox)}
+.hd-nav .cta{border:1px solid var(--ink);padding:13px 18px}
+.hd-nav .cta:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hd-btn{display:none}
+
+/* hero */
+.hr{max-width:1360px;margin:0 auto;padding:clamp(18px,2.4vw,34px) var(--g) clamp(44px,5vw,72px);display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);grid-template-areas:"ar intro" "ar body" "ar doors";grid-template-rows:auto auto 1fr;column-gap:clamp(28px,5vw,90px)}
+.ar{grid-area:ar;position:relative;width:min(100%,410px);aspect-ratio:10/15;justify-self:center;align-self:end}
+.ar-bg{position:absolute;left:11%;right:11%;top:0;bottom:0;border-radius:999px 999px 0 0;background:linear-gradient(180deg,var(--stone),var(--stone-2))}
+.ar-ln{position:absolute;left:calc(11% - 13px);right:calc(11% - 13px);top:-13px;bottom:0;border:1px solid var(--ox);border-bottom:0;border-radius:999px 999px 0 0}
+.ar img{position:absolute;left:50%;bottom:0;width:95%;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 18px 22px rgba(20,16,17,.16));clip-path:inset(-60px -60px 0 -60px)}
+.ar-base{position:absolute;left:-6%;right:-6%;bottom:0;height:1px;background:var(--ink)}
+.seal{position:absolute;right:-7%;top:7%;width:112px;height:112px;border-radius:50%;background:#fff;border:1px solid var(--ink);display:grid;place-items:center;z-index:3}
+.seal svg{position:absolute;inset:5px;animation:spin 30s linear infinite}
+.seal text{font:500 9.4px var(--sans);letter-spacing:.2em;text-transform:uppercase;fill:var(--ink)}
+.seal b{font:italic 400 1.5rem/1 var(--display);color:var(--ox)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.seal svg{animation:none}}
+.hr-intro{grid-area:intro;padding-top:clamp(10px,3vw,46px)}
+.hr h1{font:400 clamp(3.6rem,6.2vw,5.9rem)/.92 var(--display);letter-spacing:-.025em;margin:22px 0 20px}
+.hr h1 em{font-style:italic;color:var(--ox)}
+.hr-lead{font:400 clamp(1.3rem,1.9vw,1.62rem)/1.28 var(--display);max-width:27ch;text-wrap:balance}
+.hr-body{grid-area:body;padding-top:18px;max-width:50ch}
+.hr-body p+p{margin-top:.6em}
+.hr-body .last{font:italic 400 1.22rem/1.3 var(--display);color:var(--ox)}
+.doors{grid-area:doors;align-self:end;margin-top:26px;border-bottom:1px solid var(--ink)}
+.door{display:grid;grid-template-columns:54px auto 1fr 22px;align-items:center;column-gap:8px;min-height:74px;padding:0 16px 0 4px;border-top:1px solid var(--ink);transition:background .35s,color .35s,padding .35s}
+.door-n{font:italic 400 1.3rem/1 var(--display);color:var(--ox);text-align:center;transition:color .35s}
+.door-t{font:400 clamp(1.45rem,2.1vw,1.85rem)/1 var(--display);letter-spacing:-.01em;white-space:nowrap}
+.door-s{font:400 .64rem/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);text-align:right;padding-right:14px;transition:color .35s}
+.door .arw{font-size:1.15rem}
+.door:hover{background:var(--ink);color:#fff;padding-left:14px}
+.door:hover .door-n,.door:hover .door-s{color:#fff}
+
+@media (prefers-reduced-motion:no-preference){
+.js .ar-bg,.js .ar-ln{animation:arch 1.2s cubic-bezier(.2,.7,.2,1) both;transform-origin:bottom}
+.js .ar img{animation:pop 1.2s .35s cubic-bezier(.2,.7,.2,1) both}
+.js .seal{animation:fade 1s 1s both}
+.js .hr-intro,.js .hr-body,.js .doors{animation:up 1s .45s cubic-bezier(.2,.7,.2,1) both}
+.js .hr-body{animation-delay:.6s}.js .doors{animation-delay:.75s}
+}
+@keyframes arch{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(-20px -20px 0 -20px)}}
+@keyframes pop{from{opacity:0;transform:translate(-50%,40px)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* the work */
+.wk{padding:clamp(50px,6vw,84px) 0 clamp(54px,6.5vw,90px);border-top:1px solid var(--ink);margin:0 var(--fr)}
+.sec-hd{max-width:1336px;margin:0 auto 34px;padding:0 calc(var(--g) - var(--fr));display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px 20px}
+.sec-hd h2{font:400 clamp(2.5rem,4.6vw,4rem)/.95 var(--display);letter-spacing:-.02em;grid-column:1;margin-top:16px}
+.sec-hd h2 em{font-style:italic;color:var(--ox)}
+.more{display:inline-flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--ink)}
+.strip{gap:18px;padding:0 calc(var(--g) - var(--fr));align-items:flex-end}
+.t{width:clamp(200px,20vw,280px)}
+.t-im{aspect-ratio:4/5;overflow:hidden;background:var(--stone)}
+.t:nth-child(odd) .t-im{aspect-ratio:4/5.6;border-radius:999px 999px 0 0}
+.t-im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.t:hover .t-im img{transform:scale(1.04)}
+.t-n{font:italic 400 .95rem/1 var(--display);color:var(--ox);padding-top:12px;text-align:center}
+
+/* kind words */
+.kw{border-top:1px solid var(--ink);margin:0 var(--fr);padding:clamp(54px,6.5vw,92px) calc(var(--g) - var(--fr)) clamp(58px,7vw,100px)}
+.kw-in{max-width:1336px;margin:0 auto;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);column-gap:clamp(28px,5vw,90px);align-items:start}
+.kw h2{font:400 clamp(2.5rem,4.6vw,4rem)/.95 var(--display);letter-spacing:-.02em;margin:16px 0 26px}
+.kw h2 em{font-style:italic;color:var(--ox)}
+.kw-nav{display:flex;gap:4px;margin-bottom:24px}
+.q-d{font:italic 400 1.15rem/1 var(--display);width:48px;height:48px;border:1px solid var(--line);color:var(--ink-2);transition:all .3s}
+.q-d[aria-current]{background:var(--ox);border-color:var(--ox);color:#fff}
+.kw-stage{min-height:13rem;border-left:1px solid var(--ox);padding-left:clamp(22px,3.4vw,54px);display:grid;align-items:center}
+.q-t p{font:italic 400 clamp(1.8rem,3.3vw,2.9rem)/1.16 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.q-f{font:500 .66rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);margin-top:22px}
+
+/* footer */
+.ft{border-top:1px solid var(--ink);margin:0 var(--fr);padding:58px var(--g) 130px;text-align:center}
+.ft img{width:176px;margin:0 auto 28px}
+.ft-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px}
+.ft-links a{font:500 .66rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:8px 0}
+.ft-links a:hover{color:var(--ox)}
+.ft-coffee{margin:34px auto 0;max-width:640px}
+.ft-coffee b{display:block;font:500 .6rem/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--ox);margin-bottom:12px}
+.ft-coffee span{font:italic 400 1.12rem/1.4 var(--display)}
+.ft-c{font:400 .6rem/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);margin-top:30px}
+
+/* menu (phones) */
+.menu{position:fixed;inset:0;z-index:80;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:70px 24px 120px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.menu.open{opacity:1;visibility:visible}
+.menu-x{position:absolute;top:18px;right:18px;width:48px;height:48px;display:grid;place-items:center}
+.menu-logo{width:150px}
+.menu-nav{display:flex;flex-direction:column;align-items:center;gap:4px}
+.menu-nav a{font:400 2rem/1.25 var(--display);padding:5px 10px;display:inline-flex;align-items:center;gap:10px;letter-spacing:-.01em}
+.menu-nav a[aria-current]{font-style:italic;color:var(--ox)}
+.menu-nav .arw{font-size:1rem}
+.menu-cta{display:inline-flex;align-items:center;height:52px;padding:0 28px;border:1px solid var(--ink);font:500 .7rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+
+@media (min-width:861px) and (max-height:820px){
+.hd{padding-bottom:6px}.hd-logo img{height:46px}
+.ar{width:min(100%,350px)}
+.hr h1{font-size:4.2rem;margin:14px 0 14px}.hr-lead{font-size:1.3rem}.hr-body{font-size:.94rem;line-height:1.58;padding-top:12px}.doors{margin-top:16px}.door{min-height:62px}
+}
+@media (max-width:860px){
+.hd-nav{display:none}
+.hd-logo img{height:40px}
+.hd-btn{display:inline-flex;align-items:center;gap:10px;height:44px;font:500 .64rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.hd-btn i{display:block;width:22px;height:7px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+}
+@media (max-width:720px){
+:root{--fr:7px}
+.hd{padding:calc(var(--fr) + 10px) var(--g) 8px}
+.hr{grid-template-columns:43% minmax(0,1fr);grid-template-areas:"ar intro" "body body" "doors doors";grid-template-rows:auto auto auto;column-gap:18px;padding-top:22px;padding-bottom:40px}
+.ar{width:100%;align-self:end}
+.ar-ln{left:calc(11% - 7px);right:calc(11% - 7px);top:-7px}
+.seal{display:none}
+.hr-intro{padding-top:0;align-self:center}
+.no{gap:8px}.no::after{width:18px}
+.caps{font-size:.54rem;letter-spacing:.18em}
+.hr h1{font-size:clamp(2.35rem,11.6vw,3.1rem);margin:14px 0 12px}
+.hr-lead{font-size:clamp(1rem,4.5vw,1.2rem);line-height:1.26;max-width:none;text-wrap:pretty}
+.hr-body{padding-top:18px;font-size:.93rem;line-height:1.56}
+.hr-body .last{font-size:1.12rem}
+.doors{margin-top:18px}
+.door{grid-template-columns:34px 1fr 20px;min-height:60px;padding:8px 8px 8px 0;row-gap:5px}
+.door-n{grid-row:1/3;font-size:1.1rem}
+.door-t{font-size:1.4rem;grid-column:2;align-self:end}
+.door-s{grid-column:2;grid-row:2;text-align:left;font-size:.54rem;letter-spacing:.16em;padding:0;align-self:start}
+.door .arw{grid-column:3;grid-row:1/3}
+.sec-hd{margin-bottom:24px}
+.t{width:52vw}
+.kw-in{grid-template-columns:1fr}
+.kw h2{margin-bottom:18px}
+.kw-stage{min-height:12.5rem;padding-left:18px}
+}
+/* Bodoni's hairlines vanish at display sizes; hold the sturdier optical size everywhere */
+body h1,body h2,body .hr-lead,body .door-t,body .door-n,body .q-t p,body .q-d,body .menu-nav a,body .no b,body .t-n,body .seal b,body .hr-body .last,body .ft-coffee span{font-optical-sizing:none!important;font-variation-settings:'opsz' 17!important}
+</style>
+</head>
+<body data-v="3">
+<div class="frame" aria-hidden="true"></div>
+<a class="sr" href="#main">Skip to content</a>
+<header class="hd">
+<a class="hd-logo" href="v3.html" aria-label="Sass by Kass, home"><img src="img/logo-ink.webp" width="1106" height="452" alt=""></a>
+<nav class="hd-nav" aria-label="Primary"><a href="#" data-soon="Bridal Services">Bridal Services</a><a href="#" data-soon="Portfolio">Portfolio</a><a href="#" data-soon="Reviews">Reviews</a><a href="{{SALON}}" target="_blank" rel="noopener">In-Salon Services {{ARW_O}}</a><a class="cta" href="#" data-soon="Bridal Inquiry">Bridal Inquiry</a></nav>
+<button class="hd-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="menu">Menu <i></i></button>
+</header>
+{{MENU:ink}}
+
+<main id="main">
+<section class="hr" aria-labelledby="hrH">
+<figure class="ar">
+<div class="ar-ln"></div><div class="ar-bg"></div>
+<img src="img/kass-cut.webp" width="979" height="1483" alt="Kass in a burgundy leather jacket and white tee" fetchpriority="high">
+<div class="ar-base"></div>
+<div class="seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="sp" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><text><textPath href="#sp">Bridal and hair artistry &#183; Massachusetts &#183;</textPath></text></svg><b>SBK</b></div>
+</figure>
+<div class="hr-intro">
+<p class="no caps"><b>N&deg; 01</b><span>Meet your hairstylist</span></p>
+<h1 id="hrH">Hi, I’m <em>Kass.</em></h1>
+<p class="hr-lead">{{LEAD2}}</p>
+</div>
+<div class="hr-body"><p>{{B1}}</p><p>{{B2}}</p><p class="last">{{B3}}</p></div>
+<nav class="doors" aria-label="Services">
+<a class="door" href="#" data-soon="Bridal Services"><span class="door-n">I</span><span class="door-t">Bridal Services</span><span class="door-s">Weddings &middot; stays on this site</span>{{ARW_R}}</a>
+<a class="door" href="{{SALON}}" target="_blank" rel="noopener"><span class="door-n">II</span><span class="door-t">In-Salon Services</span><span class="door-s">Color &amp; extensions &middot; opens GlossGenius</span>{{ARW_O}}</a>
+</nav>
+</section>
+
+<section class="wk" aria-labelledby="wkH">
+<div class="sec-hd" data-rv><p class="no caps"><b>N&deg; 02</b><span>Recent work</span></p><h2 id="wkH">The <em>work</em></h2><a class="more caps" href="#" data-soon="Portfolio">View portfolio {{ARW_R}}</a></div>
+<div class="strip" data-drift="26" tabindex="0" role="group" aria-label="Recent work, scrolls sideways">
+{{TILES}}
+</div>
+</section>
+
+<section class="kw" aria-labelledby="kwH"><div class="kw-in" data-quotes data-rv>
+<div>
+<p class="no caps"><b>N&deg; 03</b><span>From her brides</span></p>
+<h2 id="kwH">Kind <em>words</em></h2>
+<div class="kw-nav">{{DOTS_ROMAN}}</div>
+<a class="more caps" href="#" data-soon="Reviews">Read the reviews {{ARW_R}}</a>
+</div>
+<div class="kw-stage">
+{{QUOTES}}
+</div>
+</div></section>
+</main>
+
+<footer class="ft">
+<img src="img/logo-ink.webp" width="1106" height="452" alt="Sass by Kass, Bridal and Hair Artistry" loading="lazy">
+<nav class="ft-links" aria-label="Contact"><a href="#" data-soon="Bridal Inquiry">Bridal inquiry</a><a href="https://www.instagram.com/sassbykass/" target="_blank" rel="noopener">Instagram {{ARW_O}}</a><a href="sms:+15085061845">Text (508) 506-1845</a><a href="mailto:SassByKass@yahoo.com">Email</a></nav>
+<p class="ft-coffee"><b>Her coffee order</b><span>{{COFFEE}}</span></p>
+<p class="ft-c">&copy; 2026 Sass by Kass &middot; Massachusetts</p>
+</footer>
+<script src="pv.js"></script>
+</body>
+</html>

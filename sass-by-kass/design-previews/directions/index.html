@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sass by Kass directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--card:#FFFFFF;--soft:#F6F3F0;--ink:#151112;--ink-2:#5A5254;--ox:#7A1F2B;--line:#E4DED9;--shadow:0 18px 40px rgba(21,17,18,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141011;--card:#1D1819;--soft:#231D1E;--ink:#F5F0EC;--ink-2:#B9AFB1;--ox:#D9707F;--line:#352D2F;--shadow:0 18px 40px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg:#141011;--card:#1D1819;--soft:#231D1E;--ink:#F5F0EC;--ink-2:#B9AFB1;--ox:#D9707F;--line:#352D2F;--shadow:0 18px 40px rgba(0,0,0,.45)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 1rem/1.65 'Jost','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.caps{font:500 .66rem/1 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase}
+header{padding:clamp(40px,7vw,84px) 0 clamp(26px,4vw,44px);border-bottom:1px solid var(--ink)}
+header .caps{color:var(--ox)}
+h1{font:400 clamp(2.6rem,6.4vw,4.6rem)/.98 'Instrument Serif','Times New Roman',serif;letter-spacing:-.015em;margin:16px 0 18px;text-wrap:balance}
+h1 i{color:var(--ox)}
+.lede{max-width:62ch;color:var(--ink-2);font-size:1.06rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3.4vw,44px);padding:clamp(30px,4.6vw,56px) 0}
+.card{display:block;background:var(--card);border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--ink)}
+.shots{position:relative;background:var(--soft);padding:18px 18px 0;overflow:hidden}
+.shots .d{border:1px solid var(--line);border-bottom:0;width:100%}
+.shots .p{position:absolute;right:26px;bottom:0;width:23%;border:1px solid var(--line);border-bottom:0;box-shadow:-10px 0 26px rgba(21,17,18,.16)}
+.meta{padding:20px 22px 22px;border-top:1px solid var(--line)}
+.meta .n{color:var(--ox)}
+h2{font:400 2rem/1.05 'Instrument Serif','Times New Roman',serif;margin:10px 0 8px}
+.meta p{margin:0;color:var(--ink-2);font-size:.98rem;line-height:1.55}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.go svg{width:1em;height:1em}
+.notes{border-top:1px solid var(--ink);padding:clamp(28px,4vw,46px) 0 clamp(60px,8vw,96px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.notes h3{font:500 .66rem/1 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ox);margin:0 0 12px}
+.notes p{margin:0;color:var(--ink-2);font-size:.96rem;line-height:1.6}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="caps">Design preview &middot; not the official site</p>
+<h1>Sass by Kass, four <i>directions</i></h1>
+<p class="lede">Red, black and white, mostly white, with Kass lifted off her studio backdrop so she stands out on the page. Every version keeps what she asked for: her picture on the left, her words beside it, and the two links right below. Open one, then use the numbered pill on the page to flip between them.</p>
+</header>
+
+<main class="grid">
+<a class="card" href="v1.html">
+<div class="shots"><img class="d" src="thumbs/v1-desk.webp" width="1000" height="625" alt="Direction 1 on a desktop screen"><img class="p" src="thumbs/v1-phone.webp" width="420" height="818" alt="Direction 1 on a phone"></div>
+<div class="meta"><p class="caps n">Direction 1</p><h2>The Cover</h2><p>Her business name runs across the page like a magazine nameplate, and she steps in front of it. A moving line of her own facts sits underneath.</p><span class="go caps">Open The Cover <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11.5M9 3.5 13.5 8 9 12.5"/></svg></span></div>
+</a>
+<a class="card" href="v2.html">
+<div class="shots"><img class="d" src="thumbs/v2-desk.webp" width="1000" height="625" alt="Direction 2 on a desktop screen"><img class="p" src="thumbs/v2-phone.webp" width="420" height="818" alt="Direction 2 on a phone"></div>
+<div class="meta"><p class="caps n">Direction 2</p><h2>The Thread</h2><p>One fine red line, like a single strand of hair, draws itself around her, signs under her name and carries on down the page. The softest and most open of the four.</p><span class="go caps">Open The Thread <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11.5M9 3.5 13.5 8 9 12.5"/></svg></span></div>
+</a>
+<a class="card" href="v3.html">
+<div class="shots"><img class="d" src="thumbs/v3-desk.webp" width="1000" height="625" alt="Direction 3 on a desktop screen"><img class="p" src="thumbs/v3-phone.webp" width="420" height="818" alt="Direction 3 on a phone"></div>
+<div class="meta"><p class="caps n">Direction 3</p><h2>The Atelier</h2><p>A gallery frame around the whole page and an arch she steps out of. Sections are numbered, and the two links read like doors that say where each one leads.</p><span class="go caps">Open The Atelier <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11.5M9 3.5 13.5 8 9 12.5"/></svg></span></div>
+</a>
+<a class="card" href="v4.html">
+<div class="shots"><img class="d" src="thumbs/v4-desk.webp" width="1000" height="625" alt="Direction 4 on a desktop screen"><img class="p" src="thumbs/v4-phone.webp" width="420" height="818" alt="Direction 4 on a phone"></div>
+<div class="meta"><p class="caps n">Direction 4</p><h2>The Edit</h2><p>Fashion-house styling: thin wide capitals for her name, and her own &ldquo;about me&rdquo; facts pinned to her photo the way a magazine labels a look.</p><span class="go caps">Open The Edit <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11.5M9 3.5 13.5 8 9 12.5"/></svg></span></div>
+</a>
+</main>
+
+<section class="notes" aria-label="Notes">
+<div><h3>What is real</h3><p>Her photo, her logo with only the ink recolored, her wedding photos and her four reviews word for word. The In-Salon link opens her real GlossGenius page.</p></div>
+<div><h3>What is a draft</h3><p>The About Me wording is assembled from her own &ldquo;Meet your hairstylist&rdquo; post. Nothing was added, but she should swap in her own words.</p></div>
+<div><h3>What is not here yet</h3><p>These are homepages only. Bridal Services, Portfolio and Reviews take on the chosen look once a direction is picked. Nothing is deployed.</p></div>
+</section>
+</div>
+</body>
+</html>
