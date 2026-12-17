@@ -5,18 +5,19 @@
  *  the about me to the right of it" (Dec 1).
  *  Order: her photograph LEFT, her About Me RIGHT, exactly two service links under it (Bridal
  *  Services → /bridal on-site; In-Salon Services → her GlossGenius page) → one review in large
- *  print → a wedding photograph beside the one black block → the four portfolio groups as photo
- *  cards → three wedding-day photographs edge to edge → a second review. Photo-left / words-right
+ *  print → a bridal photograph beside the one black block → four portfolio groups as photo
+ *  cards → two photographs and a short clip from a bridal shoot, edge to edge → a second review. Photo-left / words-right
  *  holds on phones. BIOGRAPHY: a draft from her own post until Kass sends hers (INTRO in
  *  src/lib/content.ts). Reviews are word for word (HOME_QUOTES, checked at build time). */
 import Plate from './Plate.astro';
 import Arrow from './Arrow.astro';
+import Film from './Film.astro';
 import { SITE, ext, INTRO, MEDIA, PATHS, HOME_QUOTES, PORTFOLIO } from '../lib/content';
 const [q1, , q3] = HOME_QUOTES;
 const CARDS = [
-  { id: 'bridal', plate: 'bride-veil', alt: 'A bride with a low, soft updo and a veil in the wind' },
+  { id: 'bridal', plate: 'bouquet-bride', alt: 'A blonde bride holding her bouquet, soft low updo with face-framing pieces' },
+  { id: 'updos', plate: 'dark-updo', alt: 'A dark, textured twisted updo with one curled tendril, from behind' },
   { id: 'getting-ready', plate: 'bride-mother', alt: 'A bride and her mother getting ready, soft updos' },
-  { id: 'occasions', plate: 'boat', alt: 'A couple on a boat; her hair in a soft half-up style' },
   { id: 'salon', plate: 'glam-blonde', alt: 'Bright blonde glam waves with a deep side part' },
 ].map((c) => ({ ...c, title: PORTFOLIO.find((g) => g.id === c.id)!.title }));
 const body = INTRO.sentences.slice(0, -1).join(' ');
@@ -50,7 +51,7 @@ const last = INTRO.sentences[INTRO.sentences.length - 1];
 </section>
 
 <section class="sp" aria-labelledby="spH">
-  <div class="sp-im"><Plate id="autumn-lookback" alt="A bride in a beaded gown looking back, polished waves" sizes="(max-width:720px) 100vw, 50vw" widths={[480, 800, 1200]} /></div>
+  <div class="sp-im"><Plate id="gown-seated" alt="A bride seated in a strapless gown with a black bow and gloves, soft high updo with loose tendrils" sizes="(max-width:720px) 100vw, 50vw" widths={[480, 800, 1050]} /></div>
   <div class="sp-bk s-rv">
     <p class="s-caps">Bridal</p>
     <h2 id="spH">Wedding hair, built to last.</h2>
@@ -77,10 +78,10 @@ const last = INTRO.sentences[INTRO.sentences.length - 1];
   </div>
 </section>
 
-<div class="wd" role="group" aria-label="More from wedding days">
-  <div class="wd-a"><Plate id="prosecco" alt="A bride and bridesmaids getting ready, slicked ponytails and buns" sizes="(max-width:720px) 50vw, 34vw" widths={[360, 480, 800]} /></div>
-  <div class="wd-b"><Plate id="first-dance" alt="The first dance under a white tent" sizes="(max-width:720px) 50vw, 34vw" widths={[360, 480, 800]} /></div>
-  <div class="wd-c"><Plate id="bridesmaids" alt="A bride and six bridesmaids in pale yellow" sizes="34vw" widths={[360, 480, 800]} /></div>
+<div class="wd" role="group" aria-label="From a bridal shoot">
+  <div class="wd-a"><Plate id="bw-updo" alt="Black-and-white portrait of a bride with a sculpted high updo" sizes="(max-width:720px) 50vw, 34vw" widths={[360, 480, 800]} /></div>
+  <div class="wd-b"><Film film={MEDIA.fittingFilm} /></div>
+  <div class="wd-c"><Plate id="holiday-street" alt="A bride in a ballgown outside a hotel dressed in red holiday florals, hair in an updo" sizes="(max-width:720px) 50vw, 34vw" widths={[360, 480, 800]} /></div>
 </div>
 
 <section class="qt" aria-label="A review">
@@ -154,8 +155,9 @@ const last = INTRO.sentences[INTRO.sentences.length - 1];
 
   /* ===== three photographs, edge to edge ===== */
   .wd{display:grid;grid-template-columns:repeat(3,1fr)}
-  .wd div{position:relative;aspect-ratio:4/5;overflow:hidden}
+  .wd>div{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--linen)}
   .wd :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .wd :global(.film){position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
 
   @media(min-width:861px) and (max-height:820px){
     .hr{min-height:calc(100svh - 68px)}
@@ -186,7 +188,7 @@ const last = INTRO.sentences[INTRO.sentences.length - 1];
     .sp{grid-template-columns:1fr}
     .sp-im{min-height:0;aspect-ratio:1/1}
     .wd{grid-template-columns:1fr 1fr}
-    .wd-c{display:none}
+    .wd-b{grid-column:1 / -1;order:-1}
   }
   @media(max-width:360px){
     .hr-links{gap:0 18px}

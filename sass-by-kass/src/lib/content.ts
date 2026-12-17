@@ -158,6 +158,11 @@ export const MEDIA = {
   cineFilm: { webm: '/media/cine-film.webm', mp4: '/media/cine-film.mp4', poster: '/media/cine-film.jpg', alt: 'Long, dark glam waves swept to one side', ratio: '9/16' },
   reelBlonde: { webm: '/media/reel-blonde.webm', mp4: '/media/reel-blonde.mp4', poster: '/media/reel-blonde.jpg', alt: 'Blonde lived-in color reveal with face-framing layers', ratio: '9/16' },
   reelBrunette: { webm: '/media/hero-film.webm', mp4: '/media/hero-film.mp4', poster: '/media/hero-film.jpg', alt: 'Brunette dimensional color: foils, then the reveal', ratio: '9/16' },
+  /* second batch (Dec 2026, scripts/media/import-bridal-best.sh) */
+  fittingFilm: { webm: '/media/fitting-film.webm', mp4: '/media/fitting-film.mp4', poster: '/media/fitting-film.jpg', alt: 'A bride in a strapless gown and black gloves, textured high updo, turning to show the back', ratio: '3/4' },
+  reelBun: { webm: '/media/reel-bun.webm', mp4: '/media/reel-bun.mp4', poster: '/media/reel-bun.jpg', alt: 'A blonde textured high bun with face-framing curls, from the front and in profile', ratio: '4/5' },
+  reelLowBun: { webm: '/media/reel-lowbun.webm', mp4: '/media/reel-lowbun.mp4', poster: '/media/reel-lowbun.jpg', alt: 'A sleek, textured low bun being finished, seen from behind', ratio: '4/5' },
+  reelWaves: { webm: '/media/reel-waves.webm', mp4: '/media/reel-waves.mp4', poster: '/media/reel-waves.jpg', alt: 'Blonde glam waves with a deep side part', ratio: '4/5' },
   plates: {
     portrait: 'kass-portrait',
     portrait2: 'kass-laptop',
@@ -176,17 +181,33 @@ export const PORTFOLIO: { id: string; title: string; line: string; items: WorkIt
   {
     id: 'bridal', title: 'Bridal', line: 'Polished, timeless and built to last from the first look to the last dance.',
     items: [
-      { kind: 'photo', plate: 'bride-veil', alt: 'A bride with a low, soft updo and a veil in the wind', span: 'big' },
+      { kind: 'photo', plate: 'gown-seated', alt: 'A bride seated in a strapless gown with a black bow and gloves, soft high updo with loose tendrils', span: 'big' },
+      { kind: 'photo', plate: 'bw-updo', alt: 'Black-and-white portrait of a bride with a sculpted high updo', span: 'big' },
+      { kind: 'photo', plate: 'bride-veil', alt: 'A bride with a low, soft updo and a veil in the wind' },
       { kind: 'film', film: MEDIA.heroFilm, span: 'tall' },
+      { kind: 'photo', plate: 'bouquet-bride', alt: 'A blonde bride holding her bouquet, soft low updo with face-framing pieces' },
       { kind: 'photo', plate: 'autumn-lookback', alt: 'A bride in a beaded gown looking back, polished waves' },
+      { kind: 'film', film: MEDIA.fittingFilm, span: 'tall' },
+      { kind: 'photo', plate: 'veil-kiss', alt: 'A bride and groom kiss; her hair in a sleek low updo under a long veil' },
       { kind: 'photo', plate: 'autumn-embrace', alt: 'A bride with a sleek low bun, autumn light' },
       { kind: 'photo', plate: 'first-dance', alt: 'The first dance under a white tent' },
+      { kind: 'photo', plate: 'holiday-street', alt: 'A bride in a ballgown outside a hotel dressed in red holiday florals, hair in an updo' },
+    ],
+  },
+  {
+    id: 'updos', title: 'Updos', line: 'Buns, twists and texture, up close.',
+    items: [
+      { kind: 'photo', plate: 'blonde-bun', alt: 'A blonde textured high bun with loose curls, in profile' },
+      { kind: 'film', film: MEDIA.reelBun, span: 'tall' },
+      { kind: 'photo', plate: 'dark-updo', alt: 'A dark, textured twisted updo with one curled tendril, from behind' },
+      { kind: 'film', film: MEDIA.reelLowBun, span: 'tall' },
     ],
   },
   {
     id: 'getting-ready', title: 'Getting ready', line: 'The morning of: the bride, her mother, her party — everyone camera-ready on time.',
     items: [
       { kind: 'photo', plate: 'bride-mother', alt: 'A bride and her mother getting ready, soft updos', span: 'wide' },
+      { kind: 'photo', plate: 'soft-waves-robe', alt: 'A bride in her robe on the wedding morning, soft waves framing her face' },
       { kind: 'photo', plate: 'prosecco', alt: 'A bride and bridesmaids getting ready, slicked ponytails and buns' },
       { kind: 'photo', plate: 'bridesmaids', alt: 'A bride and six bridesmaids in pale yellow', span: 'wide' },
     ],
@@ -196,6 +217,7 @@ export const PORTFOLIO: { id: string; title: string; line: string; items: WorkIt
     items: [
       { kind: 'photo', plate: 'boat', alt: 'A couple on a boat; her hair in a soft half-up style', span: 'big' },
       { kind: 'film', film: MEDIA.cineFilm, span: 'tall' },
+      { kind: 'film', film: MEDIA.reelWaves, span: 'tall' },
     ],
   },
   {
@@ -214,10 +236,14 @@ export const PORTFOLIO: { id: string; title: string; line: string; items: WorkIt
 export const FEATURED: WorkItem[] = [
   { kind: 'photo', plate: 'bride-veil', alt: 'A bride with a low, soft updo and a veil in the wind' },
   { kind: 'film', film: MEDIA.heroFilm },
+  { kind: 'photo', plate: 'gown-seated', alt: 'A bride seated in a strapless gown with a black bow and gloves, soft high updo with loose tendrils' },
+  { kind: 'photo', plate: 'bouquet-bride', alt: 'A blonde bride holding her bouquet, soft low updo with face-framing pieces' },
   { kind: 'photo', plate: 'bride-mother', alt: 'A bride and her mother getting ready, soft updos' },
+  { kind: 'film', film: MEDIA.fittingFilm },
+  { kind: 'photo', plate: 'bw-updo', alt: 'Black-and-white portrait of a bride with a sculpted high updo' },
+  { kind: 'photo', plate: 'veil-kiss', alt: 'A bride and groom kiss; her hair in a sleek low updo under a long veil' },
   { kind: 'photo', plate: 'autumn-lookback', alt: 'A bride in a beaded gown looking back, polished waves' },
-  { kind: 'photo', plate: 'bridesmaids', alt: 'A bride and six bridesmaids in pale yellow' },
-  { kind: 'photo', plate: 'autumn-embrace', alt: 'A bride with a sleek low bun, autumn light' },
+  { kind: 'photo', plate: 'dark-updo', alt: 'A dark, textured twisted updo with one curled tendril, from behind' },
 ];
 
 /** Her own "Need makeup recommendations?" board (bridal reference brochure), as native text.

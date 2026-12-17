@@ -43,3 +43,28 @@ recordings were cropped to 9:16, scaled to 720×1280, stripped of audio and give
 | reel-bride | 7.7 s | Bride, sleek half-up style, getting-ready room | Home work tiles + brides section, About strip, Bridal row, Work/Bridal |
 
 `og-default.jpg` (1200×630) is a crop of bride-veil.jpg.
+
+## Second batch · "bridal best" from her Instagram (Dec 2026)
+
+Imported with `scripts/media/import-bridal-best.sh`. Three items in the batch were already on the
+site and were not imported again: the bride with her mother (= bride-mother), the bridesmaids with
+the bottle (= prosecco) and the sleek half-up bride clip (= reel-bride).
+
+| File | Shows | Used |
+|---|---|---|
+| gown-seated.jpg | Styled shoot: bride seated in a strapless gown, soft high updo | Home black-block photo, Portfolio/Bridal, Bridal carousel |
+| bw-updo.jpg | Same shoot, black and white, sculpted high updo | Home photo band, Portfolio/Bridal, Bridal carousel |
+| holiday-street.jpg | Same shoot, outside the hotel in holiday florals | Home photo band, Portfolio/Bridal |
+| bouquet-bride.jpg | Blonde bride with bouquet, soft low updo | Home "Bridal" card, Portfolio/Bridal, Bridal carousel |
+| veil-kiss.jpg | Bride and groom kiss, sleek low updo, long veil | Portfolio/Bridal, Bridal carousel |
+| blonde-bun.jpg | Blonde textured high bun, profile | Portfolio/Updos |
+| dark-updo.jpg | Dark twisted updo from behind | Home "Updos" card, Portfolio/Updos, Bridal carousel |
+| soft-waves-robe.jpg | Bride in her robe, soft waves | Portfolio/Getting ready |
+| fitting-film (3:4, 11.5 s) | Same styled shoot: the updo being finished, then the bride turning | Home photo band, Portfolio/Bridal, Bridal carousel |
+| reel-bun (4:5, 8.6 s) | Blonde textured high bun, front and profile. Caption cropped away | Portfolio/Updos |
+| reel-lowbun (4:5, 6.6 s) | Sleek textured low bun being finished. Caption cropped away | Portfolio/Updos |
+| reel-waves (4:5, 13.7 s) | Blonde glam waves. Caption cropped away | Portfolio/Occasions |
+
+To confirm with Kass before the real site launches: the styled-shoot photographs (gown-seated,
+bw-updo, holiday-street) and the wedding photographs are photographers' images taken from her
+Instagram; she should confirm she may use them on her website and whether a photo credit is wanted.
