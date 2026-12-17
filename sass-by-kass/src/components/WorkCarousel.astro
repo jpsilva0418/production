@@ -33,7 +33,6 @@ const LOOP = [...FEATURED.map((item) => ({ item, clone: false })), ...FEATURED.m
       <ul class="gs-trk" id="gsTrk" tabindex="0" aria-label="A selection of Kass’s bridal work — scroll for more">
         {LOOP.map(({ item, clone }) => <li class="gs-it" data-clone={clone ? '' : undefined} aria-hidden={clone ? 'true' : undefined} inert={clone}><WorkTile item={item} sizes="(max-width:899px) 44vw, 290px" widths={[320, 480, 800]} /></li>)}
       </ul>
-      <button type="button" class="drift-tg" id="gsPause" aria-controls="gsTrk" aria-pressed="false" hidden><span class="sr-only">Pause the moving photos</span><i aria-hidden="true"></i></button>
     </div>
   </div>
 </section>

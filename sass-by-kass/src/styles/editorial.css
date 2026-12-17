@@ -8,13 +8,16 @@
    Proposed handoff tokens: plaster #F8F6F1 · ivory #EEEAE2 · ink #22334C · navy #243B59 ·
    powder #A9C4D6 · wash #E2EAF0 · rule #C9C8C1. Loaded after palettes.css so it wins. */
 body.ed{
-  --ivory:#F7F1E7; --linen:#EFE5D5; --paper:#FCF9F4; --blush:#E3ECF2;
-  --leaf:#243B59; --leaf-2:#2F4B70; --leaf-deep:#1B2D45;
-  --moss:#5F7FA8; --sage:#A9C4D6; --sage-band:#E2EAF0;
+  /* taken from her logo: the beige card, the powder-blue SBK (#9CBAD2), the navy script (#2A426C).
+     Sections step through them in the logo's own order: beige hero, light ivory gallery,
+     powder-blue kind words, navy footer. */
+  --ivory:#F3EADB; --linen:#EBDFCB; --paper:#FDFBF7; --blush:#FBF8F2; --powder:#CCDCE9;
+  --leaf:#2A426C; --leaf-2:#35507F; --leaf-deep:#1F3150;
+  --moss:#5F7FA8; --sage:#9CBAD2; --sage-band:#E2EAF0;
   --petal:#E2EAF0; --petal-deep:#A9C4D6;
-  --brass:#55627A; --gold-lt:#EADAC1;
-  --ink:#22334C; --ink-soft:#3E4D61;
-  --rule:#D8CBB6;
+  --brass:#5B6880; --gold-lt:#EADAC1;
+  --ink:#1F3150; --ink-soft:#3B4A60;
+  --rule:#DDCDB3; --rule-light:#E6DAC6;
   --hair:rgba(36,59,89,.14); --hair-strong:rgba(36,59,89,.3);
   --hairdk:rgba(238,234,226,.2); --hairdk-strong:rgba(238,234,226,.4);
   --display:'Gilda Display','Didot','Bodoni 72',Georgia,'Times New Roman',serif;

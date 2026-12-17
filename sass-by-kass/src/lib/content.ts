@@ -105,6 +105,19 @@ export const REVIEWS: { title: string; body: string[] }[] = [
   },
 ];
 
+/** Home "kind words": one exact sentence from each review (founder asked for a slightly longer
+ *  home page, Dec 2026). Each quote must appear word for word in its review; the build fails if not. */
+export const HOME_QUOTES: { quote: string; from: string }[] = [
+  { quote: 'All the girls looked fabulous and were so happy with their hair.', from: 'Highly Recommend!' },
+  { quote: 'Everyone’s hair lasted well over 12 hours.', from: 'Amazing Experience' },
+  { quote: 'I did a lot of dancing and my updo kept perfectly throughout.', from: 'Would definitely recommend!' },
+  { quote: 'She did 9 people’s hair and got us AHEAD of schedule.', from: 'Hire Hire Hire' },
+];
+for (const q of HOME_QUOTES) {
+  const r = REVIEWS.find((x) => x.title === q.from);
+  if (!r || !r.body.some((p) => p.includes(q.quote))) throw new Error(`HOME_QUOTES: "${q.quote}" is not verbatim in "${q.from}"`);
+}
+
 export const REVIEWS_EMPTY = {
   heading: 'Kind words, word for word.',
   body: 'Reviews from Kass’s brides and salon clients will be published here exactly as they were written, with their permission.',

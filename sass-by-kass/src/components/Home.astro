@@ -11,7 +11,7 @@
  *  BIOGRAPHY: temporary text until Kass sends hers — replace INTRO in src/lib/content.ts. */
 import Plate from './Plate.astro';
 import WorkCarousel from './WorkCarousel.astro';
-import { SITE, ext, INTRO, MEDIA, PATHS } from '../lib/content';
+import { SITE, ext, INTRO, MEDIA, PATHS, HOME_QUOTES } from '../lib/content';
 ---
 <section class="hm" aria-labelledby="hmH1">
   <div class="hm-in">
@@ -41,6 +41,30 @@ import { SITE, ext, INTRO, MEDIA, PATHS } from '../lib/content';
   </div>
 </section>
 <WorkCarousel variant="strip" />
+
+<!-- kind words: one exact sentence from each of her four reviews, then the full page -->
+<section class="hq" aria-labelledby="hqH">
+  <div class="hq-in">
+    <div class="hq-top">
+      <div>
+        <p class="hq-k">Kind words</p>
+        <h2 class="hq-h" id="hqH">From her brides.</h2>
+      </div>
+      <a class="hq-more" href={SITE.links.reviews}>Read all four reviews <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="hq-list">
+      {HOME_QUOTES.map((q) => (
+        <li class="hq-it">
+          <figure class="hq-f">
+            <span class="hq-m" aria-hidden="true">“</span>
+            <blockquote class="hq-q"><p>{q.quote}</p></blockquote>
+            <figcaption class="hq-c">From “{q.from}”</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
 
 <style>
   /* ===== intro: portrait left · About Me right (max 980px) ===== */
@@ -99,4 +123,40 @@ import { SITE, ext, INTRO, MEDIA, PATHS } from '../lib/content';
     .hm-s{font-size:.875rem}
     .hm-path{font-size:.95rem;padding:8px 9px}
   }
+  /* ===== kind words ===== */
+  .hq{--hq-rule:rgba(31,49,80,.16);background:var(--powder);padding:64px 0 70px}
+  .hq-in{width:var(--ed-wrap);max-width:1160px;margin-inline:auto}
+  .hq-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:30px}
+  .hq-k{font-family:var(--utility);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#3F5374;margin:0 0 10px}
+  .hq-h{font-family:var(--display);font-weight:400;font-size:32px;line-height:1.05;letter-spacing:-.03em;color:var(--ink);margin:0}
+  .hq-more{font-family:var(--utility);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);padding-bottom:4px;border-bottom:1px solid currentColor;white-space:nowrap}
+  .hq-more:hover{color:var(--leaf-2)}
+  .hq-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hq-rule)}
+  .hq-it{padding:26px 26px 4px;border-left:1px solid var(--hq-rule)}
+  .hq-it:first-child{border-left:0;padding-left:0}
+  .hq-f{margin:0;display:flex;flex-direction:column;height:100%}
+  .hq-m{font-family:var(--display);font-size:3.4rem;line-height:.7;color:var(--blush);height:26px}
+  .hq-q{margin:0 0 18px;flex:1}
+  .hq-q p{font-family:var(--display);font-size:1.4rem;line-height:1.28;letter-spacing:-.015em;color:var(--ink);margin:0}
+  .hq-c{font-family:var(--utility);font-size:.6875rem;letter-spacing:.05em;text-transform:uppercase;color:#3F5374}
+  @media(max-width:899px){
+    .hq-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .hq-it:nth-child(3){border-left:0;padding-left:0}
+    .hq-it:nth-child(n+3){border-top:1px solid var(--hq-rule);margin-top:22px}
+  }
+  @media(max-width:699px){
+    .hq{padding:40px 0 44px}
+    .hq-top{margin-bottom:18px}
+    .hq-k{font-size:.625rem;letter-spacing:.06em;margin-bottom:6px}
+    .hq-h{font-size:26px}
+    .hq-more{font-size:.66rem}
+    .hq-list{grid-template-columns:minmax(0,1fr)}
+    .hq-it,.hq-it:nth-child(n){padding:18px 0;border-left:0;margin-top:0}
+    .hq-it+.hq-it{border-top:1px solid var(--hq-rule)}
+    .hq-f{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:6px}
+    .hq-m{font-size:2.6rem;height:auto;line-height:.85;grid-row:span 2}
+    .hq-q{margin-bottom:8px}
+    .hq-q p{font-size:1.2rem}
+  }
+  @media(max-width:399px){.hq-top{flex-direction:column;align-items:flex-start}}
 </style>
