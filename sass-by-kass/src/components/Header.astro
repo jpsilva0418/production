@@ -10,6 +10,7 @@
  *  contacts, and both booking buttons. Pages that have not moved to the editorial direction yet
  *  keep the previous overlay header (the else branch), unchanged.
  *  Menu logic (scroll lock, focus trap, Escape, close-on-navigate) lives in BaseLayout's runtime. */
+import Arrow from './Arrow.astro';
 import Logo from './Logo.astro';
 import { SITE, TEL, SMS, ext } from '../consts';
 interface Props { light?: boolean; prologue?: boolean; current?: string; editorial?: boolean }
@@ -29,7 +30,7 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current ==
       <nav class="hd-nav" aria-label="Primary">
         {ED_NAV.map((n) => {
           const out = n.href.startsWith('http');
-          return <a href={n.href} {...ext(n.href)} aria-current={!out && isCurrent(n.href) ? 'page' : undefined}>{n.label}{out && <><span class="hd-out" aria-hidden="true">&#8599;</span><span class="sr-only"> (GlossGenius booking)</span></>}</a>;
+          return <a href={n.href} {...ext(n.href)} aria-current={!out && isCurrent(n.href) ? 'page' : undefined}>{n.label}{out && <><Arrow dir="out" class="hd-out" /><span class="sr-only"> (GlossGenius booking)</span></>}</a>;
         })}
       </nav>
       <button class="menu-btn" id="menuOpen" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Menu</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
@@ -61,7 +62,7 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current ==
     <ul class="menu-list">
       <li><a href="/" aria-current={current === '/' ? 'page' : undefined}><span class="mlb">Home</span><span class="mnote">Start here</span></a></li>
       {SITE.nav.map((n) => (
-        <li><a href={n.href} {...ext(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined}><span class="mlb">{n.label}{editorial && n.href.startsWith('http') && <span class="hd-out" aria-hidden="true"> &#8599;</span>}</span><span class="mnote">{n.note}</span></a></li>
+        <li><a href={n.href} {...ext(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined}><span class="mlb">{n.label}{editorial && n.href.startsWith('http') && <Arrow dir="out" class="hd-out hd-out--m" />}</span><span class="mnote">{n.note}</span></a></li>
       ))}
       {editorial && <li><a href={SITE.bridal} aria-current={isCurrent(SITE.bridal) ? 'page' : undefined}><span class="mlb">Bridal Inquiry</span><span class="mnote">Weddings and bridal parties</span></a></li>}
     </ul>
@@ -107,11 +108,12 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current ==
   .hd--ed .hd-in,.hd--ed.hd--stuck .hd-in{width:var(--ed-wrap);min-height:0;height:78px;padding-block:0}
   .hd--ed .hd-logo{padding:0;min-height:44px}
   .hd--ed .hd-mark,.hd--ed.hd--stuck .hd-mark{height:56px;width:auto}
-  .hd--ed .hd-nav{gap:26px}
-  .hd--ed .hd-nav a{font-family:var(--utility);font-weight:400;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);padding:.55em 0}
+  .hd--ed .hd-nav{gap:30px}
+  .hd--ed .hd-nav a{display:inline-flex;align-items:center;font-family:var(--utility);font-weight:500;font-size:.6875rem;letter-spacing:var(--track);text-transform:uppercase;color:var(--ink);padding:.7em 0}
   .hd--ed .hd-nav a::after{bottom:.25em}
   .hd--ed .hd-nav a[aria-current="page"]{color:var(--ink)}
-  .hd-out{display:inline-block;margin-left:.2em;font-size:.9em}
+  .hd-out{margin-left:.35em;width:.95em;height:.95em}
+  .hd-out--m{width:.5em;height:.5em;margin-left:.25em;vertical-align:.25em;color:var(--sage)}
   .hd--ed .menu-btn{display:none;width:44px;height:44px;justify-content:center;padding:0}
   .hd--ed .menu-btn .bars{gap:5px}
   .hd--ed .menu-btn .bars i{width:22px;height:1.5px;background:var(--ink)}
@@ -123,19 +125,20 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current ==
   }
 
   /* ---- editorial menu: plaster sheet, navy type (no full-screen navy canvas) ---- */
-  .menu--ed{background:var(--ivory);color:var(--ink)}
+  .menu--ed{background:var(--blush);color:var(--ink)}
   .menu--ed .menu-top{width:var(--ed-wrap);min-height:0;height:64px;padding-block:0;border-bottom:1px solid var(--rule)}
   .menu--ed .menu-top .hd-mark{height:43px}
-  .menu--ed .menu-close{color:var(--ink);letter-spacing:.14em}
+  .menu--ed .menu-close{color:var(--ink);font-family:var(--utility);font-weight:500;font-size:.6875rem;letter-spacing:var(--track)}
   .menu--ed .menu-close .x{color:var(--ink)}
   .menu--ed .menu-body{width:var(--ed-wrap);justify-content:flex-start;padding-block:clamp(1.2rem,4vh,2.4rem)}
   .menu--ed .menu-list a{border-color:var(--rule);padding:clamp(.6rem,1.6vh,.9rem) 0}
   .menu--ed .menu-list li:first-child a{border-top:0}
-  .menu--ed .menu-list .mlb{color:var(--ink);font-size:clamp(1.6rem,4.2vh,2.2rem);font-weight:400;letter-spacing:-.03em}
-  .menu--ed .menu-list .mnote{color:var(--brass);font-family:var(--utility);font-style:normal;font-size:.75rem;letter-spacing:.02em}
+  .menu--ed .menu-list .mlb{color:var(--ink);font-size:clamp(1.75rem,4.4vh,2.3rem);font-weight:400;letter-spacing:-.015em}
+  .menu--ed .menu-list .mnote{color:var(--brass);font-family:var(--utility);font-style:normal;font-weight:500;font-size:.625rem;letter-spacing:.18em;text-transform:uppercase}
   .menu--ed .menu-list a:hover .mlb,.menu--ed .menu-list a:focus-visible .mlb{color:var(--leaf)}
   .menu--ed .menu-list a[aria-current="page"] .mlb{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
-  .menu--ed .menu-sub a{color:var(--brass);letter-spacing:.14em}
+  .menu--ed .menu-sub{flex-direction:column;align-items:flex-start;gap:2px;margin-top:clamp(1.4rem,4vh,2.4rem)}
+  .menu--ed .menu-sub a{font-family:var(--utility);font-weight:500;font-size:.6875rem;color:var(--brass);letter-spacing:var(--track);text-transform:uppercase;min-height:40px;display:inline-flex;align-items:center}
   .menu--ed .menu-sub a:hover,.menu--ed .menu-sub a:focus-visible{color:var(--leaf)}
-  .menu--ed .menu-foot{width:var(--ed-wrap);border-color:var(--rule);color:var(--brass);letter-spacing:.14em}
+  .menu--ed .menu-foot{width:var(--ed-wrap);border-color:var(--rule);color:var(--brass);font-family:var(--utility);font-weight:500;font-size:.5625rem;letter-spacing:.2em;flex-wrap:wrap;gap:4px 16px}
 </style>

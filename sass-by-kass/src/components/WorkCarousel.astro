@@ -2,6 +2,7 @@
 /** The bridal-portfolio carousel on /bridal: a native scroll track with prev / next / dots that
  *  drifts sideways on its own (see AUTO-DRIFT below), on every screen size. */
 import WorkTile from './WorkTile.astro';
+import Arrow from './Arrow.astro';
 import { SITE, ext, WORK, SECTION_LABELS, FEATURED } from '../lib/content';
 /* `strip` (Rev 05 home): the same FEATURED photos and reel, as one short gallery band —
    3-4 tiles visible on desktop with prev/next for the rest, ~2 visible and swipeable on phones,
@@ -23,10 +24,10 @@ const LOOP = [...FEATURED.map((item) => ({ item, clone: false })), ...FEATURED.m
       <h2 id="gsH">{WORK.heading[0]} {WORK.heading[1]}</h2>
       <div class="gs-tools">
         <div class="gs-arrows">
-          <button type="button" class="gs-arr" id="gsPrev" aria-label="Previous photos" aria-controls="gsTrk">&larr;</button>
-          <button type="button" class="gs-arr" id="gsNext" aria-label="More photos" aria-controls="gsTrk">&rarr;</button>
+          <button type="button" class="gs-arr" id="gsPrev" aria-label="Previous photos" aria-controls="gsTrk"><Arrow dir="left" /></button>
+          <button type="button" class="gs-arr" id="gsNext" aria-label="More photos" aria-controls="gsTrk"><Arrow /></button>
         </div>
-        <a class="gs-more" href={SITE.links.portfolio}>View portfolio <span aria-hidden="true">&rarr;</span></a>
+        <a class="gs-more" href={SITE.links.portfolio}>View portfolio <Arrow /></a>
       </div>
     </div>
     <div class="gs-seq">
@@ -77,35 +78,36 @@ const LOOP = [...FEATURED.map((item) => ({ item, clone: false })), ...FEATURED.m
 
   /* ===== strip (home) ===== */
   .gs-seq{position:relative}
-  .gs{background:var(--blush);padding:26px 0 30px}
+  .gs{background:var(--blush);padding:76px 0 72px}
   .gs-in{width:var(--ed-wrap,var(--wrap));margin-inline:auto}
-  .gs-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
-  .gs-top h2{font-family:var(--display);font-weight:400;font-size:32px;line-height:1.05;letter-spacing:-.03em;color:var(--ink)}
+  .gs-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px}
+  .gs-top h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1.05;letter-spacing:-.015em;color:var(--ink)}
   .gs-tools{display:flex;align-items:center;gap:18px;flex:none}
-  .gs-more{font-family:var(--utility);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);white-space:nowrap;border-bottom:1px solid currentColor;padding:6px 0 3px;min-height:24px}
+  .gs-more{display:inline-flex;align-items:center;gap:10px;font-family:var(--utility);font-weight:500;font-size:.6875rem;letter-spacing:var(--track,.2em);text-transform:uppercase;color:var(--ink);white-space:nowrap;border-bottom:1px solid currentColor;padding:8px 0 5px;min-height:24px}
   .gs-more:hover,.gs-more:focus-visible{color:var(--leaf)}
   .gs-arrows{display:flex;gap:6px}
-  .gs-arr{width:40px;height:40px;border:1px solid var(--hair-strong);background:transparent;color:var(--ink);border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:.95rem;transition:background .3s,color .3s,opacity .3s}
+  .gs-arr{width:44px;height:44px;border:1px solid var(--hair-strong);background:transparent;color:var(--ink);border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:.95rem;transition:background .3s,color .3s,opacity .3s}
   .gs-arr:hover:not([disabled]),.gs-arr:focus-visible{background:var(--leaf);color:#fff;border-color:var(--leaf)}
   .gs-arr[disabled]{opacity:.3;cursor:default}
   .gs-arrows[hidden]{display:none}
-  .gs-trk{list-style:none;margin:0;padding:0 0 2px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .gs-trk{list-style:none;margin:0;padding:0 0 2px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
   .gs-trk::-webkit-scrollbar{display:none}
   .gs-trk:focus-visible{outline:2px solid #486C93;outline-offset:4px}
-  .gs-it{flex:0 0 calc((100% - 36px) / 4);scroll-snap-align:start;min-width:0}
-  .gs-it :global(.tile-ph),.gs-it :global(.film){aspect-ratio:1.2;border-radius:0}
+  .gs-it{flex:0 0 calc((100% - 48px) / 4);scroll-snap-align:start;min-width:0}
+  .gs-it :global(.tile-ph),.gs-it :global(.film){aspect-ratio:4/5;border-radius:0}
   .gs-it :global(.film-lbl){left:10px;bottom:9px}
-  @media(max-width:1099px){.gs-it{flex-basis:calc((100% - 24px) / 3)}}
+  @media(max-width:1099px){.gs-it{flex-basis:calc((100% - 32px) / 3)}}
   @media(max-width:899px){
-    .gs{padding:20px 0 22px}
-    .gs-top{align-items:baseline;margin-bottom:14px}
+    .gs{padding:52px 0 44px}
+    .gs-top{align-items:baseline;margin-bottom:20px}
     .gs-top h2{font-size:26px}
     .gs-arrows{display:none}
     .gs-trk{gap:10px;scroll-padding-inline:0}
     .gs-it{flex-basis:44%}
-    .gs-it :global(.tile-ph),.gs-it :global(.film){aspect-ratio:1/1.15}
+    .gs-it :global(.tile-ph),.gs-it :global(.film){aspect-ratio:4/5}
   }
-  @media(max-width:399px){.gs-top h2{font-size:23px}.gs-more{font-size:.66rem}}
+  @media(max-width:899px){.gs-more{font-size:.625rem;letter-spacing:.16em}}
+  @media(max-width:399px){.gs-top h2{font-size:23px}.gs-more{font-size:.58rem;letter-spacing:.12em}}
   @media(max-width:339px){.gs-top{flex-wrap:wrap;gap:6px}}
 
   /* ===== full (bridal page carousel) ===== */

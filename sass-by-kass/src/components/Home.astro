@@ -11,6 +11,7 @@
  *  BIOGRAPHY: temporary text until Kass sends hers — replace INTRO in src/lib/content.ts. */
 import Plate from './Plate.astro';
 import WorkCarousel from './WorkCarousel.astro';
+import Arrow from './Arrow.astro';
 import { SITE, ext, INTRO, MEDIA, PATHS, HOME_QUOTES } from '../lib/content';
 ---
 <section class="hm" aria-labelledby="hmH1">
@@ -32,7 +33,7 @@ import { SITE, ext, INTRO, MEDIA, PATHS, HOME_QUOTES } from '../lib/content';
         return (
           <a class:list={['hm-path', `hm-path--${p.key}`]} href={p.href} {...ext(p.href)}>
             <span>{p.title}</span>
-            <span class="hm-path-i" aria-hidden="true">{out ? '\u2197' : '\u2192'}</span>
+            <Arrow dir={out ? 'out' : 'right'} class="hm-path-i" />
             {out && <span class="sr-only"> — book on GlossGenius</span>}
           </a>
         );
@@ -42,121 +43,146 @@ import { SITE, ext, INTRO, MEDIA, PATHS, HOME_QUOTES } from '../lib/content';
 </section>
 <WorkCarousel variant="strip" />
 
-<!-- kind words: one exact sentence from each of her four reviews, then the full page -->
+<!-- kind words: one exact sentence from each of her four reviews, shown one at a time -->
 <section class="hq" aria-labelledby="hqH">
   <div class="hq-in">
-    <div class="hq-top">
-      <div>
-        <p class="hq-k">Kind words</p>
-        <h2 class="hq-h" id="hqH">From her brides.</h2>
-      </div>
-      <a class="hq-more" href={SITE.links.reviews}>Read all four reviews <span aria-hidden="true">→</span></a>
-    </div>
-    <ul class="hq-list">
-      {HOME_QUOTES.map((q) => (
-        <li class="hq-it">
-          <figure class="hq-f">
-            <span class="hq-m" aria-hidden="true">“</span>
-            <blockquote class="hq-q"><p>{q.quote}</p></blockquote>
-            <figcaption class="hq-c">From “{q.from}”</figcaption>
-          </figure>
-        </li>
+    <h2 class="hq-k" id="hqH">Kind words</h2>
+    <div class="hq-stage" id="hqStage">
+      {HOME_QUOTES.map((q, i) => (
+        <figure class:list={['hq-slide', { 'is-on': i === 0 }]} id={`hq${i}`} aria-hidden={i === 0 ? undefined : 'true'}>
+          <span class="hq-m" aria-hidden="true">“</span>
+          <blockquote class="hq-q"><p>{q.quote}</p></blockquote>
+          <figcaption class="hq-c">From “{q.from}”</figcaption>
+        </figure>
       ))}
-    </ul>
+    </div>
+    <div class="hq-nav" role="group" aria-label="Choose a quote">
+      {HOME_QUOTES.map((_, i) => <button type="button" class="hq-dot" data-i={i} aria-controls={`hq${i}`} aria-current={i === 0 ? 'true' : undefined} aria-label={`Quote ${i + 1} of ${HOME_QUOTES.length}`}>{String(i + 1).padStart(2, '0')}</button>)}
+    </div>
+    <a class="hq-more" href={SITE.links.reviews}>Read all four reviews <Arrow /></a>
   </div>
 </section>
 
-<style>
-  /* ===== intro: portrait left · About Me right (max 980px) ===== */
-  .hm{padding:44px 0 36px}
-  .hm-in{width:var(--ed-wrap);max-width:980px;margin-inline:auto}
-  .hm-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);column-gap:clamp(40px,6vw,80px);align-items:center}
-  .hm-fig{margin:0;position:relative;padding:8px 0 0 8px}
-  /* one hairline offset frame (the handoff's only ornament) */
-  .hm-fig::before{content:"";position:absolute;left:0;top:0;right:8px;bottom:8px;border:1px solid #98AAB7}
-  .hm-portrait{position:relative;aspect-ratio:380/450;overflow:hidden;background:var(--linen)}
-  .hm-portrait :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-  .hm-k{font-family:var(--utility);font-weight:400;font-size:.75rem;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin:0 0 14px}
-  .hm-h{font-family:var(--display);font-weight:400;font-size:clamp(3.2rem,4.4vw,4rem);line-height:1;letter-spacing:-.035em;color:var(--ink);margin:0 0 18px}
-  .hm-lead{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,1.7vw,1.5rem);line-height:1.25;letter-spacing:-.015em;color:var(--ink);margin:0 0 16px;max-width:30em}
-  .hm-s{font-family:var(--utility);font-weight:400;font-size:.875rem;line-height:1.7;letter-spacing:.01em;color:var(--ink-soft);margin:0 0 10px;max-width:46ch}
-  .hm-s--last{margin:16px 0 0;color:var(--brass)}
+<script>
+  /* one quote at a time, a slow crossfade every 7s; stops while hovered or focused, when the tab
+     is hidden, and never runs under reduced motion. The numbers let anyone pick a quote. */
+  const stage = document.getElementById('hqStage');
+  if (stage) {
+    const slides = Array.from(stage.querySelectorAll<HTMLElement>('.hq-slide'));
+    const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('.hq-dot'));
+    const box = stage.closest('.hq') as HTMLElement;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let at = 0, held = false;
+    const show = (n: number) => {
+      at = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => { s.classList.toggle('is-on', i === at); if (i === at) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
+      dots.forEach((d, i) => { if (i === at) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    };
+    dots.forEach((d) => d.addEventListener('click', () => { show(+d.dataset.i!); last = performance.now(); }));
+    box.addEventListener('pointerenter', (e) => { if ((e as PointerEvent).pointerType === 'mouse') held = true; });
+    box.addEventListener('pointerleave', () => { held = false; });
+    box.addEventListener('focusin', () => { held = true; });
+    box.addEventListener('focusout', () => { held = false; });
+    let last = performance.now();
+    if (!reduced) setInterval(() => {
+      const now = performance.now();
+      if (held || document.hidden) { last = now; return; }
+      if (now - last >= 7000) { show(at + 1); last = now; }
+    }, 500);
+  }
+</script>
 
-  /* ===== the two links, under the entire intro ===== */
-  .hm-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
-  .hm-path{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:10px 18px;border:1px solid var(--leaf);
-    font-family:var(--display);font-weight:400;font-size:1.45rem;line-height:1.1;letter-spacing:-.02em;transition:background .3s,color .3s,border-color .3s}
-  .hm-path--bridal{background:var(--leaf);color:var(--ivory)}
+<style>
+  /* ===== Rev 05.4 quiet luxury. Intro: portrait LEFT · About Me RIGHT, on a soft beige ground ===== */
+  .hm{background:var(--linen);padding:84px 0 76px}
+  .hm-in{width:var(--ed-wrap);max-width:1040px;margin-inline:auto}
+  .hm-grid{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);column-gap:clamp(44px,7vw,96px);align-items:center}
+  .hm-fig{margin:0;position:relative;padding:14px 0 0 14px}
+  /* one fine powder-blue frame, offset — the only ornament */
+  .hm-fig::before{content:"";position:absolute;left:0;top:0;right:14px;bottom:14px;border:1px solid var(--sage)}
+  .hm-portrait{position:relative;aspect-ratio:390/470;overflow:hidden;background:var(--rule-light)}
+  .hm-portrait :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+  .hm-k{display:flex;align-items:center;gap:14px;font-family:var(--utility);font-weight:500;font-size:.6875rem;line-height:1.5;letter-spacing:var(--track);text-transform:uppercase;color:var(--brass);margin:0 0 22px}
+  .hm-k::before{content:"";flex:none;width:36px;height:1px;background:var(--sage)}
+  .hm-h{font-family:var(--display);font-weight:400;font-size:clamp(3.4rem,5vw,4.75rem);line-height:1;letter-spacing:-.02em;color:var(--ink);margin:0 0 24px}
+  .hm-lead{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,1.8vw,1.55rem);line-height:1.4;letter-spacing:-.005em;color:var(--ink);margin:0 0 22px;max-width:30em}
+  .hm-s{font-family:var(--utility);font-weight:300;font-size:1rem;line-height:1.85;color:var(--ink-soft);margin:0 0 12px;max-width:46ch}
+  .hm-s--last{margin:22px 0 0;font-family:var(--display);font-size:1.15rem;line-height:1.45;color:var(--leaf)}
+
+  /* ===== the two links: quiet, spaced capitals ===== */
+  .hm-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:52px}
+  .hm-path{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 26px;border:1px solid var(--leaf);
+    font-family:var(--utility);font-weight:500;font-size:.75rem;line-height:1.2;letter-spacing:var(--track);text-transform:uppercase;transition:background .4s,color .4s,border-color .4s}
+  .hm-path--bridal{background:var(--leaf);color:#fff}
   .hm-path--salon{background:transparent;color:var(--leaf)}
-  .hm-path:hover,.hm-path:focus-visible{background:var(--blush);color:var(--ink)}
-  .hm-path-i{font-family:var(--utility);font-size:1.15rem;line-height:1;transition:transform .3s}
-  .hm-path--bridal:hover .hm-path-i{transform:translateX(3px)}
-  .hm-path--salon:hover .hm-path-i{transform:translate(2px,-2px)}
+  .hm-path--bridal:hover,.hm-path--bridal:focus-visible{background:var(--leaf-deep);border-color:var(--leaf-deep)}
+  .hm-path--salon:hover,.hm-path--salon:focus-visible{background:var(--leaf);color:#fff}
+  .hm-path :global(.hm-path-i){width:16px;height:16px;transition:transform .4s}
+  .hm-path--bridal:hover :global(.hm-path-i){transform:translateX(4px)}
+  .hm-path--salon:hover :global(.hm-path-i){transform:translate(2px,-2px)}
+
+  /* ===== kind words: one quote at a time, centred, lots of air ===== */
+  .hq{background:var(--ivory);padding:104px 0 96px;text-align:center;border-top:1px solid var(--rule-light)}
+  .hq-in{width:var(--ed-wrap);max-width:880px;margin-inline:auto}
+  .hq-k{display:flex;align-items:center;justify-content:center;gap:18px;font-family:var(--utility);font-weight:500;font-size:.6875rem;line-height:1.5;letter-spacing:var(--track);text-transform:uppercase;color:var(--brass);margin:0}
+  .hq-k::before,.hq-k::after{content:"";width:44px;height:1px;background:var(--sage)}
+  .hq-stage{display:grid;margin-top:34px}
+  .hq-slide{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 0s linear 1s}
+  .hq-slide.is-on{opacity:1;visibility:visible;transition:opacity 1s ease .15s,visibility 0s}
+  .hq-m{display:block;font-family:var(--display);font-size:4.6rem;line-height:1;height:44px;color:var(--sage)}
+  .hq-q{margin:0}
+  .hq-q p{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,3.3vw,2.65rem);line-height:1.24;letter-spacing:-.015em;color:var(--ink);margin:0 auto;max-width:24ch;text-wrap:balance}
+  .hq-c{margin-top:26px;font-family:var(--utility);font-weight:500;font-size:.6875rem;letter-spacing:var(--track);text-transform:uppercase;color:var(--brass)}
+  .hq-nav{display:flex;justify-content:center;gap:4px;margin-top:34px}
+  .hq-dot{position:relative;width:44px;height:44px;border:0;background:none;cursor:pointer;font-family:var(--utility);font-weight:400;font-size:.6875rem;letter-spacing:.12em;color:#9AA2B0;transition:color .3s}
+  .hq-dot::after{content:"";position:absolute;left:50%;bottom:9px;width:0;height:1px;background:var(--ink);transform:translateX(-50%);transition:width .4s}
+  .hq-dot[aria-current="true"]{color:var(--ink)}
+  .hq-dot[aria-current="true"]::after{width:18px}
+  .hq-dot:hover{color:var(--ink)}
+  .hq-more{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 0 6px;border-bottom:1px solid var(--ink);font-family:var(--utility);font-weight:500;font-size:.6875rem;letter-spacing:var(--track);text-transform:uppercase;color:var(--ink)}
+  .hq-more:hover{color:var(--leaf);border-color:var(--leaf)}
+  /* without JavaScript every quote is simply listed */
+  :global(html:not(.js)) .hq-slide{grid-area:auto;opacity:1;visibility:visible;margin-bottom:36px}
+  :global(html:not(.js)) .hq-nav{display:none}
 
   /* ===== tablet ===== */
   @media(max-width:899px){
-    .hm{padding:32px 0 30px}
-    .hm-grid{grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);column-gap:28px;align-items:start}
+    .hm{padding:52px 0 48px}
+    .hm-grid{grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);column-gap:32px;align-items:start}
   }
 
-  /* ===== phones: photo left · bio right, 18px gutters, 14px body ===== */
+  /* ===== phones: photo left · bio right ===== */
   @media(max-width:699px){
-    .hm{padding:20px 0 22px}
-    .hm-grid{grid-template-columns:clamp(120px,35vw,140px) minmax(0,1fr);column-gap:14px}
-    .hm-fig{padding:4px 0 0 4px;margin-top:2px}
-    .hm-fig::before{right:4px;bottom:4px}
-    .hm-portrait{aspect-ratio:2.85/4.5}
-    .hm-k{font-size:.625rem;letter-spacing:.04em;margin-bottom:6px}
-    .hm-h{font-size:clamp(2rem,9vw,2.5rem);margin-bottom:8px}
-    .hm-lead{font-size:1.12rem;line-height:1.22;margin-bottom:8px}
-    .hm-s{font-size:.8125rem;line-height:1.55;letter-spacing:0;margin-bottom:7px}
-    .hm-s--last{margin-top:8px}
-    .hm-links{gap:9px;margin-top:20px}
-    .hm-path{min-height:48px;padding:8px 11px;gap:6px;font-size:clamp(.95rem,4vw,1.12rem);white-space:nowrap}
-    .hm-path-i{font-size:.9rem}
+    .hm{padding:30px 0 34px}
+    .hm-grid{grid-template-columns:clamp(118px,34vw,140px) minmax(0,1fr);column-gap:16px}
+    .hm-fig{padding:6px 0 0 6px;margin-top:2px}
+    .hm-fig::before{right:6px;bottom:6px}
+    .hm-portrait{aspect-ratio:2.85/4.6}
+    .hm-k{gap:8px;font-size:.5625rem;letter-spacing:.18em;margin-bottom:10px}
+    .hm-k::before{width:16px}
+    .hm-h{font-size:clamp(2.1rem,9.4vw,2.6rem);margin-bottom:10px}
+    .hm-lead{font-size:1.08rem;line-height:1.36;margin-bottom:12px}
+    .hm-s{font-weight:400;font-size:.8125rem;line-height:1.68;margin-bottom:8px}
+    .hm-s--last{margin-top:12px;font-size:.98rem}
+    .hm-links{gap:10px;margin-top:28px}
+    .hm-path{min-height:50px;padding:0 13px;gap:6px;font-size:.59rem;letter-spacing:.14em;white-space:nowrap}
+    .hm-path :global(.hm-path-i){width:13px;height:13px}
+    .hq{padding:64px 0 60px}
+    .hq-k{gap:12px}
+    .hq-k::before,.hq-k::after{width:28px}
+    .hq-stage{margin-top:22px}
+    .hq-m{font-size:3.6rem;height:34px}
+    .hq-q p{font-size:clamp(1.45rem,6.4vw,1.75rem);max-width:20ch}
+    .hq-c{margin-top:18px;font-size:.625rem;letter-spacing:.18em}
+    .hq-nav{margin-top:22px}
+    .hq-more{font-size:.625rem;letter-spacing:.18em;margin-top:14px}
   }
   /* below 375px: stack — portrait centred, bio full width, links stay side by side */
   @media(max-width:374px){
-    .hm-grid{grid-template-columns:minmax(0,1fr);row-gap:18px}
+    .hm-grid{grid-template-columns:minmax(0,1fr);row-gap:20px}
     .hm-fig{width:min(220px,70%);margin:0 auto}
-    .hm-portrait{aspect-ratio:4/4.5}
+    .hm-portrait{aspect-ratio:4/4.6}
     .hm-s{font-size:.875rem}
-    .hm-path{font-size:.95rem;padding:8px 9px}
+    .hm-path{font-size:.55rem;letter-spacing:.1em;padding:0 10px}
   }
-  /* ===== kind words ===== */
-  .hq{--hq-rule:rgba(31,49,80,.16);background:var(--powder);padding:64px 0 70px}
-  .hq-in{width:var(--ed-wrap);max-width:1160px;margin-inline:auto}
-  .hq-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:30px}
-  .hq-k{font-family:var(--utility);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#3F5374;margin:0 0 10px}
-  .hq-h{font-family:var(--display);font-weight:400;font-size:32px;line-height:1.05;letter-spacing:-.03em;color:var(--ink);margin:0}
-  .hq-more{font-family:var(--utility);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);padding-bottom:4px;border-bottom:1px solid currentColor;white-space:nowrap}
-  .hq-more:hover{color:var(--leaf-2)}
-  .hq-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hq-rule)}
-  .hq-it{padding:26px 26px 4px;border-left:1px solid var(--hq-rule)}
-  .hq-it:first-child{border-left:0;padding-left:0}
-  .hq-f{margin:0;display:flex;flex-direction:column;height:100%}
-  .hq-m{font-family:var(--display);font-size:3.4rem;line-height:.7;color:var(--blush);height:26px}
-  .hq-q{margin:0 0 18px;flex:1}
-  .hq-q p{font-family:var(--display);font-size:1.4rem;line-height:1.28;letter-spacing:-.015em;color:var(--ink);margin:0}
-  .hq-c{font-family:var(--utility);font-size:.6875rem;letter-spacing:.05em;text-transform:uppercase;color:#3F5374}
-  @media(max-width:899px){
-    .hq-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .hq-it:nth-child(3){border-left:0;padding-left:0}
-    .hq-it:nth-child(n+3){border-top:1px solid var(--hq-rule);margin-top:22px}
-  }
-  @media(max-width:699px){
-    .hq{padding:40px 0 44px}
-    .hq-top{margin-bottom:18px}
-    .hq-k{font-size:.625rem;letter-spacing:.06em;margin-bottom:6px}
-    .hq-h{font-size:26px}
-    .hq-more{font-size:.66rem}
-    .hq-list{grid-template-columns:minmax(0,1fr)}
-    .hq-it,.hq-it:nth-child(n){padding:18px 0;border-left:0;margin-top:0}
-    .hq-it+.hq-it{border-top:1px solid var(--hq-rule)}
-    .hq-f{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:6px}
-    .hq-m{font-size:2.6rem;height:auto;line-height:.85;grid-row:span 2}
-    .hq-q{margin-bottom:8px}
-    .hq-q p{font-size:1.2rem}
-  }
-  @media(max-width:399px){.hq-top{flex-direction:column;align-items:flex-start}}
 </style>

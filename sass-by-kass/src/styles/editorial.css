@@ -8,28 +8,30 @@
    Proposed handoff tokens: plaster #F8F6F1 · ivory #EEEAE2 · ink #22334C · navy #243B59 ·
    powder #A9C4D6 · wash #E2EAF0 · rule #C9C8C1. Loaded after palettes.css so it wins. */
 body.ed{
-  /* taken from her logo: the beige card, the powder-blue SBK (#9CBAD2), the navy script (#2A426C).
-     Sections step through them in the logo's own order: beige hero, light ivory gallery,
-     powder-blue kind words, navy footer. */
-  --ivory:#F3EADB; --linen:#EBDFCB; --paper:#FDFBF7; --blush:#FBF8F2; --powder:#CCDCE9;
-  --leaf:#2A426C; --leaf-2:#35507F; --leaf-deep:#1F3150;
+  /* Rev 05.4 "quiet luxury" (founder, Dec 2026): from her logo, but restrained. Warm ivory
+     grounds with a soft beige hero, her navy (#2A426C) for actions, a deep navy footer, and her
+     powder blue (#9CBAD2) only as fine accents (frame, quote mark, rules). No large colour blocks. */
+  --ivory:#F8F4EE; --linen:#F0E8DC; --paper:#FFFDFA; --blush:#FCFAF6; --powder:#DCE6EF;
+  --leaf:#2A426C; --leaf-2:#35507F; --leaf-deep:#18263D;
   --moss:#5F7FA8; --sage:#9CBAD2; --sage-band:#E2EAF0;
   --petal:#E2EAF0; --petal-deep:#A9C4D6;
-  --brass:#5B6880; --gold-lt:#EADAC1;
-  --ink:#1F3150; --ink-soft:#3B4A60;
-  --rule:#DDCDB3; --rule-light:#E6DAC6;
+  --brass:#6B7486; --gold-lt:#EADAC1;
+  --ink:#1C2B45; --ink-soft:#44516A;
+  --rule:#E0D4C2; --rule-light:#EAE1D3;
   --hair:rgba(36,59,89,.14); --hair-strong:rgba(36,59,89,.3);
   --hairdk:rgba(238,234,226,.2); --hairdk-strong:rgba(238,234,226,.4);
+  /* a high-contrast editorial serif for display, a Futura-like geometric sans for text and
+     widely spaced capital labels (the classic fashion/beauty pairing) */
   --display:'Gilda Display','Didot','Bodoni 72',Georgia,'Times New Roman',serif;
-  --utility:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
-  /* content max 1160px; gutters ~64-100px at 1440, 18px on phones */
-  --ed-wrap:min(1160px,calc(100% - 2 * clamp(18px,5.5vw,96px)));
+  --utility:'Jost','Futura','Avenir Next','Century Gothic',system-ui,sans-serif;
+  --track:.22em;
+  --ed-wrap:min(1160px,calc(100% - 2 * clamp(20px,5.5vw,96px)));
   background-color:var(--ivory);
   color:var(--ink-soft);
-  font-size:.9375rem;line-height:1.65;
+  font-family:var(--utility);font-weight:300;font-size:1rem;line-height:1.75;
 }
 /* subtle plaster grain (~2.5%): original fractal noise baked at low alpha into the ground itself,
    so it never creates a stacking layer above fixed UI */
-body.ed{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .2 0 0 0 0 .3 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
-body.ed h1,body.ed h2,body.ed h3,body.ed h4{font-variation-settings:normal;letter-spacing:-.03em;font-weight:400;color:var(--ink)}
+body.ed{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .2 0 0 0 0 .3 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E")}
+body.ed h1,body.ed h2,body.ed h3,body.ed h4{font-variation-settings:normal;letter-spacing:-.015em;font-weight:400;color:var(--ink)}
 body.ed a:focus-visible,body.ed button:focus-visible,body.ed [tabindex]:focus-visible{outline:2px solid #486C93;outline-offset:4px}

@@ -1,0 +1,13 @@
+---
+/** A thin line arrow drawn as SVG. Unicode arrows (↗ →) render as coloured emoji on iOS,
+ *  which looked like a blue app icon in the menu; an SVG cannot. Decorative only. */
+interface Props { dir?: 'right' | 'out' | 'left'; class?: string }
+const { dir = 'right', class: cls } = Astro.props;
+---
+<svg class:list={['arw', `arw--${dir}`, cls]} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"
+  fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+  {dir === 'out' ? <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" /> : dir === 'left' ? <path d="M14 8H2.5M7 3.5 2.5 8 7 12.5" /> : <path d="M2 8h11.5M9 3.5 13.5 8 9 12.5" />}
+</svg>
+<style>
+  .arw{display:inline-block;width:1em;height:1em;flex:none;vertical-align:-.12em}
+</style>
