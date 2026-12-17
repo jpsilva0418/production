@@ -1,10 +1,11 @@
 # Homepage directions (design previews)
 
-Four red, black and white homepage directions for Sass by Kass. These are standalone
+Five red, black and white homepage directions for Sass by Kass. These are standalone
 preview pages, not part of the Astro site: nothing here is built or deployed with it.
 
-- `index.html` is the chooser; `v1.html` to `v4.html` are The Cover, The Thread,
-  The Atelier and The Edit.
+- `index.html` is the chooser; `v1.html` to `v5.html` are The Cover, The Thread,
+  The Atelier, The Edit and The Suite (the quiet bridal-studio look, black in place of
+  the reference's green).
 - `templates/` holds the page templates and `build.py` fills them with one shared set of
   real content: `python3 build.py templates .`
 - `img/kass-cut.webp` is Kass cut out of her own "Meet your hairstylist" studio photo

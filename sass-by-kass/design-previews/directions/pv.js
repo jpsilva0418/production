@@ -7,7 +7,7 @@
   // switcher
   var pill=d.createElement('div'); pill.className='pv-pill'; pill.setAttribute('role','navigation'); pill.setAttribute('aria-label','Design previews');
   var h='<small>Design preview &middot; not the official site</small><nav>';
-  for(var i=1;i<=4;i++) h+='<a href="v'+i+'.html"'+(String(i)===cur?' aria-current="page"':'')+' aria-label="Direction '+i+'">'+i+'</a>';
+  for(var i=1;i<=5;i++) h+='<a href="v'+i+'.html"'+(String(i)===cur?' aria-current="page"':'')+' aria-label="Direction '+i+'">'+i+'</a>';
   h+='<a href="index.html">All</a></nav>'; pill.innerHTML=h; d.body.appendChild(pill);
 
   // inner pages are not part of these previews

@@ -38,3 +38,5 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pv-toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,12px);z-index:91;max-width:min(420px,calc(100vw - 32px));background:#fff;color:#141112;border:1px solid #141112;padding:13px 18px;font:400 13px/1.5 'Jost','Helvetica Neue',Arial,sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 .pv-toast.on{opacity:1;transform:translate(-50%,0)}
 @media (min-width:900px){.pv-pill{left:auto;right:18px;bottom:16px;transform:none;padding:8px 12px 9px}.pv-pill small{letter-spacing:.14em;font-size:7.5px;margin-bottom:6px}.pv-pill a{min-width:26px;height:24px;padding:0 7px}}
+@media (min-width:900px){body[data-v="5"] .pv-pill{right:auto;left:18px}}
+@media (max-width:899px){.pv-pill a{min-width:27px;padding:0 7px}}

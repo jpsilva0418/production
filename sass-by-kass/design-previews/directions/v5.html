@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="pv.css">
+<title>Sass by Kass · Direction 5 · The Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital,wght@0,400;1,400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F2EFEB;--white:#fff;--ink:#17130F;--ink-2:#5B544E;--black:#141112;--ox:#7A1F2B;--line:#CFC9C2;--g:clamp(22px,5vw,80px);
+--display:'Cormorant','Times New Roman',serif;--body:'EB Garamond','Times New Roman',serif;--sans:'Montserrat','Helvetica Neue',Arial,sans-serif}
+body{background:var(--ivory);color:var(--ink);font:400 1.2rem/1.7 var(--body)}
+.caps{font:400 .7rem/1 var(--sans);letter-spacing:.34em;text-transform:uppercase}
+.lnk{display:inline-flex;align-items:center;gap:16px;min-height:48px;transition:color .3s}
+.lnk::before{content:"";width:46px;height:1px;background:currentColor;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.lnk:hover{color:var(--ox)}.lnk:hover::before{width:70px}
+.lnk .arw{font-size:.85rem;margin-left:-6px}
+
+/* header */
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px;padding:0 var(--g)}
+.hd-nav{display:flex;gap:clamp(18px,2.6vw,40px)}
+.hd-nav--r{justify-content:flex-end}
+.hd-nav a{font:400 .66rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding:12px 0;transition:color .3s}
+.hd-nav a:hover{color:var(--ox)}
+.hd-word{font:400 clamp(1.25rem,2vw,1.7rem)/1 var(--display);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.hd-btn{display:none}
+
+/* hero: her picture, her words, the two links */
+.hr{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:min(calc(100svh - 84px),800px)}
+.ph{position:relative;overflow:hidden;min-height:520px;background:radial-gradient(ellipse 70% 55% at 50% 38%,#F1EEEA 0%,#E4DFD9 60%,#D6D0C9 100%)}
+.ph img{position:absolute;left:50%;bottom:0;height:95%;width:auto;max-width:none;transform:translateX(-50%)}
+.cp{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(30px,4vw,60px) var(--g)}
+.cp-head,.cp-rest{display:flex;flex-direction:column;align-items:center;width:100%}
+.cp-k{color:var(--ink-2)}
+.hr h1{font:300 clamp(3.4rem,5.6vw,5.2rem)/1.02 var(--display);letter-spacing:-.01em;margin:22px 0 20px}
+.hr h1 em{font-style:italic}
+.cp-lead{font:300 clamp(1.5rem,2.2vw,1.95rem)/1.26 var(--display);max-width:22ch;text-wrap:balance}
+.cp-body{max-width:36ch;color:var(--ink-2);margin-top:18px}
+.cp-body i{display:block;color:var(--ox);margin-top:.35em}
+.cp-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px clamp(22px,3vw,44px);margin-top:26px;padding-top:22px;border-top:1px solid var(--line);width:min(100%,560px)}
+@media (prefers-reduced-motion:no-preference){
+.js .ph img{animation:rise 1.3s cubic-bezier(.2,.7,.2,1) both}
+.js .cp-head>*,.js .cp-rest>*{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+.js .cp-head>:nth-child(1){animation-delay:.2s}.js .cp-head>:nth-child(2){animation-delay:.32s}.js .cp-head>:nth-child(3){animation-delay:.44s}.js .cp-rest>:nth-child(1){animation-delay:.56s}.js .cp-rest>:nth-child(2){animation-delay:.68s}
+}
+@keyframes rise{from{opacity:0;transform:translate(-50%,36px)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* a review, on its own */
+.qt{padding:clamp(64px,9vw,128px) var(--g);text-align:center}
+.qt-in{max-width:880px;margin:0 auto}
+.qt p{font:300 clamp(1.9rem,3.7vw,3.2rem)/1.22 var(--display);text-wrap:balance}
+.qt cite{display:block;font:italic 400 1.3rem/1.3 var(--body);margin-top:clamp(26px,3.4vw,44px);color:var(--ink)}
+.qt .lnk{margin-top:26px}
+
+/* photograph + black block */
+.sp{display:grid;grid-template-columns:1fr 1fr}
+.sp-im{position:relative;overflow:hidden;min-height:clamp(420px,52vw,760px)}
+.sp-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.sp-bk{background:var(--black);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:clamp(44px,7vw,110px) var(--g)}
+.sp-bk .caps{opacity:.7}
+.sp-bk h2{font:300 clamp(2.2rem,3.8vw,3.4rem)/1.1 var(--display);margin:22px 0 22px;max-width:16ch}
+.sp-bk p{max-width:38ch;color:rgba(255,255,255,.84)}
+.sp-bk .lnk{margin-top:26px;color:#fff}
+.sp-bk .lnk:hover{color:#E7A3AD}
+
+/* the work, as cards */
+.wk{background:var(--white);padding:clamp(60px,8vw,112px) var(--g)}
+.wk-in{max-width:1320px;margin:0 auto}
+.wk h2{font:300 clamp(2.2rem,4vw,3.5rem)/1.1 var(--display);max-width:20ch}
+.wk-sub{color:var(--ink-2);max-width:44ch;margin-top:16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);margin-top:clamp(30px,4vw,52px)}
+.cd{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;color:#fff;background:var(--ivory)}
+.cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.cd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,18,0) 46%,rgba(20,17,18,.72) 100%)}
+.cd:hover img{transform:scale(1.05)}
+.cd span{position:absolute;left:clamp(14px,1.6vw,24px);right:14px;bottom:clamp(14px,1.6vw,22px);z-index:1}
+.cd b{display:block;font:400 clamp(1.5rem,2.2vw,2rem)/1.05 var(--display)}
+.cd small{display:block;font:400 .66rem/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-top:9px;opacity:.9}
+.wk .lnk{margin-top:30px}
+
+/* three photographs, edge to edge */
+.wd{display:grid;grid-template-columns:repeat(3,1fr)}
+.wd div{position:relative;aspect-ratio:4/5;overflow:hidden}
+.wd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* footer */
+.ft{background:var(--white);padding:clamp(54px,7vw,88px) var(--g) 150px;text-align:center}
+.ft img{width:170px;margin:0 auto 30px}
+.ft-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px}
+.ft-links a{font:400 .66rem/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;padding:8px 0;transition:color .3s}
+.ft-links a:hover{color:var(--ox)}
+.ft-coffee{margin:36px auto 0;padding-top:28px;border-top:1px solid var(--line);max-width:620px}
+.ft-coffee b{display:block;font:400 .6rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ink-2);margin-bottom:12px}
+.ft-coffee span{font:italic 400 1.2rem/1.4 var(--body)}
+.ft-c{font:400 .58rem/1.6 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2);margin-top:30px}
+
+/* the corner tab */
+.tab{position:fixed;right:0;bottom:0;z-index:50;background:var(--ox);color:#fff;font:400 .78rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;padding:20px 30px 20px 34px;border-top-left-radius:26px;transition:background .3s}
+.tab:hover{background:var(--black)}
+
+/* menu (phones) */
+.menu{position:fixed;inset:0;z-index:80;background:var(--ivory);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:70px 24px 120px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.menu.open{opacity:1;visibility:visible}
+.menu-x{position:absolute;top:14px;right:14px;width:48px;height:48px;display:grid;place-items:center}
+.menu-logo{width:150px}
+.menu-nav{display:flex;flex-direction:column;align-items:center;gap:4px}
+.menu-nav a{font:300 2.2rem/1.22 var(--display);padding:5px 10px;display:inline-flex;align-items:center;gap:10px}
+.menu-nav a[aria-current]{font-style:italic;color:var(--ox)}
+.menu-nav .arw{font-size:1rem}
+.menu-cta{display:inline-flex;align-items:center;height:52px;padding:0 28px;background:var(--black);color:#fff;font:400 .68rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase}
+
+@media (min-width:861px) and (max-height:820px){
+.hd{height:68px}.hr{min-height:calc(100svh - 68px)}.ph{min-height:440px}
+.hr h1{font-size:3.6rem;margin:14px 0 14px}.cp-lead{font-size:1.45rem}.cp-body{font-size:1.08rem;margin-top:12px}.cp-links{margin-top:16px;padding-top:14px}
+}
+@media (max-width:860px){
+.hd{grid-template-columns:auto 1fr auto;height:64px}
+.hd-nav{display:none}
+.hd-word{text-align:center;font-size:1.2rem;letter-spacing:.18em;order:2}
+.hd-btn{display:grid;place-items:center;width:44px;height:44px;order:1;margin-left:-8px}
+.hd-btn i{display:block;width:30px;height:8px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.hd::after{content:"";width:36px;order:3}
+.cards{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+body{font-size:1.1rem}
+.hr{grid-template-columns:44% minmax(0,1fr);grid-template-areas:"ph head" "rest rest";min-height:0}
+.ph{grid-area:ph;min-height:0;aspect-ratio:10/15.4}
+.ph img{height:auto;width:100%}
+.cp{display:contents}
+.cp-head{grid-area:head;align-self:center;padding:10px var(--g) 10px 18px;width:auto}
+.cp-rest{grid-area:rest;padding:22px var(--g) 8px;text-align:center;width:auto}
+.caps{font-size:.56rem;letter-spacing:.24em}
+.cp-k{line-height:1.5}
+.hr h1{font-size:clamp(2.5rem,12.4vw,3.3rem);margin:12px 0 12px}
+.cp-lead{font-size:clamp(1.14rem,5.2vw,1.4rem);max-width:none;text-wrap:pretty}
+.cp-body{max-width:none;margin:0 auto}
+.cp-links{margin:20px auto 0;padding-top:12px;gap:0 22px}
+.lnk{gap:10px}.lnk::before{width:26px}
+.sp{grid-template-columns:1fr}
+.wd{grid-template-columns:1fr 1fr}.wd-c{display:none}
+.sp-im{min-height:0;aspect-ratio:1/1}
+.tab{bottom:86px;font-size:.62rem;letter-spacing:.24em;padding:15px 18px 15px 22px;border-radius:20px 0 0 20px;transition:background .3s,transform .5s cubic-bezier(.2,.7,.2,1),visibility .5s}
+.js .tab:not(.on){transform:translateX(105%);visibility:hidden}
+.cp-body{line-height:1.62}
+}
+@media (max-width:360px){.cp-links{gap:0 18px}.cp-links .lnk::before{display:none}.cp-links .lnk{letter-spacing:.14em}.cp-rest{padding-top:16px}}
+</style>
+</head>
+<body data-v="5">
+<a class="sr" href="#main">Skip to content</a>
+<header class="hd">
+<nav class="hd-nav" aria-label="Primary"><a href="#" data-soon="Bridal Services">Bridal Services</a><a href="#" data-soon="Portfolio">Portfolio</a></nav>
+<a class="hd-word" href="v5.html">Sass by Kass</a>
+<nav class="hd-nav hd-nav--r" aria-label="More"><a href="#" data-soon="Reviews">Reviews</a><a href="https://sassbykass.glossgenius.com/" target="_blank" rel="noopener">In-Salon Services <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a></nav>
+<button class="hd-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+</header>
+<div class="menu" data-menu id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+<button class="menu-x" type="button" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<img class="menu-logo" src="img/logo-ink.webp" width="1106" height="452" alt="Sass by Kass">
+<nav class="menu-nav" aria-label="Menu">
+<a href="v5.html" aria-current="page">Home</a>
+<a href="#" data-soon="Bridal Services">Bridal Services</a>
+<a href="#" data-soon="Portfolio">Portfolio</a>
+<a href="#" data-soon="Reviews">Reviews</a>
+<a href="https://sassbykass.glossgenius.com/" target="_blank" rel="noopener">In-Salon Services <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+</nav>
+<a class="menu-cta" href="#" data-soon="Bridal Inquiry">Bridal Inquiry</a>
+</div>
+
+<main id="main">
+<section class="hr" aria-labelledby="hrH">
+<figure class="ph"><img src="img/kass-cut.webp" width="979" height="1483" alt="Kass in a burgundy leather jacket and white tee" fetchpriority="high"></figure>
+<div class="cp">
+<div class="cp-head">
+<p class="cp-k caps">Meet your hairstylist</p>
+<h1 id="hrH">Hi, I’m <em>Kass.</em></h1>
+<p class="cp-lead">A Massachusetts hairstylist, a follower of Christ, a wife and a mama.</p>
+</div>
+<div class="cp-rest">
+<p class="cp-body">Behind the chair I specialize in lived-in color, hand-tied extensions and bridal hair. Away from it you’ll find me at hot pilates, on a beach for a good sunset, or watching Bravo with pizza and something sweet.<i>Fair warning: I’m a yapper.</i></p>
+<nav class="cp-links" aria-label="Services">
+<a class="lnk caps" href="#" data-soon="Bridal Services">Bridal Services</a>
+<a class="lnk caps" href="https://sassbykass.glossgenius.com/" target="_blank" rel="noopener">In-Salon Services <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+</nav>
+</div>
+</div>
+</section>
+
+<section class="qt" aria-label="A review"><figure class="qt-in" data-rv>
+<blockquote><p>&ldquo;&thinsp;All the girls looked fabulous and were so happy with their hair.&thinsp;&rdquo;</p></blockquote>
+<cite>&mdash; From &ldquo;Highly Recommend!&rdquo;</cite>
+</figure></section>
+
+<section class="sp" aria-labelledby="spH">
+<div class="sp-im"><img src="img/autumn-lookback-lg.webp" width="1313" height="1400" alt="A bride in a beaded gown looking back, polished waves" loading="lazy"></div>
+<div class="sp-bk" data-rv>
+<p class="caps">Bridal</p>
+<h2 id="spH">Wedding hair, built to last.</h2>
+<p>Polished, timeless and built to last from the first look to the last dance. For the bride, her mother and her party, everyone camera-ready on time.</p>
+<a class="lnk caps" href="#" data-soon="Bridal Services">Bridal Services</a>
+</div>
+</section>
+
+<section class="wk" aria-labelledby="wkH"><div class="wk-in">
+<div data-rv><h2 id="wkH">The work, from the chair to the last dance</h2>
+<p class="wk-sub">Wedding mornings, nights out and everyday color. Tap any one to see more.</p></div>
+<div class="cards">
+<a class="cd" href="#" data-soon="Portfolio" data-rv><img src="img/bride-veil.webp" width="720" height="900" alt="A bride with a low, soft updo and a veil in the wind" loading="lazy"><span><b>Bridal</b><small>Portfolio</small></span></a>
+<a class="cd" href="#" data-soon="Portfolio" data-rv style="--d:.08s"><img src="img/bride-mother.webp" width="720" height="900" alt="A bride and her mother getting ready, soft updos" loading="lazy"><span><b>Getting ready</b><small>Portfolio</small></span></a>
+<a class="cd" href="#" data-soon="Portfolio" data-rv style="--d:.16s"><img src="img/boat.webp" width="720" height="900" alt="A couple on a boat; her hair in a soft half-up style" loading="lazy"><span><b>Occasions</b><small>Portfolio</small></span></a>
+<a class="cd" href="#" data-soon="Portfolio" data-rv style="--d:.24s"><img src="img/glam-blonde.webp" width="720" height="900" alt="Bright blonde glam waves with a deep side part" loading="lazy"><span><b>In the salon</b><small>Portfolio</small></span></a>
+</div>
+<a class="lnk caps" href="#" data-soon="Portfolio">View portfolio</a>
+</div></section>
+
+<div class="wd" aria-label="More from wedding days">
+<div class="wd-a"><img src="img/prosecco.webp" width="720" height="900" alt="A bride and bridesmaids getting ready, slicked ponytails and buns" loading="lazy"></div>
+<div class="wd-b"><img src="img/first-dance.webp" width="720" height="900" alt="The first dance under a white tent" loading="lazy"></div>
+<div class="wd-c"><img src="img/bridesmaids.webp" width="720" height="900" alt="A bride and six bridesmaids in pale yellow" loading="lazy"></div>
+</div>
+
+<section class="qt" aria-label="A review"><figure class="qt-in" data-rv>
+<blockquote><p>&ldquo;&thinsp;I did a lot of dancing and my updo kept perfectly throughout.&thinsp;&rdquo;</p></blockquote>
+<cite>&mdash; From &ldquo;Would definitely recommend!&rdquo;</cite>
+<a class="lnk caps" href="#" data-soon="Reviews">Read the reviews</a>
+</figure></section>
+</main>
+
+<footer class="ft">
+<img src="img/logo-ink.webp" width="1106" height="452" alt="Sass by Kass, Bridal and Hair Artistry" loading="lazy">
+<nav class="ft-links" aria-label="Contact"><a href="#" data-soon="Bridal Inquiry">Bridal inquiry</a><a href="https://www.instagram.com/sassbykass/" target="_blank" rel="noopener">Instagram <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a><a href="sms:+15085061845">Text (508) 506-1845</a><a href="mailto:SassByKass@yahoo.com">Email</a></nav>
+<p class="ft-coffee"><b>Her coffee order</b><span>Iced decaf oatmilk &middot; 1 pump sugar &middot; 2 pumps almond &middot; 2 pumps coconut ;)</span></p>
+<p class="ft-c">&copy; 2026 Sass by Kass &middot; Massachusetts</p>
+</footer>
+<a class="tab" href="#" data-soon="Bridal Inquiry">Bridal Inquiry</a>
+<script src="pv.js"></script>
+<script>(function(){var t=document.querySelector('.tab');if(!t)return;var tick=false;function set(){tick=false;t.classList.toggle('on',window.scrollY>window.innerHeight*.55)}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(set)}},{passive:true});set()})();</script>
+</body>
+</html>

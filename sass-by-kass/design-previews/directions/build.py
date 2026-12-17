@@ -60,7 +60,7 @@ BIO = {
  'B3': 'Fair warning: I’m a yapper.',
  'COFFEE': 'Iced decaf oatmilk &middot; 1 pump sugar &middot; 2 pumps almond &middot; 2 pumps coconut ;)',
 }
-for v in '1234':
+for v in '12345':
     t = open(f'{src}/v{v}.html', encoding='utf8').read()
     def rep(m):
         k = m.group(1)
@@ -73,6 +73,7 @@ for v in '1234':
         if k.startswith('FACTS'): return facts(m.group(2) or '')
         if k.startswith('MENU'): return MENU % {'logo': (m.group(2) or 'ink'), 'v': v}
         if k in BIO: return BIO[k]
+        if len(k)==2 and k[0] in 'QF' and k[1] in '1234': return QUOTES[int(k[1])-1][0 if k[0]=='Q' else 1]
         raise SystemExit(f'unknown token {k} in v{v}')
     t = re.sub(r'\{\{([A-Z0-9_]+)(?::([^}]*))?\}\}', rep, t)
     open(f'{dst}/v{v}.html', 'w', encoding='utf8').write(t)
