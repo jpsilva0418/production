@@ -34,7 +34,12 @@ export const INTRO = {
   caption: 'Kassandra · Sass by Kass',
 } as const;
 
-/** Her coffee order, exactly as on her "Meet your hairstylist" post (shown in the footer). */
+/** The footer verse (founder request, Dec 2026). PLACEHOLDER: Kass's card says "Follower of
+ *  Christ" but names no verse, so Proverbs 31:25 (NIV) stands in until she chooses her own. */
+export const VERSE = { text: 'She is clothed with strength and dignity; she can laugh at the days to come.', ref: 'Proverbs 31:25' };
+
+/** Her coffee order, exactly as on her "Meet your hairstylist" post. No longer shown: the footer
+ *  verse took its place (Dec 2026). Kept here so it can return in one line. */
 export const COFFEE = 'Iced decaf oatmilk · 1 pump sugar · 2 pumps almond · 2 pumps coconut ;)';
 
 /** The two destinations — the homepage's primary choice, directly under her introduction. */

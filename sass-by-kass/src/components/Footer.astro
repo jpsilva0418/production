@@ -1,11 +1,11 @@
 ---
 /** Footer, the Suite direction: white, centred — her logo (black letters, red script), the
- *  useful links, her coffee order (from her own "Meet your hairstylist" post) and one fine line
+ *  useful links, a Bible verse (placeholder until Kass picks hers) and one fine line
  *  of small print. Only supplied facts: no address or hours (none supplied). */
 import Logo from './Logo.astro';
 import Arrow from './Arrow.astro';
 import { SITE, SMS, ext } from '../consts';
-import { COFFEE } from '../lib/content';
+import { VERSE } from '../lib/content';
 const year = new Date().getUTCFullYear();
 ---
 <footer class="sf">
@@ -22,7 +22,10 @@ const year = new Date().getUTCFullYear();
     <a href={SMS}>Text {SITE.phone}</a>
     <a href={`mailto:${SITE.email}`}>Email</a>
   </nav>
-  <p class="sf-coffee"><b>Her coffee order</b><span>{COFFEE}</span></p>
+  <figure class="sf-verse">
+    <blockquote><p>&ldquo;{VERSE.text}&rdquo;</p></blockquote>
+    <figcaption>{VERSE.ref}</figcaption>
+  </figure>
   <p class="sf-c">&copy; {year} {SITE.name} &middot; {SITE.tagline} &middot; {SITE.area.label}</p>
 </footer>
 <style>
@@ -35,9 +38,10 @@ const year = new Date().getUTCFullYear();
   .sf-links--2 a{color:var(--ink-2)}
   .sf-links a:hover,.sf-links a:focus-visible{color:var(--ox)}
   .sf-links :global(.sf-out){width:.9em;height:.9em;margin-left:.5em}
-  .sf-coffee{margin:30px auto 0;padding-top:28px;border-top:1px solid var(--line);max-width:620px}
-  .sf-coffee b{display:block;font:400 .6rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ink-2);margin-bottom:12px}
-  .sf-coffee span{font:italic 400 1.2rem/1.4 var(--body);color:var(--ink)}
+  .sf-verse{margin:32px auto 0;padding-top:30px;border-top:1px solid var(--line);max-width:560px}
+  .sf-verse blockquote{margin:0}
+  .sf-verse p{font:italic 300 clamp(1.35rem,2.4vw,1.6rem)/1.4 var(--display);color:var(--ink);text-wrap:balance}
+  .sf-verse figcaption{font:400 .6rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ox);margin-top:14px}
   .sf-c{font:400 .58rem/1.7 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2);margin-top:28px}
   @media(max-width:720px){
     .sf{padding-bottom:110px}
