@@ -20,6 +20,8 @@ export const HERO = {
 
 export const INTRO = {
   eyebrow: 'About Kass',
+  /** Rev 05 home kicker (handoff mockup), confirmed facts only: her tagline + the state on record. */
+  kicker: 'Bridal & hair artistry · Massachusetts',
   heading: ['Hi, I’m', 'Kass.'],
   lead: 'I’m Kassandra — Kass to everyone who sits in my chair — a Massachusetts hair artist who lives for wedding mornings.',
   sentences: [

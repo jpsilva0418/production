@@ -1,5 +1,8 @@
 ---
 /** SBK SIGNATURE ENTRANCE — home page only, once per browsing session (Dec 2026 version).
+ *  Rev 05 (editorial): same arc reveal and glide into the header, on a plaster curtain with the
+ *  navy logo, retimed so the large logo-only state lasts ~0.7 s and the page fades in from 0.45 s
+ *  (whole entrance ~1.45 s). The timings below describe the previous (non-editorial) timeline.
  *  Kass asked for the logo to live in the top-left header instead of taking a whole homepage
  *  section, so the approved arc reveal now ends in the header:
  *    0.00–1.15 s  the powder-blue arc draws and widens at screen centre, revealing her logo
@@ -13,12 +16,14 @@
  *  same frame the pre-state class is removed, so the page always ends on its plain static styles.
  *  Never under reduced motion, never without JS; any error, scroll, tap or key finishes it. */
 import Logo from './Logo.astro';
+interface Props { editorial?: boolean }
+const { editorial = false } = Astro.props;
 ---
-<div class="sbk-cur" id="sbkCur" aria-hidden="true">
+<div class:list={['sbk-cur', { 'sbk-cur--ed': editorial }]} id="sbkCur" aria-hidden="true" data-ed={editorial ? '1' : undefined}>
   <div class="sbk-cur-bg"><i class="sbk-cur-light"></i><i class="sbk-cur-weave"></i></div>
   <div class="sbk-cur-mark">
     <svg class="sbk-cur-arc" viewBox="0 0 200 200" focusable="false"><circle class="a1" cx="100" cy="100" r="99" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/><circle class="a2" cx="100" cy="100" r="94" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/></svg>
-    <div class="sbk-cur-logo"><Logo tone="dark" size="lg" eager /></div>
+    <div class="sbk-cur-logo"><Logo tone={editorial ? 'navy' : 'dark'} size="lg" eager /></div>
   </div>
 </div>
 <script is:inline>
@@ -34,26 +39,30 @@ import Logo from './Logo.astro';
         if(!target||scrollY>40||!cur){done();return;}
         var r=logo.getBoundingClientRect(),t=target.getBoundingClientRect(),W=r.width,H=r.height;
         var s=t.width/W,dx=(t.left+t.width/2)-(r.left+W/2),dy=(t.top+t.height/2)-(r.top+H/2);
-        var R=Math.hypot(W,H)/2+2,RING=0.55*W,big=Math.max(W,H)*1.2,T=2400,o=function(x){return x/T*1000};
+        /* Two timelines. Editorial (Rev 05 handoff): the large logo-only state lasts ~0.7 s, then the
+           glide; the page starts fading in at 0.45 s, so content never waits for the logo. */
+        var K=cur.getAttribute('data-ed')?{T:1450,rev:.5,a2:.55,hold:.7,big:.82,ring:.95,glide:1.3,bg0:.7,bg1:1.2,out:1.24,h0:1.2,h1:1.38,nav:500,main:450,foot:600}
+          :{T:2400,rev:1.15,a2:1.25,hold:1.4,big:1.6,ring:1.85,glide:2.3,bg0:1.5,bg1:2.2,out:2.15,h0:2.1,h1:2.35,nav:1600,main:1550,foot:1800};
+        var R=Math.hypot(W,H)/2+2,RING=0.55*W,big=Math.max(W,H)*1.2,T=K.T,o=function(x){return x/T*1000};
         var ease='cubic-bezier(.45,.05,.25,1)',glide='cubic-bezier(.65,0,.2,1)',soft='cubic-bezier(.22,.8,.24,1)';
         var A=function(el,kf,opt){if(!el)return;anims.push(el.animate(kf,Object.assign({fill:'both'},opt)));};
         var end='translate('+dx+'px,'+dy+'px) scale('+s+')';
         // the logo, revealed inside the widening ring at centre, then carried into the header
-        A(mark,[{transform:'none'},{transform:'none',offset:o(1.4)},{transform:end,offset:o(2.3)},{transform:end}],{duration:T,easing:glide});
-        A(logo,[{clipPath:'circle('+(0.07*W)+'px at 50% 50%)'},{clipPath:'circle('+R+'px at 50% 50%)',offset:o(1.15)},{clipPath:'circle('+R+'px at 50% 50%)',offset:o(1.4)},{clipPath:'circle('+big+'px at 50% 50%)',offset:o(1.6)},{clipPath:'circle('+big+'px at 50% 50%)'}],{duration:T,easing:ease});
+        A(mark,[{transform:'none'},{transform:'none',offset:o(K.hold)},{transform:end,offset:o(K.glide)},{transform:end}],{duration:T,easing:glide});
+        A(logo,[{clipPath:'circle('+(0.07*W)+'px at 50% 50%)'},{clipPath:'circle('+R+'px at 50% 50%)',offset:o(K.rev)},{clipPath:'circle('+R+'px at 50% 50%)',offset:o(K.hold)},{clipPath:'circle('+big+'px at 50% 50%)',offset:o(K.big)},{clipPath:'circle('+big+'px at 50% 50%)'}],{duration:T,easing:ease});
         var k=(0.07*W)/RING,grow=Math.min(1.28,(innerWidth*0.98)/(2*R));
-        A(ring,[{opacity:1,transform:'rotate(-120deg) scale('+k+')'},{opacity:1,transform:'rotate(-90deg) scale('+(R/RING)+')',offset:o(1.15)},{opacity:1,transform:'rotate(-88deg) scale('+(R/RING)+')',offset:o(1.4)},{opacity:0,transform:'rotate(-80deg) scale('+(R/RING*grow)+')',offset:o(1.85)},{opacity:0}],{duration:T,easing:ease});
-        A(a1,[{strokeDashoffset:100},{strokeDashoffset:9,offset:o(1.15)},{strokeDashoffset:9}],{duration:T,easing:ease});
-        A(a2,[{strokeDashoffset:100},{strokeDashoffset:30,offset:o(1.25)},{strokeDashoffset:30}],{duration:T,easing:ease});
+        A(ring,[{opacity:1,transform:'rotate(-120deg) scale('+k+')'},{opacity:1,transform:'rotate(-90deg) scale('+(R/RING)+')',offset:o(K.rev)},{opacity:1,transform:'rotate(-88deg) scale('+(R/RING)+')',offset:o(K.hold)},{opacity:0,transform:'rotate(-80deg) scale('+(R/RING*grow)+')',offset:o(K.ring)},{opacity:0}],{duration:T,easing:ease});
+        A(a1,[{strokeDashoffset:100},{strokeDashoffset:9,offset:o(K.rev)},{strokeDashoffset:9}],{duration:T,easing:ease});
+        A(a2,[{strokeDashoffset:100},{strokeDashoffset:30,offset:o(K.a2)},{strokeDashoffset:30}],{duration:T,easing:ease});
         // the navy curtain lifts while the logo travels
-        A(bg,[{opacity:1},{opacity:1,offset:o(1.5)},{opacity:0,offset:o(2.2)},{opacity:0}],{duration:T,easing:'ease-in-out'});
+        A(bg,[{opacity:1},{opacity:1,offset:o(K.bg0)},{opacity:0,offset:o(K.bg1)},{opacity:0}],{duration:T,easing:'ease-in-out'});
         // hand-over: the curtain's logo gives way to the header's own logo, in the same place
-        A(logo,[{opacity:1},{opacity:1,offset:o(2.15)},{opacity:0}],{duration:T});
-        A(q('#siteHeader .hd-logo'),[{opacity:0},{opacity:0,offset:o(2.1)},{opacity:1,offset:o(2.35)},{opacity:1}],{duration:T});
+        A(logo,[{opacity:1},{opacity:1,offset:o(K.out)},{opacity:0}],{duration:T});
+        A(q('#siteHeader .hd-logo'),[{opacity:0},{opacity:0,offset:o(K.h0)},{opacity:1,offset:o(K.h1)},{opacity:1}],{duration:T});
         // the page assembles around it
-        qa('#siteHeader .hd-nav, #siteHeader .hd-tools').forEach(function(el){A(el,[{opacity:0},{opacity:1}],{duration:700,delay:1600,easing:soft});});
-        A(q('main'),[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:850,delay:1550,easing:soft});
-        A(q('.foot'),[{opacity:0},{opacity:1}],{duration:600,delay:1800});
+        qa('#siteHeader .hd-nav, #siteHeader .hd-tools, #siteHeader .menu-btn').forEach(function(el){A(el,[{opacity:0},{opacity:1}],{duration:700,delay:K.nav,easing:soft});});
+        A(q('main'),[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:850,delay:K.main,easing:soft});
+        A(q('.foot'),[{opacity:0},{opacity:1}],{duration:600,delay:K.foot});
         Promise.all(anims.map(function(a){return a.finished})).then(done,done);
         var skip=function(){anims.forEach(function(a){try{a.finish()}catch(e){}});};
         addEventListener('wheel',skip,{once:true,passive:true});addEventListener('touchmove',skip,{once:true,passive:true});
@@ -70,7 +79,7 @@ import Logo from './Logo.astro';
   /* opening state, painted before anything runs: only the logo needs a pre-state; the header and
      page wait behind the curtain (the script fades them in, then removes this class). */
   html.sbk-intro .sbk-cur-logo{clip-path:circle(0px at 50% 50%)}
-  html.sbk-intro .hd-logo,html.sbk-intro .hd-nav,html.sbk-intro .hd-tools,html.sbk-intro main,html.sbk-intro .foot{opacity:0}
+  html.sbk-intro .hd-logo,html.sbk-intro .hd-nav,html.sbk-intro .hd-tools,html.sbk-intro .hd--ed .menu-btn,html.sbk-intro main,html.sbk-intro .foot{opacity:0}
   .sbk-cur-bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 42%,var(--leaf) 0%,var(--leaf) 38%,var(--leaf-deep) 100%)}
   .sbk-cur-light{position:absolute;inset:-20%;background:radial-gradient(38% 30% at 50% 45%,color-mix(in srgb,var(--sage) 24%,transparent) 0%,transparent 70%)}
   .sbk-cur-weave{position:absolute;inset:0;opacity:.07;background:repeating-linear-gradient(45deg,var(--gold-lt) 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,var(--sage) 0 1px,transparent 1px 7px);
@@ -83,4 +92,11 @@ import Logo from './Logo.astro';
   .sbk-cur-arc .a1{stroke:var(--sage);stroke-opacity:.85;stroke-linecap:round}
   .sbk-cur-arc .a2{stroke:var(--gold-lt);stroke-opacity:.35;transform:scale(-1,1)}
   @media(max-width:640px){.sbk-cur-logo img{width:min(420px,80vw)}}
+  /* editorial curtain (Rev 05): plaster ground, navy logo, powder-blue arc — no navy canvas */
+  .sbk-cur--ed .sbk-cur-bg{background:var(--ivory)}
+  .sbk-cur--ed .sbk-cur-light{background:radial-gradient(40% 32% at 50% 46%,color-mix(in srgb,var(--sage) 22%,transparent) 0%,transparent 70%)}
+  .sbk-cur--ed .sbk-cur-weave{display:none}
+  .sbk-cur--ed .sbk-cur-logo img{width:min(420px,64vw)}
+  .sbk-cur--ed .sbk-cur-arc .a1{stroke:var(--sage);stroke-opacity:1}
+  .sbk-cur--ed .sbk-cur-arc .a2{stroke:var(--leaf);stroke-opacity:.22}
 </style>

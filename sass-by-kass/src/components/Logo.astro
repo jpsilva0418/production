@@ -1,13 +1,19 @@
 ---
 /** Her SBK logo — "SBK / Sass By Kass / Bridal and Hair Artistry" — keyed to a transparent
- *  raster from the client-supplied artwork (public/brand/). Two inks:
+ *  raster from the client-supplied artwork (public/brand/). Three inks:
  *   · `dark`  — for navy/dark grounds: powder-blue letters, cream script (her navy version)
  *   · `light` — for light grounds: powder-blue letters, navy script (her cream version)
+ *   · `navy`  — for the light editorial header (Rev 05): her cream version with the letters
+ *               re-inked navy #243B59 and the script knocked out in plaster where it crosses
+ *               them (sbk-logo-navy*.webp, derived from sbk-logo-light.webp; no letterform
+ *               changes). `md` falls back to `sm` for this tone.
  *  Every placement goes through this one component, so her original SVG/PNG export is a
  *  one-file swap when it arrives. */
-interface Props { tone?: 'dark' | 'light'; size?: 'sm' | 'md' | 'lg'; class?: string; eager?: boolean; label?: string }
+interface Props { tone?: 'dark' | 'light' | 'navy'; size?: 'sm' | 'md' | 'lg'; class?: string; eager?: boolean; label?: string }
 const { tone = 'dark', size = 'sm', class: cls, eager = false, label } = Astro.props;
-const file = `/brand/sbk-logo${tone === 'light' ? '-light' : ''}${size === 'lg' ? '' : `-${size}`}.webp`;
+const file = tone === 'navy'
+  ? `/brand/sbk-logo-navy${size === 'lg' ? '' : '-sm'}.webp`
+  : `/brand/sbk-logo${tone === 'light' ? '-light' : ''}${size === 'lg' ? '' : `-${size}`}.webp`;
 const [w, h] = size === 'sm' ? [587, 240] : size === 'md' ? [640, 262] : [1106, 452];
 ---
 <img class:list={['sbk', cls]} src={file} width={w} height={h} alt={label ?? ''} aria-hidden={label ? undefined : 'true'} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />

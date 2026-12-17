@@ -1,97 +1,102 @@
 ---
-/** HOME — Kass's DMs, read against the site she already approved:
- *   "as simple as possible… not so much scrolling… my picture and then a bio of me… then just two
- *    links under it: bridal services and in-salon services." "My photo to the left and then the
- *    about me to the right."
- *  Her approved first screen was the navy SBK card: logo in the middle, two buttons under it. This is
- *  that same card with one swap — her photo (left) and About Me (right) take the logo's place, and the
- *  two buttons stay underneath: Bridal Services (/bridal) · In-Salon Services (GlossGenius). The logo
- *  now lives in the top-left header, where the signature entrance lands it (Intro.astro).
- *  Same ground as before: deep navy, powder-blue light, champagne double frame, linen weave, grain.
- *  BIOGRAPHY: Kass is writing her own — replace INTRO in src/lib/content.ts. */
+/** HOME — Rev 05, light editorial direction (Dec 2026 handoff; PDF pp. 4–5 are the visual target).
+ *  Kass's words are the brief: "my picture and then a bio of me… then just two links under it" —
+ *  "bridal services… and then in salon services" (Nov 24) — "my photo to the left and then the
+ *  about me to the right of it" (Dec 1).
+ *  Order is locked: portrait LEFT + her whole About Me RIGHT → exactly two equal service links under
+ *  the entire intro (Bridal Services → /bridal on-site; In-Salon Services → her GlossGenius page,
+ *  direct) → one short gallery strip (WorkCarousel variant="strip") → compact footer (layout).
+ *  Photo-left / bio-right holds on phones down to 375px; below that it stacks. The bio is never
+ *  clipped or shrunk below 14px — a longer final bio simply makes the page a little taller.
+ *  BIOGRAPHY: temporary text until Kass sends hers — replace INTRO in src/lib/content.ts. */
 import Plate from './Plate.astro';
+import WorkCarousel from './WorkCarousel.astro';
 import { SITE, ext, INTRO, MEDIA, PATHS } from '../lib/content';
 ---
-<section class="hm" id="about" aria-labelledby="hmH1">
-  <div class="hm-ground" aria-hidden="true"><i class="hm-light"></i><i class="hm-weave"></i><i class="grain"></i></div>
-  <div class="hm-frame" aria-hidden="true"></div>
-  <div class="hm-c">
+<section class="hm" aria-labelledby="hmH1">
+  <div class="hm-in">
     <div class="hm-grid">
       <figure class="hm-fig">
-        <div class="hm-portrait rv-im"><Plate id={MEDIA.plates.portrait} alt="Kassandra Ortiz of Sass by Kass, a Massachusetts bridal hair stylist, in a black blazer" sizes="(max-width:699px) 72vw, (max-width:1099px) 40vw, 480px" widths={[320, 480, 800, 941]} loading="eager" fetchpriority="high" /><i class="grain" aria-hidden="true"></i></div>
+        <div class="hm-portrait"><Plate id={MEDIA.plates.portrait} alt="Kassandra Ortiz of Sass by Kass, a Massachusetts bridal hair stylist, in a black blazer" sizes="(max-width:374px) 220px, (max-width:899px) 34vw, 390px" widths={[280, 420, 780]} loading="eager" fetchpriority="high" /></div>
       </figure>
       <div class="hm-copy">
-        <p class="hm-k rv">Meet your hair artist</p>
-        <h1 class="disp hm-h rv" id="hmH1" style="--d:.06s">{INTRO.heading[0]} <span class="ital">{INTRO.heading[1]}</span><span class="sr-only"> — {SITE.name}, bridal &amp; hair artist in {SITE.area.label}</span></h1>
-        <span class="hm-rule rv" aria-hidden="true" style="--d:.1s"></span>
-        <p class="hm-lead rv" style="--d:.12s">{INTRO.lead}</p>
-        {INTRO.sentences.map((s, i) => <p class="hm-s rv" style={`--d:${(0.18 + i * 0.06).toFixed(2)}s`}>{s}</p>)}
-        <ul class="hm-vals fade" style="--d:.36s" aria-label="Specialties">{INTRO.values.map((v) => <li>{v}</li>)}</ul>
+        <p class="hm-k">{INTRO.kicker}</p>
+        <h1 class="hm-h" id="hmH1">{INTRO.heading[0]} {INTRO.heading[1]}<span class="sr-only"> — {SITE.name}, bridal &amp; hair artist in {SITE.area.label}</span></h1>
+        <p class="hm-lead">{INTRO.lead}</p>
+        {INTRO.sentences.map((s, i) => <p class:list={['hm-s', { 'hm-s--last': i === INTRO.sentences.length - 1 }]}>{s}</p>)}
       </div>
     </div>
-    <nav class="hm-links fade" style="--d:.3s" aria-label="Services">
-      {PATHS.map((p) => (
-        <a class:list={['btn hm-path', `hm-path--${p.key}`, p.key === 'bridal' ? 'btn--ivory' : 'btn--ghost']} href={p.href} {...ext(p.href)}><span class="hm-path-t">{p.title} <span aria-hidden="true">&rarr;</span></span><span class="hm-path-n">{p.key === 'bridal' ? 'Weddings, bridal parties, her work & inquiries' : 'Extensions, color & styling · book on GlossGenius'}</span></a>
-      ))}
+    <nav class="hm-links" aria-label="Services">
+      {PATHS.map((p) => {
+        const out = p.href.startsWith('http');
+        return (
+          <a class:list={['hm-path', `hm-path--${p.key}`]} href={p.href} {...ext(p.href)}>
+            <span>{p.title}</span>
+            <span class="hm-path-i" aria-hidden="true">{out ? '\u2197' : '\u2192'}</span>
+            {out && <span class="sr-only"> — book on GlossGenius</span>}
+          </a>
+        );
+      })}
     </nav>
   </div>
 </section>
+<WorkCarousel variant="strip" />
 
 <style>
-  /* ===== the navy SBK card (same ground as the approved hero) ===== */
-  .hm{--inset:clamp(14px,2.4vw,30px);position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:grid;place-items:center;color:var(--ivory);
-    background:radial-gradient(120% 90% at 50% 42%,var(--leaf) 0%,var(--leaf) 38%,var(--leaf-deep) 100%)}
-  .hm-ground{position:absolute;inset:0;pointer-events:none}
-  .hm-light{position:absolute;inset:-20%;background:
-      radial-gradient(34% 34% at 30% 44%,color-mix(in srgb,var(--sage) 22%,transparent) 0%,transparent 70%),
-      radial-gradient(60% 40% at 50% 100%,color-mix(in srgb,var(--gold-lt) 9%,transparent) 0%,transparent 70%)}
-  .hm-weave{position:absolute;inset:0;opacity:.07;background:
-      repeating-linear-gradient(45deg,var(--gold-lt) 0 1px,transparent 1px 7px),
-      repeating-linear-gradient(-45deg,var(--sage) 0 1px,transparent 1px 7px);
-      mask-image:radial-gradient(80% 70% at 50% 45%,#000 30%,transparent 85%);-webkit-mask-image:radial-gradient(80% 70% at 50% 45%,#000 30%,transparent 85%)}
-  .hm-ground .grain{opacity:.06}
-  .hm-frame{position:absolute;inset:calc(var(--inset) + 84px) var(--inset) var(--inset) var(--inset);border:1px solid color-mix(in srgb,var(--gold-lt) 38%,transparent);border-radius:calc(var(--r-lg) + 6px);pointer-events:none}
-  .hm-frame::after{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--gold-lt) 16%,transparent);border-radius:var(--r-lg)}
-  .hm-c{position:relative;z-index:2;width:min(86vw,1180px);padding:calc(84px + clamp(2.4rem,6vh,4rem)) 0 clamp(3rem,7vh,4.6rem);display:grid;gap:clamp(2rem,4.5vh,3rem)}
+  /* ===== intro: portrait left · About Me right (max 980px) ===== */
+  .hm{padding:44px 0 36px}
+  .hm-in{width:var(--ed-wrap);max-width:980px;margin-inline:auto}
+  .hm-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);column-gap:clamp(40px,6vw,80px);align-items:center}
+  .hm-fig{margin:0;position:relative;padding:8px 0 0 8px}
+  /* one hairline offset frame (the handoff's only ornament) */
+  .hm-fig::before{content:"";position:absolute;left:0;top:0;right:8px;bottom:8px;border:1px solid #98AAB7}
+  .hm-portrait{position:relative;aspect-ratio:380/450;overflow:hidden;background:var(--linen)}
+  .hm-portrait :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+  .hm-k{font-family:var(--utility);font-weight:500;font-size:.75rem;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin:0 0 12px}
+  .hm-h{font-family:var(--display);font-weight:400;font-size:clamp(3.4rem,4.6vw,4.25rem);line-height:1;letter-spacing:-.015em;color:var(--ink);margin:0 0 18px}
+  .hm-lead{font-family:var(--display);font-weight:400;font-size:clamp(1.45rem,1.9vw,1.65rem);line-height:1.2;color:var(--ink);margin:0 0 14px;max-width:30em}
+  .hm-s{font-size:1rem;line-height:1.58;color:var(--ink-soft);margin:0 0 10px;max-width:36em}
+  .hm-s--last{margin:16px 0 0;font-size:.94rem;color:var(--brass)}
 
-  /* ===== photo left · About Me right ===== */
-  .hm-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:clamp(2.4rem,5.5vw,5.4rem);align-items:center}
-  .hm-fig{margin:0;justify-self:center;width:min(480px,100%)}
-  .hm-portrait{position:relative;aspect-ratio:4/5;max-height:62vh;margin-inline:auto;border-radius:999px 999px var(--r) var(--r);overflow:hidden;outline:1px solid color-mix(in srgb,var(--gold-lt) 70%,transparent);outline-offset:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);background:var(--leaf-deep)}
-  .hm-portrait :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-  .hm-k{font-family:var(--utility);font-weight:600;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-lt);margin:0 0 clamp(.9rem,1.6vw,1.2rem)}
-  .hm-h{font-size:clamp(3.2rem,6vw,5.6rem);font-weight:300;line-height:1;color:var(--ivory);margin:0}
-  .hm-h .ital{color:#fff}
-  .hm-rule{display:block;width:clamp(56px,6vw,80px);height:1px;background:var(--gold-lt);opacity:.65;margin:clamp(1.3rem,2.6vh,1.8rem) 0}
-  .hm-lead{font-family:var(--display);font-weight:300;font-size:clamp(1.4rem,2.1vw,1.9rem);line-height:1.34;color:var(--ivory);max-width:23em;margin:0 0 .9em;font-variation-settings:'opsz' 96,'SOFT' 60}
-  .hm-s{font-size:clamp(1.04rem,1.2vw,1.16rem);line-height:1.7;color:color-mix(in srgb,var(--ivory) 80%,transparent);max-width:33em;margin:0 0 .7em}
-  .hm-s:last-of-type{margin-bottom:0}
-  .hm-vals{list-style:none;margin:clamp(1.3rem,2.4vh,1.7rem) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;font-family:var(--utility);font-weight:600;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-lt)}
-  .hm-vals li+li::before{content:"·";margin-right:1.6rem;opacity:.6}
+  /* ===== the two links, under the entire intro ===== */
+  .hm-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+  .hm-path{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:10px 18px;border:1px solid var(--leaf);
+    font-family:var(--display);font-weight:400;font-size:1.6rem;line-height:1.1;transition:background .3s,color .3s,border-color .3s}
+  .hm-path--bridal{background:var(--leaf);color:var(--ivory)}
+  .hm-path--salon{background:transparent;color:var(--leaf)}
+  .hm-path:hover,.hm-path:focus-visible{background:var(--blush);color:var(--ink)}
+  .hm-path-i{font-family:var(--utility);font-size:1.15rem;line-height:1;transition:transform .3s}
+  .hm-path--bridal:hover .hm-path-i{transform:translateX(3px)}
+  .hm-path--salon:hover .hm-path-i{transform:translate(2px,-2px)}
 
-  /* ===== the two links, right under both ===== */
-  .hm-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.9rem,2vw,1.4rem)}
-  .hm-path{flex-direction:column;gap:.35rem;min-height:clamp(86px,7.6vw,104px);padding-block:1rem;text-transform:none;letter-spacing:0}
-  .hm-path-t{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,1.9vw,1.7rem);letter-spacing:.01em;line-height:1.1}
-  .hm-path-n{font-family:var(--utility);font-weight:500;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+  /* ===== tablet ===== */
+  @media(max-width:899px){
+    .hm{padding:32px 0 30px}
+    .hm-grid{grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);column-gap:28px;align-items:start}
+  }
 
-  @media (prefers-reduced-motion:no-preference){.hm-light{animation:hmBreathe 9s ease-in-out infinite alternate}}
-  @keyframes hmBreathe{from{opacity:.75;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}
-
-  /* ===== phones: photo, then About Me, then the two links ===== */
+  /* ===== phones: photo left · bio right, 18px gutters, 14px body ===== */
   @media(max-width:699px){
-    .hm-frame{inset:calc(var(--inset) + 70px) var(--inset) var(--inset) var(--inset)}
-    .hm-c{width:calc(100% - 2 * var(--inset) - 36px);padding:calc(70px + 2.2rem) 0 2.4rem;gap:1.9rem}
-    .hm-grid{grid-template-columns:minmax(0,1fr);row-gap:1.8rem}
-    .hm-fig{width:min(290px,74vw)}
-    .hm-portrait{max-height:none;outline-offset:7px}
-    .hm-copy{text-align:center}
-    .hm-h{font-size:clamp(2.9rem,13vw,3.6rem)}
-    .hm-rule{margin:1.1rem auto}
-    .hm-lead{font-size:1.32rem;margin-inline:auto}
-    .hm-s{font-size:1.02rem;line-height:1.62;margin-inline:auto}
-    .hm-vals{justify-content:center}
-    .hm-links{grid-template-columns:minmax(0,1fr);gap:.8rem}
-    .hm-path{min-height:80px}.hm-path-t{font-size:1.4rem}.hm-path{padding-inline:1rem}.hm-path-n{font-size:.56rem;letter-spacing:.08em;text-wrap:balance}
+    .hm{padding:20px 0 22px}
+    .hm-grid{grid-template-columns:clamp(120px,35vw,140px) minmax(0,1fr);column-gap:14px}
+    .hm-fig{padding:4px 0 0 4px;margin-top:2px}
+    .hm-fig::before{right:4px;bottom:4px}
+    .hm-portrait{aspect-ratio:2.85/4.5}
+    .hm-k{font-size:.625rem;letter-spacing:.09em;margin-bottom:6px}
+    .hm-h{font-size:clamp(2.1rem,9.4vw,2.6rem);margin-bottom:8px}
+    .hm-lead{font-size:1.2rem;line-height:1.18;margin-bottom:8px}
+    .hm-s{font-size:.875rem;line-height:1.5;margin-bottom:7px}
+    .hm-s--last{margin-top:8px;font-size:.875rem}
+    .hm-links{gap:9px;margin-top:20px}
+    .hm-path{min-height:48px;padding:8px 11px;gap:6px;font-size:clamp(1rem,4.3vw,1.2rem);white-space:nowrap}
+    .hm-path-i{font-size:.9rem}
+  }
+  /* below 375px: stack — portrait centred, bio full width, links stay side by side */
+  @media(max-width:374px){
+    .hm-grid{grid-template-columns:minmax(0,1fr);row-gap:18px}
+    .hm-fig{width:min(220px,70%);margin:0 auto}
+    .hm-portrait{aspect-ratio:4/4.5}
+    .hm-s{font-size:.9375rem}
+    .hm-path{font-size:1rem;padding:8px 9px}
   }
 </style>

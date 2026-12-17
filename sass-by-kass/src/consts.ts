@@ -50,12 +50,13 @@ export const SITE = {
   },
   /** Navigation, simplified with Kass's feedback (Dec 2026): her About lives on the home page,
    *  bridal portfolio and makeup recommendations live on the bridal page, salon booking goes
-   *  straight to GlossGenius, and there is no blog (she does not want one). */
+   *  straight to GlossGenius, and there is no blog (she does not want one). Order per the Rev 05
+   *  handoff: Bridal Services · Portfolio · Reviews · In-Salon (external, last). */
   nav: [
     { href: '/bridal', label: 'Bridal Services', note: 'Weddings and bridal parties' },
     { href: '/portfolio', label: 'Portfolio', note: 'Her brides, her work' },
-    { href: 'https://sassbykass.glossgenius.com/', label: 'In-Salon Services', note: 'Book on GlossGenius' },
     { href: '/reviews', label: 'Reviews', note: 'Kind words from clients' },
+    { href: 'https://sassbykass.glossgenius.com/', label: 'In-Salon Services', note: 'Book on GlossGenius' },
   ],
 } as const;
 

@@ -1,37 +1,57 @@
 ---
-/** Compact footer (Dec 2026, with Kass's feedback: keep the site short). Logo + one line, the same
- *  destinations as the header, and every way to reach Kass. Only supplied facts — no address or
- *  hours (none supplied). */
+/** Footer.
+ *  `editorial` (Rev 05 handoff): one compact navy band — small logo, the useful links (Reviews,
+ *  Bridal inquiry), Instagram, and her text/email contacts. No repeated bio, no full menu.
+ *  Otherwise the previous compact branded footer (pages not yet moved to the editorial look).
+ *  Only supplied facts — no address or hours (none supplied). */
 import Logo from './Logo.astro';
 import { SITE, TEL, SMS, ext } from '../consts';
 import { FOOTER } from '../lib/content';
+interface Props { editorial?: boolean }
+const { editorial = false } = Astro.props;
 const year = new Date().getUTCFullYear();
 ---
-<footer class="foot foot--compact">
-  <div class="foot-in">
-    <div class="fc-grid">
-      <div class="fc-brand">
-        <a href="/" aria-label={`${SITE.name} — home`}><Logo tone="dark" class="foot-logo" label={`${SITE.name} — ${SITE.tagline}`} /></a>
-        <p>{FOOTER.line}</p>
-      </div>
-      <nav class="fc-col" aria-label="Footer">
-        <a href="/">Home</a>
-        {SITE.nav.map((n) => <a href={n.href} {...ext(n.href)}>{n.label}</a>)}
+{editorial ? (
+  <footer class="foot foot--ed">
+    <div class="fe-in">
+      <a class="fe-logo" href="/" aria-label={`${SITE.name} — home`}><Logo tone="dark" label={`${SITE.name} — ${SITE.tagline}`} /></a>
+      <nav class="fe-links" aria-label="Footer">
+        <a href={SITE.links.reviews}>Reviews</a>
         <a href={SITE.bridal}>Bridal inquiry</a>
-      </nav>
-      <div class="fc-col">
-        <a href={SITE.instagram.url} {...ext(SITE.instagram.url)}>Instagram {SITE.instagram.handle}</a>
+        <a href={SITE.instagram.url} {...ext(SITE.instagram.url)}>Instagram<span aria-hidden="true"> &#8599;</span></a>
         <a href={SMS}>Text {SITE.phone}</a>
-        <a href={`mailto:${SITE.email}`} style="overflow-wrap:anywhere">{SITE.email}</a>
+        <a href={`mailto:${SITE.email}`}>Email</a>
+      </nav>
+    </div>
+    <p class="fe-bar">&copy; {year} {SITE.name} &middot; {SITE.tagline} &middot; {SITE.area.label}</p>
+  </footer>
+) : (
+  <footer class="foot foot--compact">
+    <div class="foot-in">
+      <div class="fc-grid">
+        <div class="fc-brand">
+          <a href="/" aria-label={`${SITE.name} — home`}><Logo tone="dark" class="foot-logo" label={`${SITE.name} — ${SITE.tagline}`} /></a>
+          <p>{FOOTER.line}</p>
+        </div>
+        <nav class="fc-col" aria-label="Footer">
+          <a href="/">Home</a>
+          {SITE.nav.map((n) => <a href={n.href} {...ext(n.href)}>{n.label}</a>)}
+          <a href={SITE.bridal}>Bridal inquiry</a>
+        </nav>
+        <div class="fc-col">
+          <a href={SITE.instagram.url} {...ext(SITE.instagram.url)}>Instagram {SITE.instagram.handle}</a>
+          <a href={SMS}>Text {SITE.phone}</a>
+          <a href={`mailto:${SITE.email}`} style="overflow-wrap:anywhere">{SITE.email}</a>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <span>&copy; {year} {SITE.name}</span>
+        <span>{SITE.tagline} &middot; {SITE.area.label}</span>
+        <span><a href={TEL}>Call {SITE.phone}</a></span>
       </div>
     </div>
-    <div class="foot-bar">
-      <span>&copy; {year} {SITE.name}</span>
-      <span>{SITE.tagline} &middot; {SITE.area.label}</span>
-      <span><a href={TEL}>Call {SITE.phone}</a></span>
-    </div>
-  </div>
-</footer>
+  </footer>
+)}
 <style>
   .foot--compact .foot-in{padding-top:clamp(44px,5vw,64px)}
   .fc-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr);gap:clamp(1.6rem,4vw,4rem);align-items:start;margin-bottom:clamp(1.8rem,3vw,2.6rem)}
@@ -43,5 +63,23 @@ const year = new Date().getUTCFullYear();
   @media(max-width:819px){
     .fc-grid{grid-template-columns:1fr 1fr}
     .fc-brand{grid-column:1/-1}
+  }
+
+  /* ---- editorial footer: one compact navy band ---- */
+  .foot--ed{background:var(--leaf);color:#fff;padding:20px 0 14px;border-top:0}
+  .fe-in{width:var(--ed-wrap);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+  .fe-logo{display:block;line-height:0}
+  .fe-logo :global(img){width:108px;height:auto}
+  .fe-links{display:flex;flex-wrap:wrap;gap:0 20px}
+  .fe-links a{display:inline-flex;align-items:center;min-height:40px;font-family:var(--utility);font-size:.78rem;color:#fff;text-underline-offset:4px}
+  .fe-links a:hover,.fe-links a:focus-visible{text-decoration:underline}
+  .foot--ed a:focus-visible{outline-color:var(--sage)}
+  .fe-bar{width:var(--ed-wrap);margin:10px auto 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.16);font-family:var(--utility);font-size:.7rem;color:rgba(255,255,255,.72)}
+  @media(max-width:899px){
+    .foot--ed{padding:18px 0 12px}
+    .fe-logo :global(img){width:96px}
+    .fe-in{gap:8px 24px}
+    .fe-links{gap:0 16px}
+    .fe-links a{font-size:.75rem;min-height:34px}
   }
 </style>

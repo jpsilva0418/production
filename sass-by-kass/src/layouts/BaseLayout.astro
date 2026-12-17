@@ -2,9 +2,15 @@
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/fraunces/wght-italic.css';
 import '@fontsource-variable/figtree';
+/* Rev 05 light editorial direction (body.ed): Cormorant Garamond + DM Sans */
+import '@fontsource/cormorant-garamond/latin-400.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-400-italic.css';
+import '@fontsource-variable/dm-sans/wght.css';
 import '../styles/tokens.css';
 import '../styles/palettes.css';
 import '../styles/system.css';
+import '../styles/editorial.css';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -25,10 +31,13 @@ interface Props extends SeoInput {
   bodyClass?: string;
   /** Home only: the SBK signature entrance (Intro.astro), once per session. */
   intro?: boolean;
+  /** Rev 05 light editorial direction: body.ed tokens, sticky plaster header, compact navy footer. */
+  editorial?: boolean;
 }
-const { jsonLd, headerLight = false, headerPrologue = false, palette, bodyClass, preload = [], intro = false, ...seo } = Astro.props;
+const { jsonLd, headerLight = false, headerPrologue = false, palette, bodyClass, preload = [], intro = false, editorial = false, ...seo } = Astro.props;
 const ld = jsonLd ?? businessJsonLd();
-const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+/* file-format builds report /bridal.html and /index.html; normalise to /bridal and / */
+const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 /* Client-demo build: locked palette, no review script. Review build: the page's own
  * palette prop (a /preview route) or the remembered choice, applied before first paint. */
 const locked = LOCKED_PALETTE;
@@ -48,18 +57,18 @@ const paletteScript = locked ? '' : palette
          opening frame. Once per session, never under reduced motion. Failsafe: if the entrance has not
          started within 2.5 s, the class is removed and the page shows normally. */
       (function(){try{var d=document.documentElement;if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
-        if(sessionStorage.getItem('sbk-intro-v4'))return;sessionStorage.setItem('sbk-intro-v4','1');d.classList.add('sbk-intro');
+        if(sessionStorage.getItem('sbk-intro-v5'))return;sessionStorage.setItem('sbk-intro-v5','1');d.classList.add('sbk-intro');
         setTimeout(function(){if(!d.classList.contains('sbk-intro-run'))d.classList.remove('sbk-intro');},2500);}catch(e){}})();
     </script>}
     <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
-  <body class:list={[`pal-${initial}`, bodyClass]}>
+  <body class:list={[`pal-${initial}`, { ed: editorial }, bodyClass]}>
     {paletteScript && <script is:inline set:html={paletteScript} />}
-    {intro && <Intro />}
+    {intro && <Intro editorial={editorial} />}
     <a href="#main" class="skip-link">Skip to content</a>
-    <Header light={headerLight} prologue={headerPrologue} current={current} />
+    <Header light={headerLight} prologue={headerPrologue} current={current} editorial={editorial} />
     <main id="main"><slot /></main>
-    <Footer />
+    <Footer editorial={editorial} />
     <ScrollToTop />
     <PaletteBar />
     <!-- Informational demo badge: this is a design demo, never the live site. -->
