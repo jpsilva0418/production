@@ -25,10 +25,12 @@ export const INTRO = {
   eyebrow: 'About Kass',
   kicker: 'Meet your hairstylist',
   heading: ['Hi, I’m', 'Kass.'],
-  lead: 'A Massachusetts hairstylist, a follower of Christ, a wife and a mama.',
+  /** Rewritten Dec 2026 at JP's request: more elegant, search-friendly, no "yapper" line.
+   *  DRAFT in Kass's voice: facts only from her card and posts; she should approve the wording. */
+  lead: 'A Massachusetts bridal hairstylist, a follower of Christ, a wife and a mama.',
   sentences: [
-    'Behind the chair I specialize in lived-in color, hand-tied extensions and bridal hair. Away from it you’ll find me at hot pilates, on a beach for a good sunset, or watching Bravo with pizza and something sweet.',
-    'Fair warning: I’m a yapper.',
+    'I specialize in bridal hair, lived-in color and hand-tied extensions. On the wedding morning I care for the bride and her bridal party from the first pin to the final veil, so every look is polished, lasting and still unmistakably you.',
+    'Hair that feels like you, on the days that matter most.',
   ],
   values: ['Bridal', 'Extensions', 'Color'],
   caption: 'Kassandra · Sass by Kass',
