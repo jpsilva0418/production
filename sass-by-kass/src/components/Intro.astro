@@ -23,7 +23,7 @@ const { editorial = false } = Astro.props;
   <div class="sbk-cur-bg"><i class="sbk-cur-light"></i><i class="sbk-cur-weave"></i></div>
   <div class="sbk-cur-mark">
     <svg class="sbk-cur-arc" viewBox="0 0 200 200" focusable="false"><circle class="a1" cx="100" cy="100" r="99" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/><circle class="a2" cx="100" cy="100" r="94" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/></svg>
-    <div class="sbk-cur-logo"><Logo tone={editorial ? 'navy' : 'dark'} size="lg" eager /></div>
+    <div class="sbk-cur-logo"><Logo tone={editorial ? 'light' : 'dark'} size="lg" eager /></div>
   </div>
 </div>
 <script is:inline>
@@ -97,6 +97,6 @@ const { editorial = false } = Astro.props;
   .sbk-cur--ed .sbk-cur-light{background:radial-gradient(40% 32% at 50% 46%,color-mix(in srgb,var(--sage) 22%,transparent) 0%,transparent 70%)}
   .sbk-cur--ed .sbk-cur-weave{display:none}
   .sbk-cur--ed .sbk-cur-logo img{width:min(420px,64vw)}
-  .sbk-cur--ed .sbk-cur-arc .a1{stroke:var(--sage);stroke-opacity:1}
+  .sbk-cur--ed .sbk-cur-arc .a1{stroke:var(--leaf);stroke-opacity:.55}
   .sbk-cur--ed .sbk-cur-arc .a2{stroke:var(--leaf);stroke-opacity:.22}
 </style>

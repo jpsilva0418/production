@@ -1,7 +1,6 @@
 ---
-/** The bridal-portfolio carousel — moved from the home page to /bridal (Dec 2026) intact:
- *  a native scroll-snap track with prev / next / dots on phones and tablets, a three-up grid on
- *  desktop. */
+/** The bridal-portfolio carousel on /bridal: a native scroll track with prev / next / dots that
+ *  drifts sideways on its own (see AUTO-DRIFT below), on every screen size. */
 import WorkTile from './WorkTile.astro';
 import { SITE, ext, WORK, SECTION_LABELS, FEATURED } from '../lib/content';
 /* `strip` (Rev 05 home): the same FEATURED photos and reel, as one short gallery band —
@@ -10,6 +9,12 @@ import { SITE, ext, WORK, SECTION_LABELS, FEATURED } from '../lib/content';
    carousel, unchanged. */
 interface Props { variant?: 'full' | 'strip' }
 const { variant = 'full' } = Astro.props;
+/* AUTO-DRIFT (founder request, Dec 2026): both tracks glide sideways on their own, continuously
+   (not slide-by-slide). The set is rendered twice so the loop is seamless; the copy is
+   aria-hidden + inert and is hidden without JS or under reduced motion. Swipe, arrows, dots and
+   keyboard still work; drift pauses on hover, touch, keyboard focus, the pause button, when
+   off-screen and when the tab is hidden, and resumes a few seconds after a swipe. */
+const LOOP = [...FEATURED.map((item) => ({ item, clone: false })), ...FEATURED.map((item) => ({ item, clone: true }))];
 ---
 {variant === 'strip' ? (
 <section class="gs" aria-labelledby="gsH">
@@ -24,9 +29,12 @@ const { variant = 'full' } = Astro.props;
         <a class="gs-more" href={SITE.links.portfolio}>View portfolio <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
-    <ul class="gs-trk" id="gsTrk" tabindex="0" aria-label="A selection of Kass’s bridal work — scroll for more">
-      {FEATURED.map((item) => <li class="gs-it"><WorkTile item={item} sizes="(max-width:899px) 44vw, 290px" widths={[320, 480, 800]} /></li>)}
-    </ul>
+    <div class="gs-seq">
+      <ul class="gs-trk" id="gsTrk" tabindex="0" aria-label="A selection of Kass’s bridal work — scroll for more">
+        {LOOP.map(({ item, clone }) => <li class="gs-it" data-clone={clone ? '' : undefined} aria-hidden={clone ? 'true' : undefined} inert={clone}><WorkTile item={item} sizes="(max-width:899px) 44vw, 290px" widths={[320, 480, 800]} /></li>)}
+      </ul>
+      <button type="button" class="drift-tg" id="gsPause" aria-controls="gsTrk" aria-pressed="false" hidden><span class="sr-only">Pause the moving photos</span><i aria-hidden="true"></i></button>
+    </div>
   </div>
 </section>
 ) : (
@@ -40,13 +48,14 @@ const { variant = 'full' } = Astro.props;
   </div>
   <div class="c7-seq">
     <ul class="c7-trk c7-trk--work fade" id="c7Trk" tabindex="0" aria-label="A selection of Kass’s bridal work">
-      {FEATURED.map((item, i) => <li class="c7-pn c7-pn--tile" style={`--i:${i}`}><WorkTile item={item} sizes="(max-width:899px) 82vw, 400px" widths={[480, 800]} /></li>)}
+      {LOOP.map(({ item, clone }, i) => <li class="c7-pn c7-pn--tile" style={`--i:${i % FEATURED.length}`} data-clone={clone ? '' : undefined} aria-hidden={clone ? 'true' : undefined} inert={clone}><WorkTile item={item} sizes="(max-width:899px) 76vw, 360px" widths={[480, 800]} /></li>)}
     </ul>
     <div class="c7-ctl">
       <div class="c7-dots" role="group" aria-label="Go to item">
         {FEATURED.map((_, i) => <button type="button" class="c7-dot" data-go={i} aria-label={`Item ${i + 1} of ${FEATURED.length}`} aria-current={i === 0 ? 'true' : undefined}><i></i></button>)}
       </div>
       <div class="c7-arrows">
+        <button type="button" class="drift-tg drift-tg--c7" id="c7Pause" aria-controls="c7Trk" aria-pressed="false" hidden><span class="sr-only">Pause the moving photos</span><i aria-hidden="true"></i></button>
         <button type="button" class="c7-arr" id="c7Prev" aria-label="Previous">&larr;</button>
         <button type="button" class="c7-arr" id="c7Next" aria-label="Next">&rarr;</button>
       </div>
@@ -57,13 +66,24 @@ const { variant = 'full' } = Astro.props;
 )}
 
 <style>
+  /* ===== auto-drift (both variants) ===== */
+  :global(html:not(.js)) [data-clone]{display:none!important}
+  @media (prefers-reduced-motion:reduce){[data-clone]{display:none!important}}
+  .is-drift{scroll-snap-type:none!important}
+  .drift-tg{position:absolute;right:8px;bottom:10px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
+    background:color-mix(in srgb,#fff 82%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px -6px rgba(10,22,44,.4)}
+  .drift-tg i{display:block;width:10px;height:11px;border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+  .drift-tg[aria-pressed="true"] i{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--ink);margin-left:3px}
+  .drift-tg[hidden]{display:none}
+
   /* ===== strip (home) ===== */
+  .gs-seq{position:relative}
   .gs{background:var(--blush);padding:26px 0 30px}
   .gs-in{width:var(--ed-wrap,var(--wrap));margin-inline:auto}
   .gs-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
-  .gs-top h2{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.05;letter-spacing:-.01em;color:var(--ink)}
+  .gs-top h2{font-family:var(--display);font-weight:400;font-size:32px;line-height:1.05;letter-spacing:-.03em;color:var(--ink)}
   .gs-tools{display:flex;align-items:center;gap:18px;flex:none}
-  .gs-more{font-family:var(--utility);font-size:.78rem;color:var(--ink);white-space:nowrap;border-bottom:1px solid currentColor;padding:6px 0 3px;min-height:24px}
+  .gs-more{font-family:var(--utility);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);white-space:nowrap;border-bottom:1px solid currentColor;padding:6px 0 3px;min-height:24px}
   .gs-more:hover,.gs-more:focus-visible{color:var(--leaf)}
   .gs-arrows{display:flex;gap:6px}
   .gs-arr{width:40px;height:40px;border:1px solid var(--hair-strong);background:transparent;color:var(--ink);border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:.95rem;transition:background .3s,color .3s,opacity .3s}
@@ -80,13 +100,13 @@ const { variant = 'full' } = Astro.props;
   @media(max-width:899px){
     .gs{padding:20px 0 22px}
     .gs-top{align-items:baseline;margin-bottom:14px}
-    .gs-top h2{font-size:29px}
+    .gs-top h2{font-size:26px}
     .gs-arrows{display:none}
     .gs-trk{gap:10px;scroll-padding-inline:0}
     .gs-it{flex-basis:44%}
     .gs-it :global(.tile-ph),.gs-it :global(.film){aspect-ratio:1/1.15}
   }
-  @media(max-width:399px){.gs-top h2{font-size:26px}}
+  @media(max-width:399px){.gs-top h2{font-size:23px}.gs-more{font-size:.66rem}}
   @media(max-width:339px){.gs-top{flex-wrap:wrap;gap:6px}}
 
   /* ===== full (bridal page carousel) ===== */
@@ -114,14 +134,12 @@ const { variant = 'full' } = Astro.props;
   .c7-arr[disabled]{opacity:.35;cursor:default}
   .c7-arr[disabled]:hover{background:var(--paper);color:var(--ink);border-color:var(--hair-strong)}
   @media(max-width:599px){.c7-work{--gut:20px}}
-  @media(max-width:400px){.c7-dot{width:32px}.c7-arrows{gap:.4rem}.c7-arr{width:44px;height:44px}}
+  @media(max-width:599px){.c7-ctl{flex-wrap:wrap;row-gap:.4rem}.c7-arrows{margin-left:auto;gap:.3rem}.c7-dot{width:26px}.c7-arr{width:42px;height:42px}}
+  /* bridal: the pause control sits with the arrows, same size and ring, so nothing overlaps */
+  .drift-tg.drift-tg--c7{position:static;width:46px;height:46px;border:1px solid var(--hair-strong);background:var(--paper);box-shadow:none;margin-right:.35rem}
+  @media(max-width:599px){.drift-tg.drift-tg--c7{width:42px;height:42px;margin-right:0}}
   @media(min-width:900px){
-    .c7-trk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.6rem);width:var(--wrap);margin-inline:auto;padding:0;overflow:visible}
-    .c7-pn{flex:none}
-    .c7-ctl{display:none}
-    .c7-trk.fade{opacity:1;transform:none}
-    .c7-trk.fade .c7-pn{opacity:0;transform:translateY(28px);transition:opacity .7s ease calc(var(--i) * .08s),transform .95s var(--ease) calc(var(--i) * .08s)}
-    .c7-trk.fade.in .c7-pn{opacity:1;transform:none}
+    .c7-pn{flex-basis:min(360px,28vw)}
   }
   @media (prefers-reduced-motion:reduce){
     .c7-trk .c7-pn{opacity:1!important;transform:none!important}
@@ -131,20 +149,71 @@ const { variant = 'full' } = Astro.props;
 
 <script>
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* ---- strip (home): prev/next by one tile, hidden when everything fits ---- */
+
+  /* Continuous sideways drift over a doubled set. Returns a handle so arrows/dots can hold it. */
+  function drift(trk: HTMLElement, btn: HTMLButtonElement | null, speed = 30) {
+    const kids = Array.from(trk.children) as HTMLElement[];
+    const firstClone = kids.find((k) => k.hasAttribute('data-clone'));
+    if (reduced || !firstClone) return { hold: (_ms: number) => {} };
+    const setW = () => firstClone.offsetLeft - kids[0].offsetLeft;
+    let hover = false, touch = false, focus = false, user = false, onScreen = true, resumeAt = 0, pos = trk.scrollLeft, last = 0;
+    const hold = (ms: number) => { resumeAt = performance.now() + ms; };
+    trk.classList.add('is-drift');
+    const frame = (t: number) => {
+      requestAnimationFrame(frame);
+      const dt = last ? Math.min(64, t - last) : 16; last = t;
+      if (hover || touch || focus || user || !onScreen || document.hidden || t < resumeAt) { pos = trk.scrollLeft; return; }
+      if (Math.abs(trk.scrollLeft - pos) > 3) pos = trk.scrollLeft;      // someone moved it
+      pos += (speed * dt) / 1000;
+      const w = setW(); if (w > 0 && pos >= w) pos -= w;                  // seamless wrap
+      trk.scrollLeft = pos;
+    };
+    requestAnimationFrame(frame);
+    // manual scrolling past the first set wraps too, so swiping never hits an end
+    trk.addEventListener('scroll', () => { const w = setW(); if (w > 0 && trk.scrollLeft >= w + 2) { trk.scrollLeft -= w; pos = trk.scrollLeft; } }, { passive: true });
+    trk.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+    trk.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hover = false; });
+    trk.addEventListener('touchstart', () => { touch = true; }, { passive: true });
+    const release = () => { touch = false; hold(3000); };
+    trk.addEventListener('touchend', release, { passive: true });
+    trk.addEventListener('touchcancel', release, { passive: true });
+    trk.addEventListener('wheel', () => hold(3000), { passive: true });
+    trk.addEventListener('focusin', () => { focus = true; });
+    trk.addEventListener('focusout', () => { focus = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; }).observe(trk);
+    if (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', () => {
+        user = !user;
+        btn.setAttribute('aria-pressed', String(user));
+        btn.querySelector('.sr-only')!.textContent = user ? 'Play the moving photos' : 'Pause the moving photos';
+      });
+    }
+    return { hold };
+  }
+
+  /* ---- strip (home) ---- */
   const gs = document.getElementById('gsTrk');
   if (gs) {
     const prev = document.getElementById('gsPrev') as HTMLButtonElement | null;
     const next = document.getElementById('gsNext') as HTMLButtonElement | null;
     const box = prev?.parentElement;
+    const d = drift(gs, document.getElementById('gsPause') as HTMLButtonElement | null);
+    const looped = !!gs.querySelector('[data-clone]') && !reduced;
     const step = () => { const it = gs.querySelector<HTMLElement>('.gs-it'); return it ? it.offsetWidth + parseFloat(getComputedStyle(gs).columnGap || '12') : gs.clientWidth; };
     const paint = () => {
       const max = gs.scrollWidth - gs.clientWidth;
       if (box) box.hidden = max <= 2;
-      if (prev) prev.disabled = gs.scrollLeft <= 2;
-      if (next) next.disabled = gs.scrollLeft >= max - 2;
+      if (prev) prev.disabled = !looped && gs.scrollLeft <= 2;
+      if (next) next.disabled = !looped && gs.scrollLeft >= max - 2;
     };
-    const by = (d: number) => gs.scrollBy({ left: d * step(), behavior: reduced ? 'auto' : 'smooth' });
+    const by = (n: number) => {
+      d.hold(4000);
+      const first = gs.querySelector<HTMLElement>('[data-clone]');
+      const w = first ? first.offsetLeft - (gs.firstElementChild as HTMLElement).offsetLeft : 0;
+      if (looped && n < 0 && gs.scrollLeft < step()) gs.scrollLeft += w;   // step back across the seam
+      gs.scrollBy({ left: n * step(), behavior: reduced ? 'auto' : 'smooth' });
+    };
     prev?.addEventListener('click', () => by(-1));
     next?.addEventListener('click', () => by(1));
     gs.addEventListener('keydown', (e) => {
@@ -155,41 +224,39 @@ const { variant = 'full' } = Astro.props;
     addEventListener('resize', paint, { passive: true });
     paint();
   }
+
+  /* ---- full carousel (/bridal) ---- */
   const trk = document.getElementById('c7Trk');
   if (trk) {
-    const panels = Array.from(trk.children) as HTMLElement[];
+    const all = Array.from(trk.children) as HTMLElement[];
+    const panels = all.filter((p) => !p.hasAttribute('data-clone'));
+    const n = panels.length;
     const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('.c7-dot'));
     const prev = document.getElementById('c7Prev') as HTMLButtonElement | null;
     const next = document.getElementById('c7Next') as HTMLButtonElement | null;
+    const d = drift(trk, document.getElementById('c7Pause') as HTMLButtonElement | null);
     const pad = () => parseFloat(getComputedStyle(trk).paddingLeft) || 0;
     let cur = 0;
-    const paint = () => {
-      dots.forEach((d, i) => { if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
-      if (prev) prev.disabled = cur === 0;
-      if (next) next.disabled = cur === panels.length - 1;
-    };
-    const go = (n: number) => {
-      cur = Math.max(0, Math.min(panels.length - 1, n));
+    const paint = () => { dots.forEach((dt, i) => { if (i === cur) dt.setAttribute('aria-current', 'true'); else dt.removeAttribute('aria-current'); }); };
+    const go = (k: number) => {
+      d.hold(4000);
+      cur = ((k % n) + n) % n;
       trk.scrollTo({ left: panels[cur].offsetLeft - pad(), behavior: reduced ? 'auto' : 'smooth' });
       paint();
     };
     prev?.addEventListener('click', () => go(cur - 1));
     next?.addEventListener('click', () => go(cur + 1));
-    dots.forEach((d) => d.addEventListener('click', () => go(parseInt(d.dataset.go ?? '0', 10))));
+    dots.forEach((dt) => dt.addEventListener('click', () => go(parseInt(dt.dataset.go ?? '0', 10))));
     let t: ReturnType<typeof setTimeout> | undefined;
     trk.addEventListener('scroll', () => {
       clearTimeout(t);
       t = setTimeout(() => {
         const x = trk.scrollLeft + pad();
         let best = 0, dist = Infinity;
-        panels.forEach((p, i) => { const d = Math.abs(p.offsetLeft - x); if (d < dist) { dist = d; best = i; } });
+        all.forEach((p, i) => { const dd = Math.abs(p.offsetLeft - x); if (dd < dist) { dist = dd; best = i % n; } });
         if (best !== cur) { cur = best; paint(); }
       }, 80);
     }, { passive: true });
-    const wide = matchMedia('(min-width:900px)');
-    const setTab = () => { trk.tabIndex = wide.matches ? -1 : 0; };
-    wide.addEventListener('change', setTab);
-    setTab();
     paint();
   }
 </script>

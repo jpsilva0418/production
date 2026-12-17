@@ -1,95 +1,135 @@
 ---
-/** REVIEWS — only verified client words (src/lib/content.ts → REVIEWS), each with its source.
- *  None have been supplied yet, so the page shows an honest empty state and points to where
- *  her clients already talk about her (Instagram). Nothing here is invented. */
+/** REVIEWS — the four reviews Kass chose, word for word (src/lib/content.ts → REVIEWS).
+ *  No reviewer names, stars, dates or platforms: none were given, so none are shown.
+ *  Every word of every review is visible; nothing is truncated behind a toggle. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Plate from '../components/Plate.astro';
-import { SITE, ext, REVIEWS, REVIEWS_EMPTY } from '../lib/content';
+import { SITE, ext, REVIEWS } from '../lib/content';
 import { businessJsonLd, breadcrumbJsonLd } from '../lib/seo';
 const jsonLd = [businessJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Reviews', path: '/reviews' }])];
-const bridal = REVIEWS.filter((r) => r.kind !== 'salon');
-const salon = REVIEWS.filter((r) => r.kind === 'salon');
-const groups = [{ id: 'bridal', label: 'From her brides', items: bridal }, { id: 'salon', label: 'From the salon', items: salon }].filter((g) => g.items.length);
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <BaseLayout
-  title="Reviews — Brides and Clients of Sass by Kass"
-  description={`Kind words from Kass’s brides and salon clients, published word for word with permission. ${SITE.name}, ${SITE.tagline}, ${SITE.area.label}.`}
+  title="Reviews — Brides of Sass by Kass"
+  description={`Reviews from Kass’s brides, word for word. ${SITE.name}, ${SITE.tagline}, ${SITE.area.label}.`}
   path="/reviews"
+  editorial
   jsonLd={jsonLd}>
 
-  <section class="cov ghostwrap">
-    <span class="ghost-w" aria-hidden="true">kind words</span>
-    <div class="cov-c">
-      <p class="cov-kick fade">Reviews</p>
-      <h1 class="disp rv">{REVIEWS_EMPTY.heading.split(',')[0]}, <span class="ital">{REVIEWS_EMPTY.heading.split(',')[1]}</span></h1>
-      <p class="cov-sub rv" style="--d:.08s">{REVIEWS_EMPTY.body}</p>
+  <section class="rvp" aria-labelledby="rvH">
+    <div class="rvp-in">
+      <div class="rvp-t">
+        <p class="rvp-k">Reviews</p>
+        <h1 class="rvp-h" id="rvH">Kind words, word&nbsp;for&nbsp;word.</h1>
+        <p class="rvp-lead">{REVIEWS.length === 4 ? 'Four' : REVIEWS.length} of Kass’s brides, in their own words.</p>
+        <p class="rvp-n">Published exactly as they were written.</p>
+      </div>
+      <figure class="rvp-fig">
+        <div class="rvp-ph"><Plate id="bridesmaids" alt="A bride and six bridesmaids in pale yellow" sizes="(max-width:699px) 92vw, 420px" widths={[480, 800]} loading="eager" /></div>
+      </figure>
     </div>
   </section>
 
-  {groups.length > 0 ? groups.map((g) => (
-    <section class="sec sec--tight" aria-labelledby={`rv-${g.id}`}>
-      <div class="wrap">
-        <p class="caps rv" id={`rv-${g.id}`}>{g.label}</p>
-        <div class="rv-grid" data-stag=".1">
-          {g.items.map((t) => (
-            <figure class="rv-q fade">
-              <span class="rv-m" aria-hidden="true">&ldquo;</span>
-              <blockquote><p>{t.quote}</p></blockquote>
-              <figcaption><span class="caps-xs">{t.name}</span><span class="rv-src">{t.source}</span></figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  )) : (
-    <section class="sec sec--tight">
-      <div class="wrap rv-empty">
-        <figure class="ph ph--framed rv-im rv-empty-ph"><Plate id="bride-mother" alt="A bride and her mother getting ready, soft updos" sizes="(max-width:899px) 90vw, 520px" widths={[480, 800]} /><i class="grain" aria-hidden="true"></i></figure>
-        <div class="rv-empty-t">
-          <p class="caps rv">In the meantime</p>
-          <p class="rv-empty-h rv" style="--d:.06s">See her brides on Instagram.</p>
-          <p class="fade" style="--d:.12s">Kass shares her wedding mornings, before-and-afters and client moments on {SITE.instagram.handle}.</p>
-          <div class="rv-empty-a fade" style="--d:.18s">
-            <a class="btn btn--solid" href={SITE.instagram.url} {...ext(SITE.instagram.url)}>Open {SITE.instagram.handle}</a>
-            <a class="tlk" href={SITE.links.portfolio}>View the portfolio</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  )}
+  <section class="rvl" aria-label="Reviews">
+    <ol class="rvl-in">
+      {REVIEWS.map((r, i) => (
+        <li class="rvl-it">
+          <article class="rvl-a" aria-labelledby={`rv${i}`}>
+            <header class="rvl-hd">
+              <span class="rvl-n" aria-hidden="true">{pad(i + 1)} / {pad(REVIEWS.length)}</span>
+              <h2 class="rvl-t" id={`rv${i}`}><span aria-hidden="true">“</span>{r.title}<span aria-hidden="true">”</span></h2>
+            </header>
+            <blockquote class="rvl-q">
+              {r.body.map((p) => <p>{p}</p>)}
+            </blockquote>
+          </article>
+        </li>
+      ))}
+    </ol>
+  </section>
 
-  <section class="sec sec--linen sec--tight">
-    <div class="wrap">
-      <div class="note-card rv">
-        <span class="caps">Ready when you are</span>
-        <p class="note-copy">Getting married? Start a bridal inquiry. Booking for yourself? Choose a salon time.</p>
-        <span class="note-rule" aria-hidden="true"></span>
-        <div class="note-act">
-          <a class="btn btn--solid" href={SITE.bridal} {...ext(SITE.bridal)}>Bridal inquiry</a>
-          <a class="btn btn--line" href={SITE.booking} {...ext(SITE.booking)}>Book in-salon</a>
-        </div>
-      </div>
+  <section class="rvc" aria-labelledby="rvcH">
+    <div class="rvc-in">
+      <h2 class="rvc-h" id="rvcH">Getting married?</h2>
+      <p class="rvc-p">Start with a bridal inquiry, or see more of her brides first.</p>
+      <nav class="rvc-links" aria-label="Next steps">
+        <a class="rvc-a rvc-a--fill" href={SITE.bridal} {...ext(SITE.bridal)}><span>Bridal inquiry</span><span class="rvc-i" aria-hidden="true">→</span></a>
+        <a class="rvc-a rvc-a--line" href={SITE.links.portfolio}><span>View portfolio</span><span class="rvc-i" aria-hidden="true">→</span></a>
+      </nav>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .cov .ghost-w{font-size:clamp(4rem,11vw,10rem)}
-  .rv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.4rem,3vw,2.8rem);margin-top:1.6rem}
-  .rv-q{position:relative;margin:0;padding-top:2rem;border-top:1px solid var(--hair-strong);display:flex;flex-direction:column;gap:1rem}
-  .rv-m{position:absolute;top:.4rem;left:-.1rem;font-family:var(--display);font-size:4rem;line-height:1;color:var(--sage)}
-  .rv-q blockquote{margin:1.2rem 0 0;flex:1}
-  .rv-q blockquote p{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.55;color:var(--ink)}
-  .rv-q figcaption{display:grid;gap:.2rem}
-  .rv-src{font-size:.8rem;color:var(--ink-soft)}
-  @media(max-width:899px){.rv-grid{grid-template-columns:1fr}}
-  .rv-empty{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,5rem);align-items:center}
-  .rv-empty-ph{aspect-ratio:4/4.6;margin:0}
-  .rv-empty-ph :global(img){object-position:50% 25%}
-  .rv-empty-t .caps{display:block;margin-bottom:.8rem}
-  .rv-empty-h{font-family:var(--display);font-weight:300;font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.1;color:var(--ink);margin-bottom:1rem}
-  .rv-empty-t>p.fade{max-width:32em}
-  .rv-empty-a{display:flex;align-items:center;gap:1rem 2rem;flex-wrap:wrap;margin-top:1.6rem}
-  @media(max-width:899px){.rv-empty{grid-template-columns:1fr}.rv-empty-ph{width:min(420px,100%)}}
-  .note-act{display:flex;justify-content:center;align-items:center;gap:1rem 1.4rem;flex-wrap:wrap}
+  /* ===== intro: words left · one framed photo right (mirrors the homepage) ===== */
+  .rvp{padding:52px 0 40px}
+  .rvp-in{width:var(--ed-wrap);max-width:980px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);column-gap:clamp(36px,6vw,80px);align-items:center}
+  .rvp-k{font-family:var(--utility);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin:0 0 14px}
+  .rvp-h{font-family:var(--display);font-weight:400;font-size:clamp(3rem,4.8vw,4.2rem);line-height:1;letter-spacing:-.035em;color:var(--ink);margin:0 0 18px}
+  .rvp-lead{font-family:var(--display);font-size:clamp(1.3rem,1.7vw,1.5rem);line-height:1.25;letter-spacing:-.015em;color:var(--ink);margin:0 0 12px}
+  .rvp-n{font-family:var(--utility);font-weight:300;font-size:.8125rem;letter-spacing:.01em;color:var(--brass);margin:0}
+  .rvp-fig{margin:0;position:relative;padding:8px 0 0 8px}
+  .rvp-fig::before{content:"";position:absolute;left:0;top:0;right:8px;bottom:8px;border:1px solid #98AAB7}
+  .rvp-ph{position:relative;aspect-ratio:4/3.3;overflow:hidden;background:var(--linen)}
+  .rvp-ph :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+
+  /* ===== the reviews: numbered editorial rows, every word visible ===== */
+  .rvl{padding:8px 0 64px}
+  .rvl-in{width:var(--ed-wrap);max-width:980px;margin:0 auto;padding:0;list-style:none}
+  .rvl-it{border-top:1px solid var(--rule)}
+  .rvl-it:last-child{border-bottom:1px solid var(--rule)}
+  .rvl-a{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);column-gap:clamp(32px,5vw,64px);padding:clamp(30px,4vw,44px) 0}
+  .rvl-hd{align-self:start;position:sticky;top:104px}
+  .rvl-n{display:block;font-family:var(--utility);font-size:.72rem;letter-spacing:.08em;color:var(--moss);margin:0 0 12px}
+  .rvl-t{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,2.5vw,2.15rem);line-height:1.08;letter-spacing:-.03em;color:var(--ink);margin:0;text-wrap:balance}
+  .rvl-t span{color:var(--moss)}
+  .rvl-q{margin:0;position:relative;max-width:60ch}
+  .rvl-q p{font-family:var(--utility);font-weight:300;font-size:.9375rem;line-height:1.85;letter-spacing:.005em;color:var(--ink);margin:0 0 1em}
+  .rvl-q p:last-child{margin-bottom:0}
+  /* a quiet powder-blue rule beside each quote */
+  .rvl-q::before{content:"";position:absolute;left:-22px;top:.45em;bottom:.45em;width:2px;background:var(--sage)}
+
+  /* ===== next step ===== */
+  .rvc{background:var(--blush);padding:52px 0 56px}
+  .rvc-in{width:var(--ed-wrap);max-width:980px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(32px,5vw,64px);align-items:center}
+  .rvc-h{font-family:var(--display);font-weight:400;font-size:clamp(2rem,3vw,2.6rem);line-height:1.05;letter-spacing:-.03em;color:var(--ink);margin:0 0 8px}
+  .rvc-p{font-family:var(--utility);font-weight:300;font-size:.875rem;line-height:1.7;color:var(--ink-soft);margin:0;grid-column:1}
+  .rvc-links{grid-column:2;grid-row:1 / span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .rvc-a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:10px 18px;border:1px solid var(--leaf);
+    font-family:var(--display);font-size:1.35rem;line-height:1.1;letter-spacing:-.02em;white-space:nowrap;transition:background .3s,color .3s}
+  .rvc-a--fill{background:var(--leaf);color:var(--ivory)}
+  .rvc-a--line{color:var(--leaf)}
+  .rvc-a:hover,.rvc-a:focus-visible{background:var(--ivory);color:var(--ink)}
+  .rvc-i{font-family:var(--utility);font-size:1.05rem;transition:transform .3s}
+  .rvc-a:hover .rvc-i{transform:translateX(3px)}
+
+  @media(max-width:899px){
+    .rvl-a{grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+    .rvl-hd{top:84px}
+    .rvc-in{grid-template-columns:minmax(0,1fr)}
+    .rvc-links{grid-column:1;grid-row:auto;margin-top:22px}
+  }
+  @media(max-width:699px){
+    .rvp{padding:26px 0 24px}
+    .rvp-in{grid-template-columns:minmax(0,1fr);row-gap:22px}
+    .rvp-k{font-size:.625rem;letter-spacing:.06em;margin-bottom:8px}
+    .rvp-h{font-size:clamp(2.3rem,10.5vw,2.8rem);margin-bottom:10px}
+    .rvp-lead{font-size:1.15rem;margin-bottom:6px}
+    .rvp-n{font-size:.75rem}
+    .rvp-fig{padding:4px 0 0 4px}
+    .rvp-fig::before{right:4px;bottom:4px}
+    .rvp-ph{aspect-ratio:16/8}
+    .rvl{padding:4px 0 40px}
+    .rvl-a{grid-template-columns:minmax(0,1fr);row-gap:14px;padding:26px 0 28px}
+    .rvl-hd{position:static}
+    .rvl-n{font-size:.66rem;margin-bottom:8px}
+    .rvl-t{font-size:1.6rem}
+    .rvl-q{padding-left:14px}
+    .rvl-q::before{left:0}
+    .rvl-q p{font-size:.84375rem;line-height:1.75}
+    .rvc{padding:36px 0 40px}
+    .rvc-links{gap:9px;margin-top:18px}
+    .rvc-a{min-height:48px;padding:8px 12px;font-size:clamp(1rem,4.2vw,1.15rem)}
+  }
+  @media(max-width:374px){.rvc-links{grid-template-columns:minmax(0,1fr)}}
 </style>

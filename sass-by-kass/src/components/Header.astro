@@ -2,8 +2,9 @@
 /** Site header + menu. Her SBK logo top-left on every page — on the home page the signature
  *  entrance (Intro.astro) lands the logo exactly here.
  *
- *  `editorial` (Rev 05 light editorial direction, Dec 2026 handoff): a small sticky plaster bar,
- *  78px desktop / 64px phone, her logo re-inked navy (Logo tone="navy"), and the full desktop nav
+ *  `editorial` (Rev 05 light editorial direction, Dec 2026 handoff): a small sticky cream bar,
+ *  78px desktop / 64px phone, her own cream-version logo (Logo tone="light": powder-blue letters,
+ *  navy script — founder's choice over the navy re-ink), and the full desktop nav
  *  Home · Bridal Services · Portfolio · Reviews · In-Salon ↗ (external, GlossGenius). Below 900px
  *  the links fold into the menu button; the menu carries the same links plus Bridal Inquiry, her
  *  contacts, and both booking buttons. Pages that have not moved to the editorial direction yet
@@ -23,7 +24,7 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current ==
   <header class="hd hd--ed" id="siteHeader">
     <div class="hd-in">
       <a class="hd-logo" href="/" aria-label={`${SITE.name} — ${SITE.tagline} — home`}>
-        <Logo tone="navy" class="hd-mark" eager />
+        <Logo tone="light" class="hd-mark" eager />
       </a>
       <nav class="hd-nav" aria-label="Primary">
         {ED_NAV.map((n) => {
@@ -53,7 +54,7 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current ==
 )}
 <nav class:list={['menu', { 'menu--ed': editorial }]} id="menu" aria-label="Main menu" aria-hidden="true" inert>
   <div class="menu-top">
-    <a class="hd-logo" href="/" aria-label={`${SITE.name} — home`} tabindex="-1"><Logo tone={editorial ? 'navy' : 'dark'} class="hd-mark" /></a>
+    <a class="hd-logo" href="/" aria-label={`${SITE.name} — home`} tabindex="-1"><Logo tone={editorial ? 'light' : 'dark'} class="hd-mark" /></a>
     <button class="menu-close" id="menuClose" type="button">Close <span class="x" aria-hidden="true">&times;</span></button>
   </div>
   <div class="menu-body">
@@ -107,7 +108,7 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current ==
   .hd--ed .hd-logo{padding:0;min-height:44px}
   .hd--ed .hd-mark,.hd--ed.hd--stuck .hd-mark{height:56px;width:auto}
   .hd--ed .hd-nav{gap:26px}
-  .hd--ed .hd-nav a{font-family:var(--utility);font-weight:400;font-size:.875rem;letter-spacing:0;color:var(--ink);padding:.55em 0}
+  .hd--ed .hd-nav a{font-family:var(--utility);font-weight:400;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);padding:.55em 0}
   .hd--ed .hd-nav a::after{bottom:.25em}
   .hd--ed .hd-nav a[aria-current="page"]{color:var(--ink)}
   .hd-out{display:inline-block;margin-left:.2em;font-size:.9em}
@@ -130,8 +131,8 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current ==
   .menu--ed .menu-body{width:var(--ed-wrap);justify-content:flex-start;padding-block:clamp(1.2rem,4vh,2.4rem)}
   .menu--ed .menu-list a{border-color:var(--rule);padding:clamp(.6rem,1.6vh,.9rem) 0}
   .menu--ed .menu-list li:first-child a{border-top:0}
-  .menu--ed .menu-list .mlb{color:var(--ink);font-size:clamp(1.7rem,4.4vh,2.4rem);font-weight:400}
-  .menu--ed .menu-list .mnote{color:var(--brass);font-size:.95rem}
+  .menu--ed .menu-list .mlb{color:var(--ink);font-size:clamp(1.6rem,4.2vh,2.2rem);font-weight:400;letter-spacing:-.03em}
+  .menu--ed .menu-list .mnote{color:var(--brass);font-family:var(--utility);font-style:normal;font-size:.75rem;letter-spacing:.02em}
   .menu--ed .menu-list a:hover .mlb,.menu--ed .menu-list a:focus-visible .mlb{color:var(--leaf)}
   .menu--ed .menu-list a[aria-current="page"] .mlb{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
   .menu--ed .menu-sub a{color:var(--brass);letter-spacing:.14em}

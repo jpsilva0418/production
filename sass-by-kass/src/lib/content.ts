@@ -73,7 +73,37 @@ export const WORK = {
 /** Verified client reviews ONLY — quote, first name, and where it came from (e.g. "Google",
  *  "Instagram DM, shared with permission"). None have been supplied yet: until there is at
  *  least one, the home teaser and /reviews show an honest empty state. */
-export const REVIEWS: { quote: string; name: string; source: string; kind?: 'bridal' | 'salon' }[] = [];
+/** REVIEWS — Kass's own selection, sent by DM (handoff 02-Client-Messages, IMG_1019–1022).
+ *  Word for word as written, including the reviewers' own spelling and punctuation. No names,
+ *  stars, dates or platforms were given, so none are shown. Paragraph breaks follow the originals.
+ *  Before launch: confirm with Kass that each reviewer is happy to be published. */
+export const REVIEWS: { title: string; body: string[] }[] = [
+  {
+    title: 'Highly Recommend!',
+    body: [
+      'Kass did the hair for my wedding party in September and I could not have had a better experience!! I followed her on Instagram and liked her work so I reached out. She was so easy to work, very communicative, with and reasonably priced. I had a few changes to the number of services I needed very last minute and she was so reassuring and truly pulled through.',
+      'All the girls looked fabulous and were so happy with their hair. She exceeded expectations. Kass is very talented and amazing at what she does. 10/10 would use her again!! We love you Kass!!',
+    ],
+  },
+  {
+    title: 'Amazing Experience',
+    body: [
+      'Kass and her team were absolutely incredible. I had 5 people total for both hair and make up (myself, my mother, moh, bridesmaid, and MIL). We had a 2 bedroom suite at a hotel and Kass made both bedrooms work so that there was still common space to relax and hang out. Everyone’s hair lasted well over 12 hours. The make up was chef’s kiss. I asked for an elevated neutral style and had really random pictures for both hair and make up. She worked with me at my trial to hone in on exactly what I wanted and made sure I knew what lip product to get so that I looked flawless all night. On the day of she scheduled me enough time to eat lunch and still finish my look early. The make up wasn’t thick, cakey, and matched my skin tone perfectly. Even my photographer commented on how great everything turned out. The whole team’s professionalism was next level, but they are also extremely personable making the day fun!',
+    ],
+  },
+  {
+    title: 'Would definitely recommend!',
+    body: [
+      'Kass did my hair and my bridesmaids hair for my wedding and I could not recommend her more! I had an early morning wedding and she got all of us ready ahead of schedule. Everyone’s hair came out perfect and stayed all night! I did a lot of dancing and my updo kept perfectly throughout. Kass is extremely professional and listens. You can tell she cares a lot about what she does and wants you to be happy with her work. I was a bit indecisive with what I wanted and she adjusted my hair in different ways until it was just right. Would 100% recommend.',
+    ],
+  },
+  {
+    title: 'Hire Hire Hire',
+    body: [
+      'Kassandra was such an incredible pick for Hair on our wedding day. She did 9 people’s hair and got us AHEAD of schedule. You read that right... ahead. Kassandra made sure to make everyone feel so special and beautiful. She spent time with each of my bridesmaids to make sure they were happy and satisfied with their hair before moving on to the next person. As the bride I couldn’t have picked a better match. She made me feel as though we’ve been friends for years and I FULLY trusted her to make me look the best. The value is unmatched and I truly cannot recommend Kassandra enough. Huge thank you to you Kassandra, for helping all of the people I love most feel the absolute best.',
+    ],
+  },
+];
 
 export const REVIEWS_EMPTY = {
   heading: 'Kind words, word for word.',
