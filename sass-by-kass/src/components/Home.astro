@@ -36,13 +36,12 @@ const last = INTRO.sentences[INTRO.sentences.length - 1];
     <div class="hr-rest">
       <p class="hr-body">{body}<i>{last}</i></p>
       <nav class="hr-links" aria-label="Services">
-        {PATHS.map((p, i) => {
+        {PATHS.map((p) => {
           const out = p.href.startsWith('http');
           const words = p.title.split(' ');
           const tail = words.pop();
           return (
             <a class="hl" href={p.href} {...ext(p.href)}>
-              <i class="hl-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</i>
               <span class="hl-t"><b>{words.join(' ')} <em>{tail}</em></b><small>{NOTES[p.key] ?? ''}</small></span>
               <span class="hl-a" aria-hidden="true"><Arrow dir={out ? 'out' : 'right'} /></span>
             </a>
@@ -116,9 +115,8 @@ const last = INTRO.sentences[INTRO.sentences.length - 1];
   .hr-body{max-width:36ch;color:var(--ink-2);margin-top:18px}
   .hr-body i{display:block;color:var(--ox);margin-top:.35em}
   .hr-links{display:block;margin-top:28px;width:min(100%,540px)}
-  .hl{display:grid;grid-template-columns:2.6rem minmax(0,1fr) 48px;align-items:center;gap:12px;padding:20px 2px;border-top:1px solid var(--line);text-align:left;color:var(--ink);transition:color .3s}
+  .hl{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:center;gap:12px;padding:20px 2px;border-top:1px solid var(--line);text-align:left;color:var(--ink);transition:color .3s}
   .hl:last-child{border-bottom:1px solid var(--line)}
-  .hl-n{font:italic 300 1.15rem/1 var(--display);color:var(--ox)}
   .hl b{display:block;font:300 2.2rem/1.04 var(--display)}
   .hl em{font-style:italic}
   .hl small{display:block;margin-top:8px;font:400 .58rem/1.45 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
@@ -206,7 +204,7 @@ const last = INTRO.sentences[INTRO.sentences.length - 1];
     .hr-lead{font-size:clamp(1.14rem,5.2vw,1.4rem);max-width:none;text-wrap:pretty}
     .hr-body{max-width:none;margin:0 auto;line-height:1.62}
     .hr-links{margin:20px auto 0;width:100%}
-    .hl{grid-template-columns:2rem minmax(0,1fr) 44px;gap:10px;padding:17px 0}
+    .hl{grid-template-columns:minmax(0,1fr) 44px;gap:10px;padding:17px 0}
     .hl b{font-size:1.95rem}
     .hl small{font-size:.5rem;letter-spacing:.16em}
     .hl-a{width:44px;height:44px}
@@ -216,7 +214,7 @@ const last = INTRO.sentences[INTRO.sentences.length - 1];
     .wd-b{grid-column:1 / -1;order:-1}
   }
   @media(max-width:360px){
-    .hl{grid-template-columns:1.6rem minmax(0,1fr) 40px;gap:8px}
+    .hl{grid-template-columns:minmax(0,1fr) 40px;gap:8px}
     .hl b{font-size:1.7rem}
     .hl-a{width:40px;height:40px}
     .hr-rest{padding-top:16px}
