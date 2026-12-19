@@ -113,18 +113,18 @@ const last = INTRO.sentences[INTRO.sentences.length - 1];
   .hr h1 em{font-style:italic}
   .hr-lead{font:300 clamp(1.5rem,2.2vw,1.95rem)/1.26 var(--display);max-width:22ch;text-wrap:balance;color:var(--ink)}
   .hr-body{max-width:36ch;color:var(--ink-2);margin-top:18px}
-  .hr-body i{display:block;color:var(--ox);margin-top:.35em}
+  .hr-body i{display:block;color:var(--ox-ink);margin-top:.35em}
   .hr-links{display:block;margin-top:28px;width:min(100%,540px)}
   .hl{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:center;gap:12px;padding:20px 2px;border-top:1px solid var(--line);text-align:left;color:var(--ink);transition:color .3s}
   .hl:last-child{border-bottom:1px solid var(--line)}
   .hl b{display:block;font:300 2.2rem/1.04 var(--display)}
   .hl em{font-style:italic}
   .hl small{display:block;margin-top:8px;font:400 .58rem/1.45 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
-  /* Soft blush circle (JP's pick, style 4): pale rose fill, oxblood arrow, no outline. */
-  .hl-a{display:grid;place-items:center;width:48px;height:48px;border:1px solid transparent;border-radius:50%;background:rgba(231,163,173,.32);color:var(--ox);transition:background .35s,color .35s,border-color .35s}
+  /* Soft circle (JP's pick, style 4) in Kass's logo blue with a navy arrow, no outline. */
+  .hl-a{display:grid;place-items:center;width:48px;height:48px;border:1px solid transparent;border-radius:50%;background:rgba(159,189,213,.38);color:var(--ox-ink);transition:background .35s,color .35s,border-color .35s}
   .hl-a :global(.arw){width:16px;height:16px;transition:transform .35s var(--ease2)}
-  .hl:hover,.hl:focus-visible{color:var(--ox)}
-  .hl:hover .hl-a,.hl:focus-visible .hl-a{background:var(--ox);border-color:var(--ox);color:#F7F3EE}
+  .hl:hover,.hl:focus-visible{color:var(--ox-ink)}
+  .hl:hover .hl-a,.hl:focus-visible .hl-a{background:var(--ox-ink);border-color:var(--ox-ink);color:#F7F3EE}
   .hl:hover .hl-a :global(.arw--right){transform:translateX(3px)}
   @media(prefers-reduced-motion:no-preference){
     :global(html.js) .hr-ph :global(img){animation:hrFade 1.3s var(--ease2) both}
@@ -150,13 +150,13 @@ const last = INTRO.sentences[INTRO.sentences.length - 1];
   .sp{display:grid;grid-template-columns:1fr 1fr}
   .sp-im{position:relative;overflow:hidden;min-height:clamp(420px,52vw,760px)}
   .sp-im :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-  .sp-bk{background:var(--black);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(44px,7vw,110px) var(--g)}
-  .sp-bk .s-caps{opacity:.7;margin:0}
-  .sp-bk h2{font:300 clamp(2.2rem,3.8vw,3.4rem)/1.1 var(--display);color:#fff;margin:22px 0;max-width:16ch}
-  .sp-bk p:not(.s-caps){max-width:38ch;color:rgba(255,255,255,.84)}
-  .sp-bk .s-lnk{margin-top:26px;color:#fff}
-  .sp-bk .s-lnk:hover,.sp-bk .s-lnk:focus-visible{color:var(--ox-lt)}
-  .sp-bk a:focus-visible{outline-color:#fff}
+  .sp-bk{background:var(--ox);color:var(--ox-ink);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(44px,7vw,110px) var(--g)}
+  .sp-bk .s-caps{opacity:.85;margin:0}
+  .sp-bk h2{font:300 clamp(2.2rem,3.8vw,3.4rem)/1.1 var(--display);color:var(--ox-ink);margin:22px 0;max-width:16ch}
+  .sp-bk p:not(.s-caps){max-width:38ch;color:var(--ox-ink)}
+  .sp-bk .s-lnk{margin-top:26px;color:var(--ox-ink)}
+  .sp-bk .s-lnk:hover,.sp-bk .s-lnk:focus-visible{color:#fff}
+  .sp-bk a:focus-visible{outline-color:var(--ox-ink)}
 
   /* ===== the work, as cards ===== */
   .wk{background:#fff;padding:clamp(60px,8vw,112px) var(--g)}

@@ -2,10 +2,12 @@
 /** BRIDAL INQUIRY — the on-site, bridal-only inquiry page (handoff v2). Leads with her SBK logo,
  *  a short "Bridal Inquiry" identifier and her own "Ready to book?" / "More questions?" words,
  *  with the form directly beneath. No contact directory and no competing salon action here: the
- *  footer keeps the normal contact links. */
+ *  footer keeps the normal contact links.
+ *  Dec 2026: the form is now Kass's own HoneyBook inquiry form (her embed code, sent in her DM),
+ *  so inquiries go straight to her HoneyBook. The older on-site form stays in
+ *  components/BridalInquiryForm.astro, unused, in case it is ever wanted back. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Logo from '../components/Logo.astro';
-import BridalInquiryForm from '../components/BridalInquiryForm.astro';
 import { SITE, READY } from '../lib/content';
 import { businessJsonLd, breadcrumbJsonLd } from '../lib/seo';
 const jsonLd = [businessJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Bridal Inquiry', path: '/bridal-inquiry' }])];
@@ -18,7 +20,7 @@ const jsonLd = [businessJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' },
   <section class="bi" aria-labelledby="biH">
     <div class="bi-in">
       <header class="bi-intro">
-        <Logo tone="ink" size="sm" class="bi-logo" eager />
+        <Logo tone="light" size="sm" class="bi-logo" eager />
         <p class="s-caps bi-label">{READY.label}</p>
         <h1 class="bi-h" id="biH">{READY.heading}</h1>
         <p class="bi-body">{READY.body}</p>
@@ -29,7 +31,15 @@ const jsonLd = [businessJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' },
       </header>
       <div class="bi-card">
         <p class="s-caps bi-card-k">Your bridal inquiry</p>
-        <BridalInquiryForm />
+        <div class="hb-p-6ae681126f49e062b1897f0f-2"></div>
+        <img height="1" width="1" style="display:none" alt="" src="https://www.honeybook.com/p.png?pid=6ae681126f49e062b1897f0f" />
+        <script is:inline>
+          (function(h,b,s,n,i,p,e,t){
+            h._HB_=h._HB_||{};h._HB_.pid=i;
+            t=b.createElement(s);t.type="text/javascript";t.async=!0;t.src=n;
+            e=b.getElementsByTagName(s)[0];e.parentNode.insertBefore(t,e);
+          })(window,document,"script","https://widget.honeybook.com/assets_users_production/websiteplacements/placement-controller.min.js","6ae681126f49e062b1897f0f");
+        </script>
       </div>
       <p class="bi-note">{READY.note}</p>
     </div>
@@ -41,7 +51,7 @@ const jsonLd = [businessJsonLd(), breadcrumbJsonLd([{ name: 'Home', path: '/' },
   .bi-in{width:min(760px,calc(100vw - 32px));margin-inline:auto;display:grid;gap:clamp(1.6rem,3.4vh,2.4rem)}
   .bi-intro{display:grid;justify-items:center;text-align:center;gap:.9rem}
   .bi-intro :global(.bi-logo){width:min(190px,50vw);height:auto;margin-bottom:.6rem}
-  .bi-label{color:var(--ox);margin:0}
+  .bi-label{color:var(--ox-ink);margin:0}
   .bi-h{font:300 clamp(2.6rem,6vw,4rem)/1.05 var(--display);color:var(--ink);margin:.1rem 0 0}
   .bi-body{max-width:34em;font:italic 300 clamp(1.2rem,1.8vw,1.4rem)/1.55 var(--display);color:var(--ink-soft)}
   .bi-q{margin-top:.5rem;padding-top:1.1rem;border-top:1px solid var(--line);max-width:34em;display:grid;gap:.3rem;width:100%}

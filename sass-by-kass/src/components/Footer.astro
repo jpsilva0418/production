@@ -1,5 +1,5 @@
 ---
-/** Footer, the Suite direction: white, centred — her logo (black letters, red script), the
+/** Footer, the Suite direction: tan, centred — her logo (light-blue letters, navy script, as she sent it), the
  *  useful links, a Bible verse (placeholder until Kass picks hers) and one fine line
  *  of small print. Only supplied facts: no address or hours (none supplied). */
 import Logo from './Logo.astro';
@@ -9,7 +9,7 @@ import { VERSE } from '../lib/content';
 const year = new Date().getUTCFullYear();
 ---
 <footer class="sf">
-  <a class="sf-logo" href="/" aria-label={`${SITE.name} — home`}><Logo tone="ink" label={`${SITE.name} — ${SITE.tagline}`} /></a>
+  <a class="sf-logo" href="/" aria-label={`${SITE.name} — home`}><Logo tone="light" size="lg" label={`${SITE.name} — ${SITE.tagline}`} /></a>
   <nav class="sf-links" aria-label="Footer">
     <a href={SITE.bridal}>Bridal inquiry</a>
     <a href={SITE.links.bridalPage}>Bridal services</a>
@@ -29,20 +29,20 @@ const year = new Date().getUTCFullYear();
   <p class="sf-c">&copy; {year} {SITE.name} &middot; {SITE.tagline} &middot; {SITE.area.label}</p>
 </footer>
 <style>
-  .sf{background:#fff;padding:clamp(54px,7vw,88px) var(--g) 96px;text-align:center}
-  .sf-logo{display:block;line-height:0;width:170px;margin:0 auto 28px}
+  .sf{background:#EBDAC2;color:var(--ox-ink);padding:clamp(54px,7vw,88px) var(--g) 96px;text-align:center}
+  .sf-logo{display:block;line-height:0;width:min(340px,72vw);margin:0 auto 34px}
   .sf-logo :global(img){width:100%;height:auto}
   .sf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 34px}
   .sf-links--2{margin-top:2px}
-  .sf-links a{display:inline-flex;align-items:center;min-height:40px;font:400 .66rem/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--ink);transition:color .3s}
-  .sf-links--2 a{color:var(--ink-2)}
-  .sf-links a:hover,.sf-links a:focus-visible{color:var(--ox)}
+  .sf-links a{display:inline-flex;align-items:center;min-height:40px;font:400 .66rem/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--ox-ink);transition:color .3s}
+  .sf-links--2 a{color:#4C5872}
+  .sf-links a:hover,.sf-links a:focus-visible{color:#5E86A8}
   .sf-links :global(.sf-out){width:.9em;height:.9em;margin-left:.5em}
-  .sf-verse{margin:32px auto 0;padding-top:30px;border-top:1px solid var(--line);max-width:560px}
+  .sf-verse{margin:32px auto 0;padding-top:30px;border-top:1px solid rgba(46,68,109,.22);max-width:560px}
   .sf-verse blockquote{margin:0}
-  .sf-verse p{font:italic 300 clamp(1.35rem,2.4vw,1.6rem)/1.4 var(--display);color:var(--ink);text-wrap:balance}
-  .sf-verse figcaption{font:400 .6rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ox);margin-top:14px}
-  .sf-c{font:400 .58rem/1.7 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2);margin-top:28px}
+  .sf-verse p{font:italic 300 clamp(1.35rem,2.4vw,1.6rem)/1.4 var(--display);color:var(--ox-ink);text-wrap:balance}
+  .sf-verse figcaption{font:400 .6rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ox-ink);margin-top:14px}
+  .sf-c{font:400 .58rem/1.7 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#4C5872;margin-top:28px}
   @media(max-width:720px){
     .sf{padding-bottom:110px}
     .sf-links{gap:0 22px;max-width:340px;margin-inline:auto}

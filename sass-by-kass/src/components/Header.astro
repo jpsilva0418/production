@@ -55,8 +55,8 @@ const RIGHT = SITE.nav.slice(2);
   .sh-nav{display:flex;gap:clamp(18px,2.6vw,40px)}
   .sh-nav--r{justify-content:flex-end}
   .sh-nav a{display:inline-flex;align-items:center;font:400 .66rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ink);padding:14px 0;transition:color .3s}
-  .sh-nav a:hover,.sh-nav a:focus-visible{color:var(--ox)}
-  .sh-nav a[aria-current="page"]{color:var(--ox)}
+  .sh-nav a:hover,.sh-nav a:focus-visible{color:var(--ox-ink)}
+  .sh-nav a[aria-current="page"]{color:var(--ox-ink)}
   .sh-out{width:.95em;height:.95em;margin-left:.5em}
   .sh-word{font:400 clamp(1.25rem,2vw,1.7rem)/1 var(--display);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--ink);padding:10px 0 10px .2em}
   .sh-btn,.sh-pad{display:none}
@@ -76,17 +76,17 @@ const RIGHT = SITE.nav.slice(2);
     padding:64px 24px 44px;opacity:0;visibility:hidden;transition:opacity .4s var(--ease2),visibility 0s linear .4s;overflow-y:auto;overscroll-behavior:contain}
   .sm.open{opacity:1;visibility:visible;transition:opacity .4s var(--ease2)}
   .sm-x{position:absolute;top:10px;left:calc(var(--g) - 8px);width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
-  .sm-x:hover{color:var(--ox)}
+  .sm-x:hover{color:var(--ox-ink)}
   .sm-logo{display:block;line-height:0}
   .sm-logo img{width:150px;height:auto}
   .sm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px}
   .sm-list a{display:inline-flex;align-items:center;gap:10px;font:300 clamp(1.7rem,4.6vh,2.3rem)/1.22 var(--display);color:var(--ink);padding:5px 10px;transition:color .3s}
-  .sm-list a:hover,.sm-list a:focus-visible{color:var(--ox)}
-  .sm-list a[aria-current="page"]{font-style:italic;color:var(--ox)}
+  .sm-list a:hover,.sm-list a:focus-visible{color:var(--ox-ink)}
+  .sm-list a[aria-current="page"]{font-style:italic;color:var(--ox-ink)}
   .sm-out{width:.42em;height:.42em}
   .sm-cta{min-height:52px;padding:0 30px}
   .sm-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px;max-width:340px}
   .sm-sub a{display:inline-flex;align-items:center;min-height:40px;font:400 .62rem/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2);transition:color .3s}
-  .sm-sub a:hover,.sm-sub a:focus-visible{color:var(--ox)}
+  .sm-sub a:hover,.sm-sub a:focus-visible{color:var(--ox-ink)}
   @media(max-height:620px){.sm{justify-content:flex-start}.sm-logo img{width:112px}}
 </style>
