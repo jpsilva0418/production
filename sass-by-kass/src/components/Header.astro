@@ -33,7 +33,7 @@ const RIGHT = SITE.nav.slice(2);
 </header>
 <nav class="sm" id="menu" aria-label="Main menu" aria-hidden="true" inert>
   <button class="sm-x" id="menuClose" type="button"><span class="sr-only">Close menu</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg></button>
-  <a class="sm-logo" href="/" aria-label={`${SITE.name} — home`}><Logo tone="ink" /></a>
+  <a class="sm-logo" href="/" aria-label={`${SITE.name} — home`}><Logo tone="light" /></a>
   <ul class="sm-list">
     <li><a href="/" aria-current={current === '/' ? 'page' : undefined}>Home</a></li>
     {SITE.nav.map((n) => {
@@ -78,7 +78,7 @@ const RIGHT = SITE.nav.slice(2);
   .sm-x{position:absolute;top:10px;left:calc(var(--g) - 8px);width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
   .sm-x:hover{color:var(--ox-ink)}
   .sm-logo{display:block;line-height:0}
-  .sm-logo img{width:150px;height:auto}
+  .sm-logo img{width:190px;height:auto}
   .sm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px}
   .sm-list a{display:inline-flex;align-items:center;gap:10px;font:300 clamp(1.7rem,4.6vh,2.3rem)/1.22 var(--display);color:var(--ink);padding:5px 10px;transition:color .3s}
   .sm-list a:hover,.sm-list a:focus-visible{color:var(--ox-ink)}
@@ -89,4 +89,6 @@ const RIGHT = SITE.nav.slice(2);
   .sm-sub a{display:inline-flex;align-items:center;min-height:40px;font:400 .62rem/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2);transition:color .3s}
   .sm-sub a:hover,.sm-sub a:focus-visible{color:var(--ox-ink)}
   @media(max-height:620px){.sm{justify-content:flex-start}.sm-logo img{width:112px}}
+  .sm .sm-cta{background:var(--ox);border-color:var(--ox);color:var(--ox-ink)}
+  .sm .sm-cta:hover,.sm .sm-cta:focus-visible{background:var(--ox-ink);border-color:var(--ox-ink);color:#fff}
 </style>
