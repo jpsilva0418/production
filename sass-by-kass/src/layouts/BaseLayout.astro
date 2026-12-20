@@ -200,15 +200,18 @@ const paletteScript = locked ? '' : palette
         if (reduced || saveData) { video.querySelectorAll('source').forEach((s) => s.remove()); video.removeAttribute('autoplay'); return; }
         if (!('IntersectionObserver' in window)) return;
         let loaded = false;
+        /* Start downloading ~3 screens ahead (Dec 2026: clips were only fetched at 240px, so on a phone they
+           visibly waited to start). Playback still only runs while near the viewport. */
+        const load = () => {
+          if (loaded) return; loaded = true;
+          video.querySelectorAll('source').forEach((s) => { const src = (s as HTMLSourceElement).dataset.src; if (src) (s as HTMLSourceElement).src = src; });
+          video.preload = 'auto'; video.load();
+        };
+        new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { load(); } }, { rootMargin: '2400px 0px' }).observe(video);
         new IntersectionObserver((entries) => {
           for (const e of entries) {
-            if (e.isIntersecting) {
-              if (!loaded) {
-                video.querySelectorAll('source').forEach((s) => { const src = (s as HTMLSourceElement).dataset.src; if (src) (s as HTMLSourceElement).src = src; });
-                video.load(); loaded = true;
-              }
-              video.play().catch(() => {});
-            } else video.pause();
+            if (e.isIntersecting) { load(); video.play().catch(() => {}); }
+            else video.pause();
           }
         }, { rootMargin: '240px 0px' }).observe(video);
       });
