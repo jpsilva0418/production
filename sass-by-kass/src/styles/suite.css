@@ -60,9 +60,9 @@ body.st .tlk{font-family:var(--sans);font-weight:400;letter-spacing:.28em;color:
 body.st .tlk:hover,body.st .tlk:focus-visible{color:var(--ox-ink)}
 
 /* ---- the corner tab: the one place her jacket red is a fill ---- */
-.s-tab{position:fixed;right:0;bottom:0;z-index:60;background:var(--ox);color:var(--ox-ink);font:400 .78rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;
+.s-tab{position:fixed;right:0;bottom:0;z-index:60;background:var(--ox-ink);color:#fff;box-shadow:0 10px 26px -10px rgba(20,30,55,.55);font:400 .78rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;
   padding:20px 30px 20px 34px;border-top-left-radius:26px;transition:background .3s,transform .5s var(--ease2),visibility .5s}
-.s-tab:hover,.s-tab:focus-visible{background:var(--ox-ink);color:#fff}
+.s-tab:hover,.s-tab:focus-visible{background:var(--ox);color:var(--ox-ink)}
 body.menu-open .s-tab{visibility:hidden}
 @media(max-width:720px){
   .s-tab{bottom:34px;font-size:.62rem;letter-spacing:.24em;padding:15px 18px 15px 22px;border-radius:20px 0 0 20px}

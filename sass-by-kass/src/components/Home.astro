@@ -21,7 +21,7 @@ const CARDS = [
   { id: 'salon', plate: 'glam-blonde', alt: 'Bright blonde glam waves with a deep side part' },
 ].map((c) => ({ ...c, title: PORTFOLIO.find((g) => g.id === c.id)!.title }));
 /* the short note under each service link (founder pick: option 3, the editorial list, Dec 2026) */
-const NOTES: Record<string, string> = { bridal: 'For the bride & her party', salon: 'Lived-in color & extensions · book on GlossGenius' };
+const NOTES: Record<string, string> = { bridal: 'Check your date · for the bride & her party', salon: 'Lived-in color & extensions · book on GlossGenius' };
 const body = INTRO.sentences.slice(0, -1).join(' ');
 const last = INTRO.sentences[INTRO.sentences.length - 1];
 ---

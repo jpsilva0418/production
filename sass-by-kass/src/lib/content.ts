@@ -49,10 +49,10 @@ export const PATHS = [
   {
     key: 'bridal',
     kicker: 'Weddings',
-    title: 'Bridal Services',
+    title: 'Bridal Inquiry',
     body: 'Wedding-morning hair for the bride, her party and her family — see the work, the makeup artists Kass recommends, and send a bridal inquiry.',
-    cta: 'Bridal services',
-    href: '/bridal',
+    cta: 'Bridal inquiry',
+    href: '/bridal-inquiry', // Dec 2026: goes straight to her HoneyBook form (Bridal Services stays in the menu)
     plate: 'bride-veil',
     alt: 'A bride with a low, soft updo and a veil in the wind',
   },
