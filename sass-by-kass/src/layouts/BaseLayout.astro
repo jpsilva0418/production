@@ -194,6 +194,17 @@ const paletteScript = locked ? '' : palette
         plxFrame();
       }
 
+      /* ---- warm lazy photos: WebKit fetches loading=lazy images only when almost on screen, which leaves tiles blank on slow phones.
+         Once the page has loaded, fetch the ones within ~3 screens below, nearest first. ---- */
+      const warm = () => {
+        const imgs = Array.from(document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]'))
+          .map((i) => ({ i, y: i.getBoundingClientRect().top }))
+          .filter((o) => o.y < innerHeight * 4 && o.y > -innerHeight)
+          .sort((a, b) => a.y - b.y);
+        imgs.forEach((o, n) => setTimeout(() => { o.i.loading = 'eager'; }, n * 120));
+      };
+      if (document.readyState === 'complete') warm(); else addEventListener('load', warm, { once: true });
+
       /* ---- lazy films: poster until near viewport, pause off-screen, never under reduced motion / Save-Data ---- */
       const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
       document.querySelectorAll<HTMLVideoElement>('video[data-film]').forEach((video) => {
@@ -207,7 +218,9 @@ const paletteScript = locked ? '' : palette
           video.querySelectorAll('source').forEach((s) => { const src = (s as HTMLSourceElement).dataset.src; if (src) (s as HTMLSourceElement).src = src; });
           video.preload = 'auto'; video.load();
         };
-        new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { load(); } }, { rootMargin: '2400px 0px' }).observe(video);
+        /* The early fetch waits until the page and its pictures are done, so a clip never competes with photos on a slow phone. */
+        const early = () => setTimeout(load, 2500);
+        new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { if (document.readyState === 'complete') early(); else addEventListener('load', early, { once: true }); } }, { rootMargin: '2400px 0px' }).observe(video);
         new IntersectionObserver((entries) => {
           for (const e of entries) {
             if (e.isIntersecting) { load(); video.play().catch(() => {}); }
