@@ -26,10 +26,10 @@ export const INTRO = {
   kicker: 'Meet your hairstylist',
   heading: ['Hi, I’m', 'Kass.'],
   /** Rewritten Dec 2026 at JP's request: more elegant, search-friendly, no "yapper" line.
-   *  DRAFT in Kass's voice: facts only from her card and posts; she should approve the wording. */
+   *  DRAFT in Kass's voice. Dec 21 2026: she asked to add 12 years in the salon, 9 years of weddings and her passion for making women feel beautiful (her own words, by DM). */
   lead: 'A Massachusetts bridal hairstylist, a follower of Christ, a wife and a mama.',
   sentences: [
-    'I specialize in bridal hair, lived-in color and hand-tied extensions. On the wedding morning I care for the bride and her bridal party from the first pin to the final veil, so every look is polished, lasting and still unmistakably you.',
+    'I have been doing hair in the salon for 12 years and weddings for 9, and I am truly passionate about making women feel beautiful. I specialize in bridal hair, lived-in color and hand-tied extensions, and on the wedding morning I care for the bride and her party from the first pin to the final veil, so every look is polished, lasting and still unmistakably you.',
     'Hair that feels like you, on the days that matter most.',
   ],
   values: ['Bridal', 'Extensions', 'Color'],
